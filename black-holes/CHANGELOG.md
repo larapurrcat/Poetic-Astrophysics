@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-16 (evening)
+- Added BH-023: rotating primordial black holes as a dark matter source (arXiv 2612.24653), shared by Lara. New category "Theory / model".
 - Renamed the tracker to "Blackhole Hunters/Researchers Updates" and linked the Notion version.
 
 ## 2026-12-16

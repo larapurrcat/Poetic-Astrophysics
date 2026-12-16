@@ -3,7 +3,7 @@
 > *Stars torn apart, wobbles around nothing, ripples in spacetime.*
 > A living map of black hole research, made by AI hunters and classic astronomers alike.
 
-_Last rebuilt: 2026-12-16 · 22 entries_
+_Last rebuilt: 2026-12-16 · 23 entries_
 
 📓 **Notion version:** [Blackhole Hunters/Researchers Updates on Notion](https://app.notion.com/p/43888ce6b33381b3a3faeb554cabfc37) (same entries, filterable by rung, object and AI use).
 
@@ -20,12 +20,13 @@ Every claim climbs these rungs. AI makes rung 1 almost free; the real work is cl
 | 🟢 5 Accepted | Peer-reviewed and nobody has broken it. |
 | 🔴 Retracted | Fell off the ladder. Still worth keeping: failures teach the most. |
 | 🟤 Method test | Tests a workflow or tool, not a single object. |
+| 🟣 Theory / model | A prediction or model, not a detection. Sits beside the ladder until observations test it. |
 
 ## At a glance
 
-**By rung:** 🟢 5 Accepted: 6 · 🔵 4 Independently confirmed: 3 · 🟠 3 Survived kill tests: 3 · 🟡 2 Candidate: 3 · 🟤 Method test: 6 · 🔴 Retracted: 1
+**By rung:** 🟢 5 Accepted: 6 · 🔵 4 Independently confirmed: 3 · 🟠 3 Survived kill tests: 3 · 🟡 2 Candidate: 3 · 🟤 Method test: 6 · 🟣 Theory / model: 1 · 🔴 Retracted: 1
 
-**By AI use:** Classic ML: 7 · No AI: 6 · LLM / agent swarm: 5 · Not stated: 4
+**By AI use:** Classic ML: 7 · No AI: 6 · LLM / agent swarm: 5 · Not stated: 5
 
 ## 🟢 5 Accepted
 
@@ -73,6 +74,12 @@ Every claim climbs these rungs. AI makes rung 1 almost free; the real work is cl
 | BH-021 | **Geodesic-informed neural network tests Sgr A* spacetime with star S2**<br>No deviation from general relativity; mass ~4.3 million Msun. | Prajwal Hassan Puttasiddappa, Dennis Fremstad et al. (Univ. of Oslo) | Galactic center | Classic ML | 2026-11-18 | Add GRAVITY 2017+ data. | [source](https://arxiv.org/abs/2611.24370) · [paper/more](https://www.bioscience.com.pk/en/subject/astronomy/geodesic-informed-neural-networks-for-testing-spacetimes-with-s2) |
 | BH-018 | **CNN extraction of the n=1 photon ring of black holes**<br>Works on clean simulations, struggles on realistic ones. | Courtney Duong, Frank Myhre, Joseph R. Farah (UC Santa Barbara) | Event horizon imaging | Classic ML | 2026-10-17 | Training with realistic BHEX noise. | [source](https://arxiv.org/abs/2609.25344) · [paper/more](https://astrobites.org/2026/10/17/photon-ring-cnn/) |
 
+## 🟣 Theory / model
+
+| ID | Finding | Who | Object | AI | Posted | Next test | Links |
+|---|---|---|---|---|---|---|---|
+| BH-023 | **Dark matter from rotating primordial black holes: extended mass distributions and superradiance**<br>Theory: tiny black holes born in the first moments of the universe evaporate (Hawking radiation) before the first elements form, and spinning ones can also build dark matter clouds around themselves (superradiance). Modelling a realistic spread of masses instead of one mass changes the predicted dark matter amount by several orders of magnitude. | Valentina De Romeri, Anish Ghoshal, Agnese Tolino (@ahepgroup (shared it; link to authors not verified)) | Primordial BH / theory | Not stated | 2026-12-15 | Not an observation, so it can't climb the ladder directly. Testable only indirectly: dark matter abundance, gravitational-wave background, BBN limits. | [source](https://x.com/ahepgroup/status/2133134208793026646) · [paper/more](https://arxiv.org/abs/2612.24653) |
+
 ## 🔴 Retracted
 
 | ID | Finding | Who | Object | AI | Posted | Next test | Links |
@@ -103,6 +110,7 @@ Every claim climbs these rungs. AI makes rung 1 almost free; the real work is cl
 - **BH-020** Competing explanation; the debate is open.
 - **BH-021** Bridge between ML and pure physics.
 - **BH-022** Sibling of tdescore with public data.
+- **BH-023** A different kind of black hole entirely: hypothetical ones from the Big Bang, used to explain dark matter. Theory papers sit beside the ladder, not on it.
 
 ---
 Data: [`data/tracker.json`](data/tracker.json) · [`data/tracker.csv`](data/tracker.csv) · Change history: [`CHANGELOG.md`](CHANGELOG.md)

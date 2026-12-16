@@ -350,5 +350,21 @@
     "ladder": "2 Candidate",
     "next_test": "Spectra of the 11 new candidates (check TNS).",
     "lesson": "Sibling of tdescore with public data."
+  },
+  {
+    "id": "BH-023",
+    "title": "Dark matter from rotating primordial black holes: extended mass distributions and superradiance",
+    "summary": "Theory: tiny black holes born in the first moments of the universe evaporate (Hawking radiation) before the first elements form, and spinning ones can also build dark matter clouds around themselves (superradiance). Modelling a realistic spread of masses instead of one mass changes the predicted dark matter amount by several orders of magnitude.",
+    "who": "Valentina De Romeri, Anish Ghoshal, Agnese Tolino",
+    "x_handle": "@ahepgroup (shared it; link to authors not verified)",
+    "url": "https://x.com/ahepgroup/status/2133134208793026646",
+    "url2": "https://arxiv.org/abs/2612.24653",
+    "object": "Primordial BH / theory",
+    "ai_used": "Not stated",
+    "ai_setup": "Analytic + numerical cosmology (Hawking evaporation, superradiance, freeze-in). No AI mentioned.",
+    "posted": "2026-12-15",
+    "ladder": "Theory / model",
+    "next_test": "Not an observation, so it can't climb the ladder directly. Testable only indirectly: dark matter abundance, gravitational-wave background, BBN limits.",
+    "lesson": "A different kind of black hole entirely: hypothetical ones from the Big Bang, used to explain dark matter. Theory papers sit beside the ladder, not on it."
   }
 ]

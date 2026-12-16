@@ -21,6 +21,7 @@ LADDER_ORDER = [
     "2 Candidate",
     "1 Signal",
     "Method test",
+    "Theory / model",
     "Retracted",
 ]
 LADDER_ICON = {
@@ -30,6 +31,7 @@ LADDER_ICON = {
     "2 Candidate": "🟡",
     "1 Signal": "⚪",
     "Method test": "🟤",
+    "Theory / model": "🟣",
     "Retracted": "🔴",
 }
 FIELDS = ["id", "title", "summary", "who", "x_handle", "url", "url2", "object",
@@ -78,6 +80,7 @@ def main() -> None:
         "| 🟢 5 Accepted | Peer-reviewed and nobody has broken it. |",
         "| 🔴 Retracted | Fell off the ladder. Still worth keeping: failures teach the most. |",
         "| 🟤 Method test | Tests a workflow or tool, not a single object. |",
+        "| 🟣 Theory / model | A prediction or model, not a detection. Sits beside the ladder until observations test it. |",
         "",
         "## At a glance",
         "",
