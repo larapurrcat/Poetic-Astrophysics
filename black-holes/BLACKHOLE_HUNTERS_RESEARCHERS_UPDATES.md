@@ -1,9 +1,11 @@
-# 🕳️ Black holes: research tracker
+# 🕳️ Blackhole Hunters/Researchers Updates
 
 > *Stars torn apart, wobbles around nothing, ripples in spacetime.*
 > A living map of black hole research, made by AI hunters and classic astronomers alike.
 
 _Last rebuilt: 2026-12-16 · 22 entries_
+
+📓 **Notion version:** [Blackhole Hunters/Researchers Updates on Notion](https://app.notion.com/p/43888ce6b33381b3a3faeb554cabfc37) (same entries, filterable by rung, object and AI use).
 
 ## The confidence ladder
 

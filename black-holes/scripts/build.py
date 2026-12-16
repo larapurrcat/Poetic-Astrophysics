@@ -1,4 +1,4 @@
-"""Rebuild BLACK_HOLES.md and tracker.csv from data/tracker.json.
+"""Rebuild BLACKHOLE_HUNTERS_RESEARCHERS_UPDATES.md and tracker.csv from data/tracker.json.
 
 Run from the repo root:  python black-holes/scripts/build.py
 """
@@ -11,7 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "tracker.json"
 CSV = ROOT / "data" / "tracker.csv"
-MD = ROOT / "BLACK_HOLES.md"
+MD = ROOT / "BLACKHOLE_HUNTERS_RESEARCHERS_UPDATES.md"
+NOTION_URL = "https://app.notion.com/p/43888ce6b33381b3a3faeb554cabfc37"
 
 LADDER_ORDER = [
     "5 Accepted",
@@ -55,12 +56,14 @@ def main() -> None:
     counts = Counter(r["ladder"] for r in rows)
     ai = Counter(r["ai_used"] for r in rows)
     out = [
-        "# 🕳️ Black holes: research tracker",
+        "# 🕳️ Blackhole Hunters/Researchers Updates",
         "",
         "> *Stars torn apart, wobbles around nothing, ripples in spacetime.*",
         "> A living map of black hole research, made by AI hunters and classic astronomers alike.",
         "",
         f"_Last rebuilt: {date.today().isoformat()} · {len(rows)} entries_",
+        "",
+        f"📓 **Notion version:** [Blackhole Hunters/Researchers Updates on Notion]({NOTION_URL}) (same entries, filterable by rung, object and AI use).",
         "",
         "## The confidence ladder",
         "",
