@@ -446,5 +446,21 @@
     "ladder": "Method test",
     "next_test": "A confident sub-solar detection with a false-alarm rate low enough to stand on its own.",
     "lesson": "Theory (BH-023) meets data here: this is how a hypothetical object gets a real test."
+  },
+  {
+    "id": "BH-029",
+    "title": "Matsubara modes of Kerr black holes: horizon decomposition, exact residues, and excitation factors",
+    "summary": "Pure theory of spinning (Kerr) black holes. A ringing black hole after a merger has a known set of 'notes' (quasinormal modes); this paper works out exact formulas for a second, less-studied family of frequencies tied to the horizon (Matsubara modes) and how strongly each gets excited, as a function of spin.",
+    "who": "Hayato Motohashi",
+    "x_handle": "unknown",
+    "url": "https://arxiv.org/abs/2612.24179",
+    "url2": "",
+    "object": "Gravitational waves",
+    "ai_used": "Not stated",
+    "ai_setup": "Analytic general relativity (Teukolsky equation, Green's functions). No AI mentioned.",
+    "posted": "2026-12-15",
+    "ladder": "Theory / model",
+    "next_test": "Indirect: whether these modes leave a measurable imprint in black hole ringdown signals from LIGO or future detectors.",
+    "lesson": "Black holes 'ring' like bells after a collision. This is the music theory behind that ringing. Shared by Lara."
   }
 ]

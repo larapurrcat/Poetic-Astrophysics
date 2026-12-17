@@ -3,7 +3,7 @@
 > *Stars torn apart, wobbles around nothing, ripples in spacetime.*
 > A living map of black hole research, made by AI hunters and classic astronomers alike.
 
-_Last rebuilt: 2026-12-17 · 28 entries_
+_Last rebuilt: 2026-12-17 · 29 entries_
 
 📓 **Notion version:** [Blackhole Hunters/Researchers Updates on Notion](https://app.notion.com/p/43888ce6b33381b3a3faeb554cabfc37) (same entries, filterable by rung, object and AI use).
 
@@ -24,9 +24,9 @@ Every claim climbs these rungs. AI makes rung 1 almost free; the real work is cl
 
 ## At a glance
 
-**By rung:** 🟢 5 Accepted: 7 · 🔵 4 Independently confirmed: 4 · 🟠 3 Survived kill tests: 3 · 🟡 2 Candidate: 4 · 🟤 Method test: 8 · 🟣 Theory / model: 1 · 🔴 Retracted: 1
+**By rung:** 🟢 5 Accepted: 7 · 🔵 4 Independently confirmed: 4 · 🟠 3 Survived kill tests: 3 · 🟡 2 Candidate: 4 · 🟤 Method test: 8 · 🟣 Theory / model: 2 · 🔴 Retracted: 1
 
-**By AI use:** Classic ML: 8 · Not stated: 7 · No AI: 7 · LLM / agent swarm: 6
+**By AI use:** Not stated: 8 · Classic ML: 8 · No AI: 7 · LLM / agent swarm: 6
 
 ## 🟢 5 Accepted
 
@@ -84,6 +84,7 @@ Every claim climbs these rungs. AI makes rung 1 almost free; the real work is cl
 | ID | Finding | Who | Object | AI | Posted | Next test | Links |
 |---|---|---|---|---|---|---|---|
 | BH-023 | **Dark matter from rotating primordial black holes: extended mass distributions and superradiance**<br>Theory: tiny black holes born in the first moments of the universe evaporate (Hawking radiation) before the first elements form, and spinning ones can also build dark matter clouds around themselves (superradiance). Modelling a realistic spread of masses instead of one mass changes the predicted dark matter amount by several orders of magnitude. | Valentina De Romeri, Anish Ghoshal, Agnese Tolino (@ahepgroup (shared it; link to authors not verified)) | Primordial BH / theory | Not stated | 2026-12-15 | Not an observation, so it can't climb the ladder directly. Testable only indirectly: dark matter abundance, gravitational-wave background, BBN limits. | [source](https://x.com/ahepgroup/status/2133134208793026646) · [paper/more](https://arxiv.org/abs/2612.24653) |
+| BH-029 | **Matsubara modes of Kerr black holes: horizon decomposition, exact residues, and excitation factors**<br>Pure theory of spinning (Kerr) black holes. A ringing black hole after a merger has a known set of 'notes' (quasinormal modes); this paper works out exact formulas for a second, less-studied family of frequencies tied to the horizon (Matsubara modes) and how strongly each gets excited, as a function of spin. | Hayato Motohashi | Gravitational waves | Not stated | 2026-12-15 | Indirect: whether these modes leave a measurable imprint in black hole ringdown signals from LIGO or future detectors. | [source](https://arxiv.org/abs/2612.24179) |
 
 ## 🔴 Retracted
 
@@ -121,6 +122,7 @@ Every claim climbs these rungs. AI makes rung 1 almost free; the real work is cl
 - **BH-026** A clean 'we found nothing' is real science: it recovers the known answer (BH21) and puts a number on how rare these pairs are.
 - **BH-027** The classic impostor for a gravitational-wave feature is the detector itself. Same lesson as Gaia's scan-law alias in BH-003.
 - **BH-028** Theory (BH-023) meets data here: this is how a hypothetical object gets a real test.
+- **BH-029** Black holes 'ring' like bells after a collision. This is the music theory behind that ringing. Shared by Lara.
 
 ---
 Data: [`data/tracker.json`](data/tracker.json) · [`data/tracker.csv`](data/tracker.csv) · Change history: [`CHANGELOG.md`](CHANGELOG.md)

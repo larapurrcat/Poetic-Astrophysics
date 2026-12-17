@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-17 (manual)
+- Added BH-029: Matsubara modes of Kerr black holes (arXiv 2612.24179), shared by Lara. Theory / model.
+
 ## 2026-12-17
 New entries:
 - BH-024: GWTC-6.0, LIGO-Virgo-KAGRA's final O4 catalogue (100 new candidates, 490 total; arXiv 2612.23563). Rung 5 Accepted.
