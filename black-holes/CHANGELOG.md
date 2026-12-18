@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-18
+New entries:
+- BH-030: Izanamisia, an isolated 5.4-solar-mass black hole found by Gaia DR4 microlensing (arXiv 2612.06217), plus 7 silver/bronze dark-lens candidates. Rung 3 Survived kill tests (one team so far).
+- BH-031: 3D atlas of the binary black hole population after GWTC-5 (arXiv 2612.27030); emerging (30, 10) Msun overdensity. Rung 2 Candidate.
+- BH-032: AT2021mhg, repeating partial tidal disruption candidate with a predicted next flare around February 2027 (arXiv 2612.03286; arXiv page not verified today, read via mirror). Rung 2 Candidate.
+- BH-033: Rubin follow-up of sub-solar-mass candidate S251112cm finds no optical counterpart (arXiv 2612.27087). Method test.
+
+Ladder moves: none. No linked evidence moved any existing entry (no independent RV follow-up for BH-001, no new TNS classifications found for BH-022's candidates, no Skydex review of tracked black hole claims).
+
+Other edits:
+- BH-028: linked the Rubin S251112cm follow-up (BH-033) in url2 and next_test.
+
+Not added: Gaia DR4 2.2 Msun dark companion (Zhang et al.) and HD 165353 (Mathur) on arXiv, both neutron star candidates rather than black holes.
+
 ## 2026-12-17 (manual)
 - Added BH-029: Matsubara modes of Kerr black holes (arXiv 2612.24179), shared by Lara. Theory / model.
 
