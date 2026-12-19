@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-19
+New entries:
+- BH-034: Six new "highly plausible" black holes with luminous companions in Gaia DR4 (arXiv 2612.29369, Mouzykantskii et al.). Rung 2 Candidate. Abstract not verified (arXiv rate-limited; from the astro-ph.HE listing).
+- BH-035: Gaia BH15, a ~37 Msun black hole at least 11.5 billion years old from the proto-Milky Way (arXiv 2612.11680). Rung 3 Survived kill tests.
+- BH-036: Nine OB + black hole binaries confirmed with radial velocities in Gaia DR4 (arXiv 2612.13669, KU Leuven). Rung 3 Survived kill tests (one group).
+- BH-037: Gaia DR4 re-weighs 14 historical black hole binaries; only Gaia BH1/BH2/BH3 clearly pass (arXiv 2612.06390). Method test.
+- BH-038: Repeated X-ray flares from TDEs AT 2022dsb and AT 2022dyt (arXiv 2612.28271, 2612.28577). Rung 2 Candidate. Details from listing, approx.
+- BH-039: ELG-61, uncatalogued isolated compact object in raw Gaia DR4 microlensing, by Far El (alphaXiv, Zenodo data). Rung 2 Candidate.
+- BH-040: ELG-52, Far El + Baslak refute Gaia DR4 candidate Gaia-BHOI-085 (FY Car) and audit all 126 catalogue rows (agent swarm). Method test.
+- BH-041: E(2)-steerable CNN for black hole spin and inclination from images (arXiv 2612.27966). Method test.
+
+Ladder moves: none. No linked evidence moved any existing entry (still no independent RV orbit for BH-001; no TNS classification change found for BH-022; no AT2021mhg flare yet for BH-032).
+
+Other edits:
+- BH-009: next_test notes the FY Car refutation (BH-040) and the six outside candidates (BH-034).
+- BH-032: next_test links the sibling repeat-flare TDEs (BH-038).
+
+Not added: GWTC-6.0 introduction paper (arXiv 2612.29073), part of BH-024. MG B2016+112 Chandra press (Dec 13) is already BH-025.
+
 ## 2026-12-18
 New entries:
 - BH-030: Izanamisia, an isolated 5.4-solar-mass black hole found by Gaia DR4 microlensing (arXiv 2612.06217), plus 7 silver/bronze dark-lens candidates. Rung 3 Survived kill tests (one team so far).
