@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-20
+New entries:
+- BH-042: Oddball Worlds (Antimatter543), a public-archive audit of Gaia DR4's 29 "uncertain" black hole rows: 10 explained, 2 still weakly supported (BHOI-099, BHOI-059), 17 undecidable. AI agents used. Method test.
+- BH-043: Varun Mathur's Zenodo note shows Gaia-BHOI-091's 39.7-day orbit fails a period-alias test (~260 days fits better). Method test.
+- BH-044: Varun Mathur, Gaia's 26 dormant black holes disfavour pulsar-like natal kicks (Zenodo preprint). Rung 2 Candidate.
+- BH-045: Varun Mathur X thread, Gaia epoch velocities refute 790 of 840 testable BH-like orbits. Post not read directly (not verified), date approx. Method test.
+- BH-046: GNz7q-ENT, a tidal disruption event in a quasar at z=7.19 (arXiv 2609.30441). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-047: Superradiant reverberation mapping, boson clouds in black hole X-ray echoes (arXiv 2612.27360). Theory / model.
+- BH-048: RUBIES census of 46 broad-line AGN at 3<z<9 beyond little red dots (arXiv 2612.29432). Rung 2 Candidate.
+
+Ladder moves: none. No linked evidence moved any existing entry (still no independent RV orbit for BH-001; no TNS classification change found for BH-022; no AT2021mhg flare yet for BH-032; no Skydex review found). No new arXiv listing since Friday 18 December (weekend).
+
+Other edits:
+- BH-001: next_test notes BH-042's archive-only support for BHOI-059 (not a new test, so no move).
+- BH-009: next_test links BH-042 and BH-043.
+
 ## 2026-12-19
 New entries:
 - BH-034: Six new "highly plausible" black holes with luminous companions in Gaia DR4 (arXiv 2612.29369, Mouzykantskii et al.). Rung 2 Candidate. Abstract not verified (arXiv rate-limited; from the astro-ph.HE listing).
