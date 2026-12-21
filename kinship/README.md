@@ -12,12 +12,13 @@ other merger's.
 
 ## Status
 
-- [x] Data: posterior samples for 349 of the 350 events with public parameter estimates, O1 to O4c
+- [x] Data: posterior samples for all 350 events with per-event parameter estimates on Zenodo, O1 to O4c
   (GWTC-2.1, GWTC-3, GWTC-4.0/4.1, GWTC-5.0, GWTC-6.0; GW170817's samples are only on the LIGO DCC).
+  IMRPhenomXPHM / XPHM-SpinTaylor for every event where it exists, so all pairs are compared like for like.
 - [x] **Gate 0 passed**: reproduces LVK's published O4a overlap scores (rank correlation 0.95) and
   recovers fake lensed twins; thresholds frozen before the full run. See [GATE0.md](GATE0.md).
-- [ ] Full twin ranking over ~60,000 pairs
-- [ ] Loner ranking
+- [x] Full twin ranking over 61,075 pairs: no confirmed twin, one lead (GW250906 + GW250917). See [RESULTS.md](RESULTS.md)
+- [x] Loner ranking (black holes and neutron star mergers separately)
 - [ ] Deep vetting of top pairs (joint re-analysis of both signals)
 
 ## Layout

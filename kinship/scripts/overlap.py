@@ -60,7 +60,11 @@ def log10_overlap(X1, H1, X2, H2, chunk=400):
     d = X1.shape[1]
     lognorm = -0.5 * d * np.log(2 * np.pi) - np.log(np.diag(L)).sum()
     tot = []
-    for shift in (-2 * np.pi, 0.0, 2 * np.pi):
+    # a shifted copy only matters if some sample pair is within ~8 sigma of each other across the 0/2pi seam
+    sig = np.sqrt(S[RA, RA]); shifts = [0.0]
+    if X1[:, RA].min() - X2[:, RA].max() + 2 * np.pi < 8 * sig: shifts.append(2 * np.pi)
+    if X2[:, RA].min() - X1[:, RA].max() + 2 * np.pi < 8 * sig: shifts.append(-2 * np.pi)
+    for shift in shifts:
         Y2 = X2.copy(); Y2[:, RA] += shift
         Z2 = Y2 @ Linv.T
         for i in range(0, len(X1), chunk):

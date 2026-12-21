@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import overlap as O
 
 EV = {}
+COLS = ["event1", "event2", "log10_overlap", "log10_mc_quick", "log10_gauss"]
 GAUSS_CUT = -10.0  # pairs whose Gaussian-approx overlap is below this skip the exact KDE (checked on O4a)
 
 def init(paths, n):
@@ -53,6 +54,7 @@ if __name__ == "__main__":
             rows.append(r)
             if (i + 1) % 2000 == 0:
                 print(i + 1, flush=True)
-    df = pd.DataFrame(rows, columns=["event1", "event2", "log10_overlap", "log10_mc_quick", "log10_gauss"])
+                pd.DataFrame(rows, columns=COLS).to_csv(a.out + ".partial", index=False)
+    df = pd.DataFrame(rows, columns=COLS)
     df.sort_values("log10_overlap", ascending=False).to_csv(a.out, index=False)
     print("wrote", a.out)
