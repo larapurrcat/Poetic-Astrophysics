@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-21
+New entries:
+- BH-049: Gaia DR4 search for ellipsoidal binaries with compact companions, 6,224 candidates (366 strictest) as an RV follow-up list (arXiv 2612.27483, Pawlak et al.). Method test.
+- BH-050: LLM agents (AgenticEvolve) evolve inflation models that give asteroid-mass primordial black hole dark matter (arXiv 2612.03968). Theory / model. Model not named.
+- BH-051: EP J182730.0-095633, faint black hole X-ray binary candidate from Einstein Probe + NICER, accepted in MNRAS (arXiv 2612.08751). Rung 2 Candidate. Missed in earlier sweeps.
+
+Ladder moves: none. No linked evidence moved any existing entry (still no independent RV orbit for BH-001; no TNS classification change found for BH-022; no AT2021mhg flare yet for BH-032; no Skydex black hole entry or review found, Skydex compact-object entries are white dwarfs). arXiv /new pages still served cached 18 Dec listings, so Monday's listing may be missed; tomorrow's run should re-check.
+
+Not added: Far El's technosignature swarm post (not about black holes); 2612.27354 dark photon superradiance limits and 2612.28356 warped disks in NGC 5548 (borderline, noted for later).
+
 ## 2026-12-20
 New entries:
 - BH-042: Oddball Worlds (Antimatter543), a public-archive audit of Gaia DR4's 29 "uncertain" black hole rows: 10 explained, 2 still weakly supported (BHOI-099, BHOI-059), 17 undecidable. AI agents used. Method test.

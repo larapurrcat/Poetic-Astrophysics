@@ -766,5 +766,53 @@
     "ladder": "2 Candidate",
     "next_test": "Does the flat density hold in other JWST fields, and how does it compare with the LRD population (BH-019, BH-020)?",
     "lesson": "Separating the weird objects from the normal ones changes the story. Define your sample before you count."
+  },
+  {
+    "id": "BH-049",
+    "title": "Gaia DR4 ellipsoidal binaries: 6,224 stars that may be stretched by hidden black holes or neutron stars",
+    "summary": "The Gaia variability team searched DR4 light curves for large-amplitude ellipsoidal modulation, where a star is tidally stretched into an egg shape by a heavy companion. Using a modified minimum mass ratio (mMMR) cut they list 6,224 candidates (mMMR > 0.5), 2,603 stricter (mMMR > 1) and 366 strictest (mMMR > 1 at 3 sigma), plus three highlighted cross-matches with Gaia spectroscopic binaries. A follow-up target list, not a set of claimed black holes.",
+    "who": "M. Pawlak, T. Mazeh, M. Ratajczak, L. Wyrzykowski, L. Eyer et al. (Gaia collaboration)",
+    "x_handle": "",
+    "url": "https://arxiv.org/abs/2612.27483",
+    "url2": "https://arxiv.org/list/astro-ph/new",
+    "object": "Dormant BH binary",
+    "ai_used": "No AI",
+    "ai_setup": "Classic selection (mMMR + period-luminosity pre-selection); no ML mentioned in the abstract.",
+    "posted": "2026-12-16",
+    "ladder": "Method test",
+    "next_test": "Radial-velocity follow-up of the 366 strictest candidates; cross-match with the Gaia DR4 astrometric BH catalogue (BH-009) and the outside candidates (BH-034).",
+    "lesson": "A third independent way Gaia can feel a hidden black hole: not the wobble, not the velocity, but the shape of the star itself. A shortlist like this is a public treasure map."
+  },
+  {
+    "id": "BH-050",
+    "title": "LLM agents evolve inflation models that make primordial black hole dark matter (AgenticEvolve)",
+    "summary": "LLM agents running in parallel 'islands' propose and numerically test single-field inflation potentials that would produce asteroid-mass primordial black holes as all of dark matter while staying consistent with CMB data. They report dozens of working potentials under both Planck and ACT DR6 spectral-index constraints. v2 posted 10 Dec.",
+    "who": "Ze-Yu Peng, Qing-Yu Lan, Zhan-He Wang, Gen Ye, Jun Zhang, Yun-Song Piao",
+    "x_handle": "",
+    "url": "https://arxiv.org/abs/2612.03968",
+    "url2": "https://arxiv.org/abs/2610.31326",
+    "object": "Primordial BH / theory",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "AgenticEvolve: LLM-driven evolutionary program search, persistent agent sessions on parallel islands. Model not named in the abstract.",
+    "posted": "2026-12-03",
+    "ladder": "Theory / model",
+    "next_test": "Independent check that the agent-found potentials are not fine-tuned artefacts; observational tests of asteroid-mass PBHs (microlensing, gravitational-wave background).",
+    "lesson": "AI agents are not only for searching data: here they search the space of ideas. The kill test is still a human checking the physics."
+  },
+  {
+    "id": "BH-051",
+    "title": "EP J182730.0-095633: a faint new black hole X-ray binary candidate seen by Einstein Probe",
+    "summary": "Einstein Probe + NICER spectra of the September 2024 outburst stayed in a hard power-law state; 9 of 20 spectra need an extra soft (disc) component. High-spin solutions fit a stellar-mass black hole at roughly 1-25 kpc accreting at ~0.1% of Eddington. Accepted in MNRAS (v2, 15 Dec). The abstract does not spell out the evidence for the black hole label (no dynamical mass), so treat as a candidate.",
+    "who": "ZhiMin Ye, ChangSheng Shi",
+    "x_handle": "",
+    "url": "https://arxiv.org/abs/2612.08751",
+    "url2": "",
+    "object": "X-ray binary BH",
+    "ai_used": "No AI",
+    "ai_setup": "Classic X-ray spectral fitting.",
+    "posted": "2026-12-05",
+    "ladder": "2 Candidate",
+    "next_test": "A dynamical mass: optical/IR spectroscopy of the companion star in quiescence to show the compact object is above ~3 Msun.",
+    "lesson": "X-ray 'personality' (hard state, disc shape) says 'probably a black hole', but only weighing it says 'definitely'."
   }
 ]
