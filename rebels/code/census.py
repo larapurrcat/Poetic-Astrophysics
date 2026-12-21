@@ -3,6 +3,7 @@
 Inputs
   SAMPLES_DIR  per-event .npz posterior samples (from fetch_samples.py)
   POP_FILE     LVK GWTC-6.0 population result ChiEffMixture_VarCut1.h5 (zenodo.org/records/25102420)
+  PDET_FILE    (optional) relative detectability vs chi_eff per mass window, from pdet_chi.py
 Outputs (OUTDIR)
   census.csv   one row per event
   summary.json headline numbers, incl. the noise-only false-alarm test
@@ -139,6 +140,18 @@ CRITERIA = {
 }
 
 
+PDET = None  # optional: relative detectability vs chi_eff per mass window (pdet_chi.py)
+
+
+def pdet_factor(m1, xg):
+    if PDET is None:
+        return np.ones_like(xg)
+    name = ["A_lt12", "B_12_20", "C_20_45", "D_gt45"][int(np.digitize(m1, [12, 20, 45]))]
+    c, p = PDET["centers"], PDET[name]
+    ok = np.isfinite(p)
+    return np.interp(xg, c[ok], p[ok])
+
+
 def null_test(gauss, pe_prior, pop, nsim=2000, cuts=tuple(CRITERIA)):
     """Draw each event's true chi_eff from LVK's population with the chi_eff<0 part removed,
     add that event's own measurement noise, and count how many would pass each Bayes-factor cut."""
@@ -150,7 +163,8 @@ def null_test(gauss, pe_prior, pop, nsim=2000, cuts=tuple(CRITERIA)):
     for L, mu, sig, m1, q in gauss:
         prior = pe_prior(np.full_like(xs, q), xs)
         i = np.clip(np.searchsorted(m1g, m1), 0, len(m1g) - 1)
-        cdfs = np.cumsum(R[:, i, :] * pos[None, :], axis=1)
+        # true values of DETECTED binaries: population x detectability
+        cdfs = np.cumsum(R[:, i, :] * (pos * pdet_factor(m1, xg))[None, :], axis=1)
         cdfs /= cdfs[:, -1:]
         dr = RNG.integers(0, len(R), nsim)
         u = RNG.uniform(size=nsim)
@@ -176,7 +190,10 @@ def null_test(gauss, pe_prior, pop, nsim=2000, cuts=tuple(CRITERIA)):
 
 
 def main():
+    global PDET
     samples_dir, pop_file, outdir = sys.argv[1:4]
+    if len(sys.argv) > 4:
+        PDET = dict(np.load(sys.argv[4]))
     files = sorted(glob.glob(os.path.join(samples_dir, "*.npz")))
     pe_prior = build_pe_prior()
     pop = load_population(pop_file)

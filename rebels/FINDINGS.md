@@ -1,4 +1,41 @@
-# Rebels: first results (21 Dec 2026)
+# Rebels: results (21 Dec 2026)
+
+## Update, evening 21 Dec: selection effects + mass-dependent fit (the hint survives)
+Now using LVK's cumulative O1-O4c injection campaign (zenodo 22286569) to correct for the fact that
+detectors hear wrong-way spinners less easily (30 to 60% less, depending on mass).
+
+Model: each binary is either **aligned** (born together, chi_eff >= 0) or in a **messy-spin** group whose
+spins point in many directions; a share `g` of that group spins wrong-way (g = 0.5 fully random,
+g = 0 never). Fraction `f` of messy-spin binaries is fitted separately in 4 mass windows. Evidence from
+nested sampling (`code/sel_fit.py`, results in `results/selection/`).
+
+| Question | Answer (ln Bayes factor) |
+|---|---|
+| Is a messy-spin group needed at all? | Yes, overwhelmingly (+18 vs aligned-only) |
+| Does it change with mass? | Yes, strongly (+11 vs one fraction for all masses) |
+| Do some of them spin wrong-way? | Yes, ~30-40 : 1 (+3.7 vs a messy group that never goes wrong-way; +2.8 to +3.4 when the assumed mass distribution changes) |
+
+| Window (heavier BH) | messy-spin share f | share of those going wrong-way g | **wrong-way share of all binaries** |
+|---|---|---|---|
+| < 12 suns | 4% (0-16%) | | about 1% |
+| **12-20 suns** | **77% (48-97%)** | 18% (5-38%), leans forward | **14% (3-30%)** |
+| 20-45 suns | 8% (3-18%) | | about 2% |
+| **> 45 suns** | **74% (42-97%)** | 36% (13-49%), close to fully random | **26% (7-43%)** |
+
+Noise-only test with selection effects included: 12-20 window, 3 confident rebels vs 0.35 expected (p = 0.008).
+
+**Reading:** two "rebel districts" with different personalities. Above 45 suns the messy group looks
+fully random, the classic fingerprint of black holes meeting in dense star clusters (often black holes
+that are themselves products of earlier mergers). At 12-20 suns the group is messy but leans forward,
+so only some go wrong-way: a different, unexplained birth channel worth naming. In the 20-45 band almost
+everything is aligned, which makes GW250813 (34 suns, solid rebel) a genuine outlier, about a 2% kind of binary there.
+
+Remaining caveats: fixed fiducial mass/redshift distribution for the selection weights (varied, results
+stable); random-spin magnitudes uniform up to 0.99; per-event likelihoods from posterior samples.
+This agrees with, and is independent of, LVK's own GWTC-6 mixture-fraction fit (regions B and D).
+
+---
+## First pass (afternoon 21 Dec)
 
 ![census](figures/rebels_census.png)
 
