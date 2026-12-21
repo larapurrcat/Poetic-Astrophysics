@@ -10,8 +10,8 @@ the final atlas will be designed on top of these raw portraits.
 ## What each portrait holds
 | File | What it is |
 | --- | --- |
-| `<event>_real.wav` | 6 s of the real detector strain around the merger, whitened and band-passed 20–500 Hz, real speed. Nothing synthesized. |
-| `<event>_qscan.png` | Q-transform (time–frequency image) of the loudest detector: the chirp as the detector saw it. |
+| `<event>_real.wav` | 8 s of the real detector strain around the merger, whitened and band-passed 20–500 Hz, real speed. Nothing synthesized. |
+| `<event>_qscan.png` | Q-transform (time–frequency image) of the loudest detector, window sized to show the chirp from ~30 Hz: the chirp as the detector saw it. |
 | `<event>.json` | Masses, spins, distance, redshift, SNR (medians + 90% bounds), detectors with data, refined merger time. |
 
 ## Data sources
