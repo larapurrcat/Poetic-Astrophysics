@@ -4,7 +4,7 @@ A public atlas of every merger in **GWTC-6** (LIGO-Virgo-KAGRA's O4c run, Jan–
 released Dec 2026): for each event, its real sound, its real image and its numbers.
 68 events in total (67 binary black holes + 1 neutron star–black hole, GW250206_212530).
 
-Status: **step 1, neutral extraction** (no artistic choices yet). The look and the sound of
+Status: **step 1, neutral extraction: done for all 68** (no artistic choices yet). See `atlas/contact.png` for all Q-scans at a glance.
 the final atlas will be designed on top of these raw portraits.
 
 ## What each portrait holds
