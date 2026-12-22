@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-22
+New entries:
+- BH-052: OpenOrbit, an independent refit of Gaia DR4 with 45 black hole candidates (arXiv 2612.30798, El-Badry et al.). Rung 2 Candidate.
+- BH-053: ELG-63, a dark ~2.4 Msun companion on a ten-year orbit, by Far El; its sibling ELG-62 was withdrawn as a mass-gap claim. Rung 2 Candidate.
+- BH-054: AT2018fyk, a tidal disruption that may point to a hidden black hole pair (arXiv 2612.31160). Rung 2 Candidate.
+- BH-055: EP261006a / AT 2026aetp, a possible tidal disruption event from Einstein Probe (GCN 45826, 45868). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-056: Varun Mathur's four Zenodo notes stress-testing Gaia DR4 suspects, with disclosed Claude use. Method test.
+- BH-057: Isolated vs paired black hole masses (arXiv 2612.11908). Theory / model. Missed in earlier sweeps.
+- BH-058: The direct wave in merger signals is not a clean horizon probe (accepted in PRL; follow-up arXiv 2612.31193). Method test. Main paper missed in earlier sweeps.
+- BH-059: How LISA could guide telescopes before massive mergers (arXiv 2612.29942). Method test.
+- BH-060: Claude agents finish two open black hole theory calculations (Anthropic, 17 Nov). Theory / model. Missed in earlier sweeps.
+
+Ladder moves: none. Closest call was BH-009: OpenOrbit recovers 24 of its 26 black holes, but it was already on rung 5. No independent RV orbit found for BH-001, and no AT2021mhg flare found for BH-032.
+
+Other edits:
+- BH-001, BH-009: next_test points to OpenOrbit; BH-009 now records its A&A acceptance (14 Nov 2026).
+- BH-034: abstract details filled in (they were unverified since 19 Dec); three of the six orbits have independent support, from the same team, so no move.
+- BH-043: ai_used changed from "Not stated" to "LLM / agent swarm", because the note carries an AI-assistance disclosure.
+- BH-024, BH-031: linked the GWTC-6.0 population results.
+
+Limits today: arXiv paper pages were rate-limited, so BH-052, BH-054 and BH-059 were read through mirrors. TNS pages could not be opened, so classifications (BH-022, BH-055) were not checked. The astro-ph.HE listing read was Monday 21 December; the astro-ph.GA page was a stale 8 December copy, and Tuesday's listings were not visible. Skydex's front page showed no black hole entry; the nearest is Varun Mathur's UCAC2 9255556, a 2.4 Msun companion described as heaviest neutron star or lightest black hole.
+
+Not added: TDE review by Yao (2612.29943), Caronte stellar-dynamics model (2612.29508), LISA and neural-inference tools (2612.30837, 2612.31042).
+
 ## 2026-12-21
 New entries:
 - BH-049: Gaia DR4 search for ellipsoidal binaries with compact companions, 6,224 candidates (366 strictest) as an RV follow-up list (arXiv 2612.27483, Pawlak et al.). Method test.
