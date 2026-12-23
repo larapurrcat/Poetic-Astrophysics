@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-23
+New entries:
+- BH-061: Gaia's Eleven: 'Djoua', a black hole circled by a Sun-like star every 1.31 days, plus ten more candidates (arXiv 2612.33435). Rung 3 Survived kill tests.
+- BH-062: LAMOST checks Gaia's black hole list: one orbit falls apart, two pass a spot check (arXiv 2612.09854). Method test. Missed in earlier sweeps.
+- BH-063: AS 386: Gaia DR4 revives an old, disputed black hole suspect (and LB-1 stays undecided) (arXiv 2612.04725). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-064: How do you build Gaia BH21? Three recipes for a black hole with a white dwarf partner (arXiv 2612.32759). Theory / model.
+- BH-065: AzTEC-1: a possible pair of giant black holes in a dusty galaxy at z = 4.34 (arXiv 2609.01711). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-066: Kicked black holes? 100,000 quasars show a faint statistical trace of recoil (arXiv 2605.04781). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-067: 352 radio-loud giant black hole candidates in the early universe (WERGS XIII) (arXiv 2603.28044). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-068: When the rhythm breaks: black hole pairs pushed together beside a giant black hole (arXiv 2612.33272). Theory / model.
+- BH-069: Off by a mile: using a lensed merger to tell if it happened beside a giant black hole (arXiv 2612.16611). Theory / model. Missed in earlier sweeps.
+- BH-070: Two black hole families, two spin habits (GWTC-5) (arXiv 2612.18144). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-071: TDE 2025aarm: a nearby star-shredding caught early, with two scales agreeing (arXiv 2612.02412). Rung 3 Survived kill tests. Missed in earlier sweeps.
+
+Ladder moves: none. Closest calls:
+- BH-034: five of the six candidates were found again by a separate team (BH-061), but from the same Gaia data. Its test asks for ground-based velocities.
+- BH-001: LAMOST adds one independent velocity that sits close to the predicted orbit (BH-062). Its test asks for the full orbit.
+- BH-052: its 1.31-day system appears to be Djoua (BH-061), again from Gaia data.
+
+Other edits:
+- BH-001, BH-009, BH-010, BH-034, BH-052: next_test updated with the links above. BH-001 also notes that its arXiv paper (v3) withdraws earlier priority statements.
+
+Limits today: arXiv pages were rate-limited, so OpenOrbit's full text and the full Gaia's Eleven HTML could not be read, and several abstracts came from mirrors. The gr-qc listing read was Tuesday 22 December; the newest astro-ph.HE listing available was Monday 21 December, so Tuesday's was covered by search only. The astro-ph.GA listing was not read. TNS classifications (BH-022, BH-055) were not checked. No AT2021mhg flare turned up in searches (BH-032). Skydex's front page showed no new black hole entry. No new X posts from the AI hunters turned up in search; X was not read directly.
+
+Not added: a claim of echoes after a merger called "GW260911" (only source is a low-quality news site that names no paper, not verified); Mrk 279 disk echoes (2612.33410); machine learning for X-ray modelling, a review chapter (2612.32461); ringdown spins, a review (2612.11045); 33 compact-object candidates, mostly neutron-star range (2612.09075).
+
 ## 2026-12-22
 New entries:
 - BH-052: OpenOrbit, an independent refit of Gaia DR4 with 45 black hole candidates (arXiv 2612.30798, El-Badry et al.). Rung 2 Candidate.
