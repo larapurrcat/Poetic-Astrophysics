@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-24
+New entries:
+- BH-072: A sleeping ultramassive black hole weighed 7.1 billion years back with the first 'Einstein spiral' lens (arXiv 2612.37694). Rung 2 Candidate.
+- BH-073: 'Carmine', a little red dot whose flicker points to a 1.8-billion-Sun black hole (arXiv 2612.38301). Rung 2 Candidate.
+- BH-074: The star S1-13 limits the hidden mass around Sgr A* (arXiv 2612.38363, accepted by ApJL). Method test.
+- BH-075: An empty gap between neutron stars and black holes in Gaia DR4 (arXiv 2612.15148). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-076: Repeated mergers as a fast route to intermediate-mass black holes (arXiv 2612.35667, in press at ApJL). Theory / model.
+- BH-077: Audit of BHOI-027, BHOI-123 and FY Car (Zenodo 25560605, Kadlec). Method test.
+- BH-078: Scorecard for 84 community dark-companion claims (rpinho, Claude agents). Method test. Missed in earlier sweeps.
+- BH-079: Statistical test of whether Sgr A* is a Kerr black hole (arXiv 2612.36072). Method test.
+
+Ladder moves: none. Closest call:
+- BH-001: the scorecard (BH-078) moves Gaia-BHOI-059 to 'survives', but without new ground-based spectra. Its test asks for the full orbit.
+
+Other edits:
+- BH-001, BH-006, BH-009, BH-040, BH-053, BH-062: next_test updated with links to the entries above.
+
+Limits today: re-checks were done by targeted searches for the most active entries, not a separate search for all 71. arXiv paper pages and most GitHub pages were rate-limited, so new papers were read as abstracts on mirrors or in listings. The astro-ph.HE listing read was Wednesday 23 December; the gr-qc page was a copy saved on 23 December, and its last part was not read. Tuesday's astro-ph.HE listing was not read, and the astro-ph.GA page was a stale 8 December copy, so its papers came from search. Skydex's front page showed no new black hole entry. TNS pages could not be opened: BH-022 not checked, and BH-055 still has no confirmed class in the sources read (latest circular found: GCN 46255, 13 November). OpenOrbit's full text (BH-052) was still unreachable. X was not read directly.
+
+Found but not read, for the next run: Skydex pull requests 1233 (BHOI-123 "one-year illusion"), 462 (63 community "new black holes", "none established"), 405, 431, 432, 479, 986 and 2370; GitHub audits krn17/gaia-dr4-bh-gating-gams-audit and quire-1f916/gaia-dr4-bh-audit.
+
+Not added: LISA and very distant black holes (2612.35602); Kerr jet simulations (2612.36367); microquasar 1E 1740.7-2942 outflow (2612.36224); intermediate-mass black holes fed by repeated star-shredding (2612.23485); joint JWST and LIGO limits on first-star black holes (2612.36375); a 3.2 Msun suspect that Varun Mathur himself rates below 2% likely to be a black hole (Zenodo 25331894).
+
 ## 2026-12-23
 New entries:
 - BH-061: Gaia's Eleven: 'Djoua', a black hole circled by a Sun-like star every 1.31 days, plus ten more candidates (arXiv 2612.33435). Rung 3 Survived kill tests.
