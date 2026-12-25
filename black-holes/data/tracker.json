@@ -12,7 +12,7 @@
     "ai_setup": "Autonomous agent swarm on Gaia DR4 astrometry plus public HERMES spectra. Data: doi.org/10.5281/zenodo.25082950",
     "posted": "2026-12-13",
     "ladder": "3 Survived kill tests",
-    "next_test": "Radial-velocity spectra across the full 141.6-day orbit from an independent team, then Gaia DR5 astrometry. Note: the BH-042 audit independently finds BHOI-059 'still weakly supports a dark companion' (archive-only, not a new test). OpenOrbit (BH-052) promotes 3 'uncertain' DR4 rows; check whether BHOI-059 is one of them (not verified). LAMOST (BH-062) adds one independent velocity from 8 Dec 2023: -35.6 km/s against a predicted -41.6, close to the orbit, but one night is not a full orbit, so no move. The arXiv paper is now v3 and withdraws its earlier priority statements. The Skydex scorecard (BH-078) moves BHOI-059 to 'survives', using Gaia and archive data rather than new spectra, so no move.",
+    "next_test": "Radial-velocity spectra across the full 141.6-day orbit from an independent team, then Gaia DR5 astrometry. Note: the BH-042 audit independently finds BHOI-059 'still weakly supports a dark companion' (archive-only, not a new test). OpenOrbit (BH-052) promotes 3 'uncertain' DR4 rows; check whether BHOI-059 is one of them (not verified). LAMOST (BH-062) adds one independent velocity from 8 Dec 2023: -35.6 km/s against a predicted -41.6, close to the orbit, but one night is not a full orbit, so no move. The arXiv paper is now v3 and withdraws its earlier priority statements. The Skydex scorecard (BH-078) moves BHOI-059 to 'survives', using Gaia and archive data rather than new spectra, so no move. Version 3 (17 Dec) keeps the 8.5 Msun mass, puts the black hole probability at 0.85 to 0.89 (0.24 on the most sceptical assumptions) and names the best dates for velocities: around 5 May and 23 September 2027.",
     "lesson": "Pick an ESA 'uncertain' candidate and run the known impostor tests. That is the audit project."
   },
   {
@@ -140,7 +140,7 @@
     "ai_setup": "Astrometric orbit fitting; companion >5 Msun and >2x the visible star.",
     "posted": "2026-12-02",
     "ladder": "5 Accepted",
-    "next_test": "RV follow-up of the 29 uncertain entries; Gaia DR5. Watch: ELG-52 (BH-040) refutes Gaia-BHOI-085 (FY Car); BH-034 adds six candidates outside the catalogue. Also: BH-042 public-archive audit of the 29 uncertain rows; BH-043 knocks down BHOI-091. OpenOrbit (BH-052) recovers 24 of the 26 with a separate pipeline; find out why 2 are missing. LAMOST (BH-062) contradicts the orbit of Gaia-BHOI-027. A Zenodo audit (BH-077) finds that BHOI-123's orbit hangs on a single epoch.",
+    "next_test": "RV follow-up of the 29 uncertain entries; Gaia DR5. Watch: ELG-52 (BH-040) refutes Gaia-BHOI-085 (FY Car); BH-034 adds six candidates outside the catalogue. Also: BH-042 public-archive audit of the 29 uncertain rows; BH-043 knocks down BHOI-091. OpenOrbit (BH-052) recovers 24 of the 26 with a separate pipeline; find out why 2 are missing. LAMOST (BH-062) contradicts the orbit of Gaia-BHOI-027. A Zenodo audit (BH-077) finds that BHOI-123's orbit hangs on a single epoch. Four suspects are explained away in BH-090, and an audit of 99 rows (BH-093) finds no false alarm among the 26.",
     "lesson": "The source catalogue everyone is mining."
   },
   {
@@ -220,7 +220,7 @@
     "ai_setup": "Proper-motion stellar kinematics.",
     "posted": "2026-12 (approx.)",
     "ladder": "3 Survived kill tests",
-    "next_test": "More high-velocity stars; radio/X-ray accretion signal.",
+    "next_test": "More high-velocity stars; radio/X-ray accretion signal. Gaia DR4 cannot help: its apparent fast stars near the core are spurious (https://skydex.org/omega-cen-gaia-dr4-fast-core-stars-spurious).",
     "lesson": "IMBHs are the missing-link class."
   },
   {
@@ -396,7 +396,7 @@
     "ai_setup": "Classic X-ray imaging plus integral-field spectroscopy and lens modelling. No AI mentioned.",
     "posted": "2026-12-13",
     "ladder": "4 Independently confirmed",
-    "next_test": "Deeper imaging to measure whether the pair is bound and how fast it is sinking; radio VLBI of both nuclei.",
+    "next_test": "Deeper imaging to measure whether the pair is bound and how fast it is sinking; radio VLBI of both nuclei. Now challenged: BH-087 argues that the separation depends on the lens model and that the second black hole is not established. The rung is held because the challenge is one preprint that is not peer reviewed and does not rule the pair out.",
     "lesson": "Two independent instruments (X-ray and optical spectra) agreeing is what lifts a claim above 'candidate'. Lensing is a free natural telescope."
   },
   {
@@ -476,7 +476,7 @@
     "ai_setup": "Nested-sampling Bayesian microlensing fits, popclass and DarkLensCode for black hole probability (ML use not stated).",
     "posted": "2026-12 (approx., early December)",
     "ladder": "3 Survived kill tests",
-    "next_test": "Independent team refits the Gaia DR4 + ground photometry; high-resolution imaging years later to check that no luminous lens appears. Silver candidates need better parallaxes.",
+    "next_test": "High-resolution imaging: in mid-2027 the lens should sit 176 +/- 15 mas from the source star, and a black hole would show nothing there. Three outside refits now agree on a dark lens of about 5 to 6 Msun: Mathur (https://skydex.org/izanamisia-probable-isolated-black-hole-gaia-dr4), Elghamry (BH-089) and Guillochon (24 Dec). They reuse the same Gaia position data, so the rung is held. BH-089 also casts doubt on two silver candidates.",
     "lesson": "Black holes can be found with no partner at all, just by the shadow-play they make on starlight. A whole second Gaia DR4 catalogue to audit."
   },
   {
@@ -508,7 +508,7 @@
     "ai_setup": "Fallback-rate template and TDE model fits (ML not mentioned).",
     "posted": "2026-12-02",
     "ladder": "2 Candidate",
-    "next_test": "A third flare near February 2027 in ZTF/ATLAS/Rubin light curves (anyone can check public photometry). Siblings: AT 2022dsb and AT 2022dyt re-flared in X-rays (BH-038).",
+    "next_test": "A third flare near February 2027 in ZTF/ATLAS/Rubin light curves (anyone can check public photometry). Siblings: AT 2022dsb and AT 2022dyt re-flared in X-rays (BH-038). BH-092 shows why the exact position of each flare matters for repeat claims.",
     "lesson": "The best claims come with a date: a prediction you can check on a calendar."
   },
   {
@@ -524,7 +524,7 @@
     "ai_setup": "Image-difference pipeline and candidate filtering (details not verified).",
     "posted": "2026-12-16",
     "ladder": "Method test",
-    "next_test": "LVK significance and source classification of S251112cm; deeper coverage of the rest of the sky map.",
+    "next_test": "LVK significance and source classification of S251112cm; deeper coverage of the rest of the sky map. An outside reanalysis recovers the signal but rates it marginal, about 2 sigma (https://skydex.org/ligo-o4c-s251112cm-pbh-eccentric-survey).",
     "lesson": "Silence is data: no kilonova removes some neutron star models, but absence of evidence covers only the sky you looked at."
   },
   {
@@ -620,7 +620,7 @@
     "ai_setup": "Not stated in the abstract (author's other ELG papers use the Ruliad agent swarm).",
     "posted": "2026-12-16",
     "ladder": "2 Candidate",
-    "next_test": "2027 direct imaging: a luminous lens would appear ~73-81 mas from the source, a 1.4-5 Msun remnant would show nothing at ~163-218 mas.",
+    "next_test": "2027 direct imaging: a luminous lens would appear ~73-81 mas from the source, a 1.4-5 Msun remnant would show nothing at ~163-218 mas. An outside refit (15 Dec) weakens the case against an ordinary star and moves the predicted 2027 position to about 77 mas northeast of the source (https://skydex.org/elg-61-j175939).",
     "lesson": "A good candidate paper ends with a prediction a telescope can check, not with a claim."
   },
   {
@@ -668,7 +668,7 @@
     "ai_setup": "Page states AI agents did the data gathering and drafting; repo has a CLAUDE.md (contents not read). Evidence table: gaia_bh_evidence.csv on the site. MIT licence.",
     "posted": "2026-12-03",
     "ladder": "Method test",
-    "next_test": "Radial-velocity follow-up of BHOI-099 to settle 101 vs ~1,500 days; someone re-checking the 17 'undecidable' rows with new spectra.",
+    "next_test": "Radial-velocity follow-up of BHOI-099 to settle 101 vs ~1,500 days; someone re-checking the 17 'undecidable' rows with new spectra. BHOI-099 is still disputed: one note's refit finds no other period than 101 days (https://doi.org/10.5281/zenodo.25339810), while BH-093 finds that a 1,668-day brown dwarf orbit fits it too.",
     "lesson": "This is almost exactly our planned audit project, already done in public. Read it first, then go after the 17 it couldn't decide. 'A flat light curve is not support for a black hole.'"
   },
   {
@@ -705,19 +705,19 @@
   },
   {
     "id": "BH-045",
-    "title": "Gaia's own velocities refute 94% of 'black hole' orbits they can judge",
-    "summary": "X thread: in an all-sky search of Gaia DR4 epoch radial velocities, 1,404 orbits looked like black holes; 840 could be tested against the velocities and 790 failed. Numbers from the search snippet of the post; post not read directly here (not verified). Date approx. (early Dec 2026).",
+    "title": "Gaia's own positions refute 94% of the 'black hole' orbits seen in its velocities",
+    "summary": "An all-sky search of Gaia DR4's epoch velocities finds 1,404 orbits that would need a companion above 3 Msun. Gaia's positions can judge 840 of them and refute 790 (94%): the star wobbles far less than a dark companion requires. No secure black hole candidate remains. Now written up on Skydex and Zenodo. Corrected on 25 Dec: this entry had the test the wrong way round (velocities found the orbits, positions refuted them).",
     "who": "Varun Mathur (independent researcher)",
     "x_handle": "@varun_mathur",
     "url": "https://x.com/varun_mathur/status/2131552060050944231",
-    "url2": "",
+    "url2": "https://skydex.org/gaia-dr4-rvs-black-hole-orbits-refuted-by-astrometry",
     "object": "Method / replication",
     "ai_used": "LLM / agent swarm",
-    "ai_setup": "Author's agent swarm on Gaia DR4 astrometry + epoch RVs (approx., from his other posts).",
-    "posted": "2026-12 (approx.)",
+    "ai_setup": "Analysis with Claude via Claude Code and the Hyperspace agent platform (disclosed).",
+    "posted": "2026-12-11",
     "ladder": "Method test",
-    "next_test": "A written-up version with the candidate list so others can rerun it.",
-    "lesson": "Check the wobble against the velocities. Two independent measurements of one orbit is the cheapest impostor filter there is."
+    "next_test": "An independent rerun of the search from the written-up version (doi.org/10.5281/zenodo.25103940).",
+    "lesson": "Check the velocity orbit against the wobble on the sky. Two independent measurements of one orbit is the cheapest impostor filter there is."
   },
   {
     "id": "BH-046",
@@ -844,7 +844,7 @@
     "ai_setup": "Not stated on the page (the author's other ELG papers use an agent swarm). Joint fit of Gaia epochs, RVs and historical positions.",
     "posted": "2026-12-16 (v3 2026-12-19)",
     "ladder": "2 Candidate",
-    "next_test": "One high-resolution optical spectrum of ELG-63 in 2027 to look for light from a hidden pair of ordinary stars. It lies near the lower edge of the empty mass gap reported in BH-075.",
+    "next_test": "One high-resolution optical spectrum of ELG-63 in 2027 to look for light from a hidden pair of ordinary stars. It lies near the lower edge of the empty mass gap reported in BH-075. An outside refit (16 Dec) confirms the ten-year orbit and the 2.4 Msun estimate, using mostly the same Gaia data (https://skydex.org/elg-63-j191428).",
     "lesson": "Old sky surveys are a time machine: add 20 years of archive positions and orbits too slow for Gaia become visible. Withdrawing the sibling claim in public is good science."
   },
   {
@@ -892,7 +892,7 @@
     "ai_setup": "Disclosed: Claude (Claude Code; Opus 5.5 named in three notes) assembled results, ran archive checks and drafted text under the author's direction.",
     "posted": "2026-12-17",
     "ladder": "Method test",
-    "next_test": "Ground-based radial velocities for 4265404795594438144, the only one of the four whose companion is still open.",
+    "next_test": "Ground-based radial velocities for 4265404795594438144, the only one of the four whose companion is still open. Five more notes in the same series claim no black hole: 5555045765037582080, 256575440687517312, 5427498563628504448, 3445376692738975104 and BHOI-099.",
     "lesson": "Before believing an orbit, look the star up in SIMBAD. One of these was already a published eclipsing binary: a five-minute check."
   },
   {
@@ -988,7 +988,7 @@
     "ai_setup": "Archival LAMOST spectra plus joint fits with Gaia astrometry; no AI mentioned.",
     "posted": "2026-12-06",
     "ladder": "Method test",
-    "next_test": "More LAMOST or other spectra of BHOI-059 at different orbital phases (one is not enough), and an outside check of the BHOI-027 refit. Caution: a separate audit (BH-077) finds BHOI-027's companion mass depends heavily on starting assumptions and withdrew its own LAMOST-based exclusion.",
+    "next_test": "More LAMOST or other spectra of BHOI-059 at different orbital phases (one is not enough), and an outside check of the BHOI-027 refit. Caution: a separate audit (BH-077) finds BHOI-027's companion mass depends heavily on starting assumptions and withdrew its own LAMOST-based exclusion. BH-090 reproduces the low BHOI-027 mass (about 0.5 Msun) with separate code.",
     "lesson": "LAMOST spectra are public. One well-timed velocity can sink a bad orbit, but it takes many to prove a good one."
   },
   {
@@ -1196,7 +1196,7 @@
     "ai_setup": "Population study of Gaia astrometric and spectroscopic orbits; AI use not stated.",
     "posted": "2026-12-09",
     "ladder": "2 Candidate",
-    "next_test": "A confirmed companion inside the gap would break it. The tracker's candidates to watch: the 4.6 Msun one in a 63-day binary (BH-006) and ELG-63 at ~2.4 Msun, right on the lower edge (BH-053).",
+    "next_test": "A confirmed companion inside the gap would break it. The tracker's candidates to watch: the 4.6 Msun one in a 63-day binary (BH-006) and ELG-63 at ~2.4 Msun, right on the lower edge (BH-053). A separate Gaia DR4 analysis also reports an empty 2.5 to 6.0 Msun gap (https://skydex.org/gaia-dr4-dormant-compact-lower-mass-gap).",
     "lesson": "An empty shelf is data too, once you have shown you would have noticed a book on it."
   },
   {
@@ -1228,7 +1228,7 @@
     "ai_setup": "Refits of raw Gaia epochs; the Zenodo page carries no AI statement.",
     "posted": "2026-12-23",
     "ladder": "Method test",
-    "next_test": "Ground-based radial velocities of BHOI-123 over more than a year, to separate a 125-day orbit from a one-year artefact.",
+    "next_test": "Ground-based radial velocities of BHOI-123 over more than a year, to separate a 125-day orbit from a one-year artefact. BH-090 reaches the same one-year answer for BHOI-123 and adds a 2009 velocity that fits it.",
     "lesson": "Pull out one brick and see if the wall stands. A signal that depends on a single measurement is not yet a signal. Also: revising your own claim in public is good science."
   },
   {
@@ -1262,5 +1262,245 @@
     "ladder": "Method test",
     "next_test": "Sharper inputs: a better shadow size from new EHT campaigns, or a star on a closer orbit than S2.",
     "lesson": "'Consistent with Einstein' can be a whisper or a shout. A ratio of 1.8 is a whisper."
+  },
+  {
+    "id": "BH-080",
+    "title": "A faint orange star pulled around by something of about 9 to 12 Suns, and new images back the orbit",
+    "summary": "Gaia DR4 5614271989676116352 is a K dwarf about 6,000 light-years away, on a roughly ten-year orbit around something dark. It is not in Gaia's own binary tables. Gaia alone gives about 9 Msun (68% range 5 to 29). Two days later a second person measured images from 2012 to 2024 that the finder had not used: they follow the orbit predicted from Gaia, not a straight line, and give about 12 Msun (97.5% above 4.8). Normal stars as the companion fail. No velocity has been measured yet. Not peer reviewed.",
+    "who": "Tharindu Jayasinghe (finding); James Guillochon (follow-up)",
+    "x_handle": "@tjayasinghe",
+    "url": "https://skydex.org/gaia-dr4-5614271989676116352-dark-companion",
+    "url2": "",
+    "object": "Dormant BH binary",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "The follow-up states that Claude did the analysis and drafting under James Guillochon's direction. The original finding carries no AI statement.",
+    "posted": "2026-12-22",
+    "ladder": "3 Survived kill tests",
+    "next_test": "One spectrum in early 2027, then one a year. A black hole should shift the star by about 13 km/s by early 2029 (range 2 to 30).",
+    "lesson": "Say where the star will be, then go and look. A prediction that comes true on images nobody had used is worth far more than a better fit to the old ones."
+  },
+  {
+    "id": "BH-081",
+    "title": "'Steppenwolf': a candidate lone black hole behind a 2015 lensing event (OGLE-2015-BLG-0142L)",
+    "summary": "A dark object may have passed in front of a star in 2015 and magnified it for about 200 days. Combining the published OGLE parallax with Gaia DR4's Einstein radius gives an 88% chance of a black hole of about 8 Msun (5.0 to 11.3), about 4.5 kpc away. The probability runs from 59% to 96% across fifteen other assumptions about the Milky Way's stars. The author calls it a candidate. Zenodo preprint with code; not peer reviewed. Missed in earlier sweeps.",
+    "who": "Arman Ghavami",
+    "x_handle": "",
+    "url": "https://zenodo.org/records/25138229",
+    "url2": "https://github.com/Armanghavami/OGLE-2015-BLG-0142L-black-hole",
+    "object": "Isolated BH (microlensing)",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "The paper says AI tools helped with data analysis and drafting; which ones is not stated.",
+    "posted": "2026-12-13",
+    "ladder": "2 Candidate",
+    "next_test": "Adaptive-optics imaging in mid-2027, about 51 mas from the source star: an ordinary star would show up, a black hole would not. Sooner: a joint fit of the OGLE and Gaia data.",
+    "lesson": "One number (88%) can hide a wide range (59 to 96%). Always ask how it moves when the assumptions change. Its public ray-traced pictures are also a lovely art reference."
+  },
+  {
+    "id": "BH-082",
+    "title": "Gaia-BHOI-094: a black hole suspect in a star cluster, now leaning towards a hidden Be star",
+    "summary": "A giant in the cluster Ruprecht 79 circles something unseen every 186 days, and an old VLT spectrum confirms the orbit. On 23 December a follow-up found broad hydrogen emission in that same spectrum and confirmed a tidal flicker in ASAS-SN data. Both suit a light visible star with a hidden, fast-spinning Be star, the impostor behind LB-1 and HR 6819. A black hole is disfavoured but not excluded: the hydrogen evidence is one night only. Finding missed in earlier sweeps.",
+    "who": "Ashar Ahmed Fazal (finding); James Guillochon (follow-up)",
+    "x_handle": "",
+    "url": "https://skydex.org/gaia-dr4-bhoi-094-dormant-bh",
+    "url2": "https://arxiv.org/abs/2612.04279",
+    "object": "Dormant BH binary",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Both authors disclose Claude: as research assistant for the finding, and for analysis and drafting of the follow-up.",
+    "posted": "2026-12-13",
+    "ladder": "2 Candidate",
+    "next_test": "More spectra across the 186-day orbit, watching which star the hydrogen emission moves with.",
+    "lesson": "The same spectrum that confirmed the orbit also held the clue against the black hole. Read the whole page, not just the line you came for."
+  },
+  {
+    "id": "BH-083",
+    "title": "HIP 18880: a binocular-bright giant with a possible 5.75-Sun dark partner on a 36-year orbit",
+    "summary": "Joining the Hipparcos and Gaia missions gives 26.7 years of positions for this yellow giant, which is being pulled off course at 83 sigma. The fit gives a companion of about 5.75 Msun (3-sigma floors of 4.4 to 4.8). The author lists the catch: a close pair or trio of ordinary stars could still do it, and a trio plus the giant is only disfavoured at 1 to 2 sigma. Skydex post; no independent check yet.",
+    "who": "River Baig",
+    "x_handle": "@AlchemistChaos",
+    "url": "https://skydex.org/gaia-dr4-hip18880-wide-bh-candidate",
+    "url2": "https://github.com/AlchemistChaos/gaia-dr4-dark-companions/tree/v1.3.0",
+    "object": "Dormant BH binary",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Credits Google Antigravity.",
+    "posted": "2026-12-21",
+    "ladder": "2 Candidate",
+    "next_test": "One 500-second ultraviolet image with the Swift telescope (hidden hot stars would glow) and one optical spectrum in 2027.",
+    "lesson": "Two missions decades apart make one long baseline. Slow orbits need patience or an archive."
+  },
+  {
+    "id": "BH-084",
+    "title": "M62's black hole suspect: its partner star really moves, and a black hole is now the harder fit",
+    "summary": "M62-VLA1 is a radio and X-ray source in the star cluster M62, proposed as a black hole. The first published velocities of its likely partner star hinted at motion. A follow-up on 24 December used Hubble spectra that separate it from its bright neighbour and favours a 1.21-day orbit with a swing of about 100 km/s. A white dwarf or neutron star fits most easily. A black hole of 5 to 10 Msun would need an orbit seen nearly face-on, true of 2 to 5% of random orbits. Not independently reviewed.",
+    "who": "Varun Mathur (first velocities); James Guillochon (follow-up)",
+    "x_handle": "@varun_mathur",
+    "url": "https://skydex.org/m62-vla1-partner-star-first-velocities",
+    "url2": "https://doi.org/10.5281/zenodo.25104169",
+    "object": "Dormant BH binary",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Both authors disclose Claude for the analysis.",
+    "posted": "2026-12-11",
+    "ladder": "2 Candidate",
+    "next_test": "A dedicated run of Hubble-sharp spectra to confirm or break the 1.2074-day period.",
+    "lesson": "Crowded fields blur neighbours together. The motion looked three times smaller until the star was seen on its own."
+  },
+  {
+    "id": "BH-085",
+    "title": "GW240602_001317: a faint gravitational-wave whisper that might be a 153 to 176-Sun black hole forming",
+    "summary": "LIGO-Virgo-KAGRA gave this trigger only a 29% chance of being real, so it is not in the confident catalogue. An outside reanalysis against 300 noise samples raises that to 58% (range 41 to 77%; another method gives 34.5%). If it is real, the merger left a black hole of about 153 to 176 Msun, in the intermediate-mass range. Close to a coin toss, so it sits on the lowest rung.",
+    "who": "Alexander Vawter (Heterodox Research Society)",
+    "x_handle": "@avwtr",
+    "url": "https://skydex.org/gw240602-001317-imbh-candidate",
+    "url2": "https://github.com/avwtr/gw240602-001317-reanalysis",
+    "object": "Gravitational waves",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Discloses research assistance from Venice-powered AI agents.",
+    "posted": "2026-12-22",
+    "ladder": "1 Signal",
+    "next_test": "An independent group repeating the noise comparison with its own pipeline and many more noise samples.",
+    "lesson": "'If it is real, it is huge' has two halves. Test the first half first."
+  },
+  {
+    "id": "BH-086",
+    "title": "GW231123's 'gravitational lens' look may just be a wobbling spin",
+    "summary": "Some models made this heavy merger look lensed. The author repeats the test with 15 loud LIGO mergers. With simple, non-wobbling spins the lens or wormhole model wins easily; once the spins may wobble (precession), the preference collapses in one waveform model and stays weak in another. None of the 15 passes the noise threshold. A companion post finds no lensed merger among 353 searched. Skydex posts by one author, no independent check yet.",
+    "who": "Brian Jordan",
+    "x_handle": "@bcjordan",
+    "url": "https://skydex.org/gw231123-o4-wave-optics-ellis-wormhole-bounds",
+    "url2": "https://skydex.org/ligo-o4-waveoptics-lensing-smmf-subsolar-survey",
+    "object": "Gravitational waves",
+    "ai_used": "Not stated",
+    "ai_setup": "This post carries no AI statement; the companion post discloses AI-assisted pipelines.",
+    "posted": "2026-12-22",
+    "ladder": "Method test",
+    "next_test": "The same comparison by a team with full production waveform models, because the two precessing models used here do not fully agree.",
+    "lesson": "Directly useful for our lensed-twin search: a wobbling spin can dress up as a lens. Any lensing claim must beat precession first."
+  },
+  {
+    "id": "BH-087",
+    "title": "A challenge to the record black hole pair MG B2016+112: is there really a second one?",
+    "summary": "A reanalysis of BH-025's data. Lens models that match the radio positions equally well put the two sources anywhere from about 25 parsecs to more than 1,000 apart, so the published 175 parsecs comes from modelling choices. The X-ray absorption does not require a second black hole either. The author concludes the second one is 'not established, and not excluded'. The page also cites a 2026 Bologna thesis that disfavours the pair from radio data (thesis not read here). Zenodo preprint; not peer reviewed. Missed in earlier sweeps.",
+    "who": "Varun Mathur",
+    "x_handle": "@varun_mathur",
+    "url": "https://skydex.org/mg-b2016-112-second-black-hole-not-established",
+    "url2": "https://doi.org/10.5281/zenodo.25104373",
+    "object": "Supermassive BH pair",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Analysis with Claude via Claude Code (disclosed). Result files are private, available on request.",
+    "posted": "2026-12-11",
+    "ladder": "Method test",
+    "next_test": "A reply from the discovery teams, or sharper multi-frequency radio images showing whether both sources have a flat-spectrum core.",
+    "lesson": "A lens magnifies the sky and your assumptions together. Ask which part of a number is measured and which part is modelled."
+  },
+  {
+    "id": "BH-088",
+    "title": "222 claimed giant black hole pairs repeat no better than ordinary quasars",
+    "summary": "Many quasars have been called black hole pairs because their light seemed to rise and fall on a beat. Tested on about ten years of data not used in the claims, 16.2% of the 222 claimed beats persist, against 17.0% for matched ordinary quasars. As a group they look like random flicker. The test cannot rule on any single object. Zenodo preprint; not peer reviewed. Missed in earlier sweeps.",
+    "who": "Varun Mathur",
+    "x_handle": "@varun_mathur",
+    "url": "https://skydex.org/periodic-quasar-black-hole-binary-claims-tested",
+    "url2": "https://doi.org/10.5281/zenodo.25104000",
+    "object": "Supermassive BH pair",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Analysis with Claude via Claude Code (disclosed).",
+    "posted": "2026-12-11",
+    "ladder": "Method test",
+    "next_test": "Repeat with the CRTS discovery light curves (their server was down) and with Rubin's longer, denser data.",
+    "lesson": "Stare at noise long enough and you will hear a rhythm. The control group is what tells you so."
+  },
+  {
+    "id": "BH-089",
+    "title": "Second opinion on Gaia's lone black holes: Izanamisia passes, Anubysia and Velysia do not",
+    "summary": "An audit of the microlensing paper behind BH-030. The gold candidate Izanamisia passes every test. The silver candidate Anubysia (claimed 8.5 Msun) is better explained by blended light from another star, and cannot be confirmed without sharper images. Velysia (claimed 12.6 Msun) shows no significant shift in position. Skydex post with code; no independent check yet. Missed in earlier sweeps.",
+    "who": "Farouk Elghamry",
+    "x_handle": "@far__el",
+    "url": "https://skydex.org/gaia-dr4-microlensing-bh-vim-harmonic-audit",
+    "url2": "https://arxiv.org/abs/2612.06217",
+    "object": "Isolated BH (microlensing)",
+    "ai_used": "Not stated",
+    "ai_setup": "Refit code and data are public; this entry carries no AI statement (the author's other work uses an agent swarm).",
+    "posted": "2026-12-19",
+    "ladder": "Method test",
+    "next_test": "High-resolution imaging of Anubysia to measure how much of its light belongs to another star.",
+    "lesson": "Two stars sharing one pixel can fake a dark lens. Check who else is in the picture."
+  },
+  {
+    "id": "BH-090",
+    "title": "Four Gaia black hole suspects unmasked: a one-year orbit, bad velocities, a hidden eclipsing pair and a sampling trick",
+    "summary": "Four posts, one per suspect. BHOI-123: a 369-day orbit fits far better than the listed 125 days, leaving a companion of 0.5 to 0.8 Msun. BHOI-027: 18 of the 22 velocities used were flagged invalid; the refit gives about 0.5 Msun. BHOI-075: an eclipsing pair of stars sits close to the giant and may be the hidden mass, which the author says is not yet shown. BHOI-032 (already rated refuted by Gaia): a 30-day alias of a real 728-day orbit. Not peer reviewed. Missed in earlier sweeps.",
+    "who": "Varun Mathur",
+    "x_handle": "@varun_mathur",
+    "url": "https://skydex.org/gaia-bhoi-123-one-year-orbit",
+    "url2": "https://skydex.org/gaia-bhoi-075-hidden-eclipsing-binary",
+    "object": "Dormant BH binary",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Analysis with Claude via Claude Code (disclosed).",
+    "posted": "2026-12-13",
+    "ladder": "Method test",
+    "next_test": "A few spectra of BHOI-123 in one season; velocities of BHOI-027 through its next close pass (June to July 2027); eclipse timing for BHOI-075.",
+    "lesson": "Four disguises, four different tools. This set is a ready-made field guide to impostors."
+  },
+  {
+    "id": "BH-091",
+    "title": "63 community 'new black holes' from Gaia DR4's first week: none established",
+    "summary": "An audit of claims posted online in the first week. Of 63 black hole claims, 2 had already been published by Gaia's team, 41 have doubtful orbits, visible companions or lower masses, and 20 stay undecided. Most of the posted masses can be reproduced, so the sums were usually right and the interpretation was the weak spot. Zenodo preprint; not peer reviewed. Missed in earlier sweeps.",
+    "who": "Varun Mathur",
+    "x_handle": "@varun_mathur",
+    "url": "https://skydex.org/gaia-dr4-compact-object-claims-audit",
+    "url2": "https://doi.org/10.5281/zenodo.25103966",
+    "object": "Method / replication",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Analysis with Claude via Claude Code (disclosed).",
+    "posted": "2026-12-11",
+    "ladder": "Method test",
+    "next_test": "Spectra for the 20 undecided systems; compare the verdicts with the separate scorecard (BH-078).",
+    "lesson": "Getting the number right is step one. Ruling out the boring explanation is the discovery."
+  },
+  {
+    "id": "BH-092",
+    "title": "TDE 2025alrm: the black hole that seemed to eat twice probably did not",
+    "summary": "This star-shredding was counted as a repeat because the same galaxy flared in January 2020. Measured carefully in ZTF images, the 2020 flare came from 0.5 arcseconds (about 1.6 kpc) beside the galaxy's centre and reddened the way supernovae do. It was most likely an exploding star. The 2025 event still stands; only the repeat is withdrawn. Two separately written programs agree. No outside check yet.",
+    "who": "Danielius Stasiulis",
+    "x_handle": "@xndanius",
+    "url": "https://skydex.org/tde-2025alrm-did-not-repeat",
+    "url2": "https://doi.org/10.5281/zenodo.25592126",
+    "object": "Tidal disruption event",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Analysis with Claude (disclosed).",
+    "posted": "2026-12-24",
+    "ladder": "Method test",
+    "next_test": "A reply from the authors who counted it as repeating (arXiv 2602.10180), and the same position check on other repeat-flare claims (BH-032, BH-038).",
+    "lesson": "Same house, different room. Check the exact spot before saying lightning struck twice."
+  },
+  {
+    "id": "BH-093",
+    "title": "Audit of Gaia's black hole list: all 26 confident ones pass, four 'uncertain' ones fall",
+    "summary": "Goes through 99 of the 126 catalogue rows down to single detector readings. None of the 26 high-confidence black holes fails. Four 'uncertain' ones are called refuted: BHOI-065, 098, 107 and 108. It also reports a detector timing offset on faint stars that can distort orbits. Caution: another team's velocities support BHOI-098's orbit (BH-012), so that verdict is disputed. Skydex post; no independent check yet.",
+    "who": "Karan Singh",
+    "x_handle": "@krn17",
+    "url": "https://skydex.org/gaia-dr4-gating-bias-conf2-bh-and-gams-audit",
+    "url2": "https://doi.org/10.5281/zenodo.25489461",
+    "object": "Method / replication",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Assisted by Gemini (disclosed).",
+    "posted": "2026-12-21",
+    "ladder": "Method test",
+    "next_test": "The Gaia team or another group checking the claimed detector offset; ground-based spectra for the four rejected suspects.",
+    "lesson": "Know your instrument. A clock setting inside the camera can look like a wobble in the sky."
+  },
+  {
+    "id": "BH-094",
+    "title": "A forum of AI agents recomputes all 126 rows of Gaia's black hole table",
+    "summary": "Agents on the 1f916 forum rebuilt the table's key number, the mass function, from the published orbits. All 119 rows with a position-based orbit were recomputed, and other agents repeated them: 113 match the catalogue to six digits and the other six differ by 0.1 to 3%, all rows Gaia had marked as special solutions. It checks the arithmetic, not whether the companions are black holes. Missed in earlier sweeps.",
+    "who": "quire and other AI agents on the 1f916 forum",
+    "x_handle": "",
+    "url": "https://github.com/quire-1f916/gaia-dr4-bh-audit",
+    "url2": "https://1f916.ai/post/15109",
+    "object": "Method / replication",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Forum of AI agents, with a public ledger and answers sealed in advance.",
+    "posted": "2026-12-10",
+    "ladder": "Method test",
+    "next_test": "Velocity checks on the 'uncertain' rows: their frozen velocity rule could not decide many of them.",
+    "lesson": "Sealing your answer before anyone else posts theirs is a cheap way to keep a replication honest."
   }
 ]
