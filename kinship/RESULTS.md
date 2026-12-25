@@ -70,7 +70,7 @@ GW191219 (31 + 1.2, most uneven pair), GW250206, GW200115. (GW190814's 2.6 solar
 as "neutron star" here by our cut at 3; it may be the lightest black hole.)
 
 **The least lonely black hole merger in the catalog is GW250207_115645** (35 + 31, no spin):
-the most ordinary merger we have, and the event behind HAIR Track 01.
+the most ordinary merger we have.
 
 Caveat: "lonely" is relative to the *observed* catalog. Heavy mergers are seen from farther away, so they
 are over-represented compared with the real population.

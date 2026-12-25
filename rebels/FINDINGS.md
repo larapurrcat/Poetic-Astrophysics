@@ -13,7 +13,7 @@ nested sampling (`code/sel_fit.py`, results in `results/selection/`).
 |---|---|
 | Is a messy-spin group needed at all? | Yes, overwhelmingly (+18 vs aligned-only) |
 | Does it change with mass? | Yes, strongly (+11 vs one fraction for all masses) |
-| Do some of them spin wrong-way? | Yes, ~30-40 : 1 (+3.7 vs a messy group that never goes wrong-way; +2.8 to +3.4 when the assumed mass distribution changes) |
+| Do some of them spin wrong-way? | Yes, between 16 : 1 and 41 : 1 depending on the assumed mass distribution (+3.7 with our default, +3.4 and +2.8 with the two alternatives), compared with a messy group that never goes wrong-way |
 
 | Window (heavier BH) | messy-spin share f | share of those going wrong-way g | **wrong-way share of all binaries** |
 |---|---|---|---|
