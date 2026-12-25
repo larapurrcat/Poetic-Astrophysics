@@ -27,8 +27,11 @@ as a signal yet. It's the first thing to test next.
 - They are the only two O4c events with detector chirp mass between 9.2 and 9.7.
 - The agreement is mostly in the masses (mass part about 10^4.6). The sky maps agree a little better than
   random (about 10^0.5). Spins are uninformative.
-- The distance difference would mean the second image is magnified about 3 times more than the first.
-  A galaxy lens can do that.
+- The distance difference would mean the second image is magnified about 3 times more than the first
+  (90% range 0.9 to 10; the second is the stronger one in 93% of the samples). This counts against the pair.
+  In the simplest galaxy lens, a singular isothermal sphere, the image that arrives first is always the
+  stronger one. The pair would need an elliptical or disturbed lens, or a third image we have not found.
+  *(Corrected 2026-12-25: this line used to say only that a galaxy lens can do that.)*
 - **Why it's not a discovery yet:** with 61,075 pairs, a pair this close is expected by luck about 0.2
   times (from an extrapolated tail of the background), so roughly a 1-in-5 chance somewhere in the
   catalog. LVK has not yet published a lensing search on O4b/O4c that we could find.
@@ -70,7 +73,7 @@ GW191219 (31 + 1.2, most uneven pair), GW250206, GW200115. (GW190814's 2.6 solar
 as "neutron star" here by our cut at 3; it may be the lightest black hole.)
 
 **The least lonely black hole merger in the catalog is GW250207_115645** (35 + 31, no spin):
-the most ordinary merger we have, and the event behind HAIR Track 01.
+the most ordinary merger we have.
 
 Caveat: "lonely" is relative to the *observed* catalog. Heavy mergers are seen from farther away, so they
 are over-represented compared with the real population.
