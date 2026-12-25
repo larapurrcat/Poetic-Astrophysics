@@ -46,10 +46,15 @@ equal-brightness twins rise above the top 1% of unrelated pairs. That's the same
 posterior overlap is their tier-1 filter, and only joint re-analysis of both signals (their tiers 2 and 3)
 can claim a lensed pair.
 
-A finding that links the two projects: **twins of lonely events are easier to recognise.** Fake twins
-made from events with 0 to 3 look-alikes were found 72% of the time; those made from events with 25+
-look-alikes only 31% (rank correlation -0.35, p = 0.0007). The crowd of ordinary ~30+30 solar-mass
-mergers hides twins; the loners are exactly where a twin would stand out.
+**Twins of precisely measured events are easier to recognise.** Count an event's look-alikes as the other
+O4a mergers whose posteriors overlap with it (log10 overlap above 0). Fake twins of events with 0 to 2
+look-alikes were found 72% of the time, and those of events with 25 or more only 31% (rank correlation
+-0.35, p = 0.0007). Mass precision is the likely reason: the narrower an event's chirp-mass range, the
+fewer look-alikes it has (rank correlation 0.75) and the more often its twin is found (-0.48).
+
+*Corrected 2026-12-25:* an earlier version said that a twin would stand out most among the "loners". That
+does not hold for the loner ranking in [RESULTS.md](RESULTS.md), which is about unusual masses and spins.
+How crowded an event is in that ranking does not predict whether its twin is found (0.13, p = 0.22).
 
 ## 3. Pre-registered rules for the full run (frozen 2026-12-21, before scoring O4b/O4c/cross-run pairs)
 

@@ -6,18 +6,20 @@ This is an independent research and art project about merging black holes. It us
 
 The main question is whether **the same black hole merger has been heard twice**. If a galaxy lies between a merger and Earth, its gravity can split the signal into two copies that arrive days or months apart. No such pair has ever been confirmed.
 
-## What is here
+## Four sub-projects
 
-| Part | Question | Result so far |
-|---|---|---|
-| **[Twin search](kinship/README.md)** | Did any merger reach us twice? | 61,075 pairs among 350 mergers compared. No confirmed pair and one lead, GW250906 and GW250917. [Results](kinship/RESULTS.md) · [Validation](kinship/GATE0.md) |
-| **[Spin analysis](rebels/README.md)** | Which black holes spin against their orbit? | 7 of 297 appear to, about as many as noise alone would give. What stands out is where they gather: 3 between 12 and 20 solar masses, where noise would give 0.35. [Findings](rebels/FINDINGS.md) |
-| **[Signal archive](mergers/portraits/README.md)** | What did the detectors record? | An image, a sound and the measurements of each of the 68 mergers in the GWTC-6.0 parameter release. [All 68 at a glance](mergers/portraits/atlas/contact.png) |
-| **[Research tracker](black-holes/BLACKHOLE_HUNTERS_RESEARCHERS_UPDATES.md)** | Who is finding black holes, and how well do the claims hold up? | A daily-updated map of black hole research, AI-assisted and classic, with each claim on a confidence ladder from "signal" to "accepted". |
+| Sub-project | What it asks | What we aim for | Where it stands |
+|---|---|---|---|
+| **[Kinship](kinship/README.md)** | Has any merger reached us twice, and which mergers resemble no other? | The first confirmed pair of lensed signals, and a map of how every known merger relates to the others. | 61,075 pairs among 350 mergers compared. No confirmed pair and one lead, GW250906 and GW250917. [Results](kinship/RESULTS.md) · [Validation](kinship/GATE0.md) |
+| **[Rebels](rebels/README.md)** | Which black holes spin against their orbit? | To read where a pair formed from the way it spins. | 7 of 297 appear to, about as many as noise alone would give. What stands out is where they gather: 3 between 12 and 20 solar masses, where noise would give 0.35. [Findings](rebels/FINDINGS.md) |
+| **[Portraits](mergers/portraits/README.md)** | What did the detectors record? | A public home where anyone can explore real mergers by eye and by ear. | An image, a sound and the measurements of each of the 68 mergers in the GWTC-6.0 parameter release. [All 68 at a glance](mergers/portraits/atlas/contact.png) |
+| **[Research tracker](black-holes/BLACKHOLE_HUNTERS_RESEARCHERS_UPDATES.md)** | Who is finding black holes, and how strong is the evidence? | A shared memory for a fast-moving field. | Updated every morning, with each claim on a confidence ladder from "signal" to "accepted". |
+
+They feed each other. Portraits provides the recordings, Kinship compares every merger with every other, Rebels asks where they came from, and the tracker connects the work to what others are finding. With the findings, we will build cultural and artistic media artifacts.
 
 ![Detector images of the 68 mergers in the signal archive](mergers/portraits/atlas/contact.png)
 
-## How the twin search was checked
+## How the twin search in Kinship was checked
 
 - **Known results first.** It reproduces the pair scores that LIGO, Virgo and KAGRA published for an earlier run: rank correlation 0.95, and 9 of their 10 highest pairs in our top 10.
 - **Simulated twins.** It recovers 51% of equally bright fake twins at a 1% false-alarm rate, and 24% when the second signal is half as bright.
