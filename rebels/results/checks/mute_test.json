@@ -1,0 +1,163 @@
+{
+ "GW241110_124123": {
+  "as published": {
+   "p_neg": 0.9882,
+   "median": -0.30915889143943787
+  },
+  "20-30 Hz muted in H1": {
+   "p_neg": 0.9787410176304594,
+   "p_below_-0.1": 0.9108163160379792,
+   "median": -0.28843702953038364,
+   "effective samples": 1234,
+   "typical lnL in band": 1.5
+  }
+ },
+ "GW250813_021200": {
+  "as published": {
+   "p_neg": 0.9844,
+   "median": -0.1723019778728485
+  },
+  "20-30 Hz muted in H1": {
+   "p_neg": 0.9895897502180053,
+   "p_below_-0.1": 0.8638045474890488,
+   "median": -0.20135796855944346,
+   "effective samples": 2474,
+   "typical lnL in band": 3.58
+  },
+  "20-30 Hz muted in L1": {
+   "p_neg": 0.9721866891377464,
+   "p_below_-0.1": 0.727433715341493,
+   "median": -0.14834344280465184,
+   "effective samples": 589,
+   "typical lnL in band": 4.96
+  },
+  "20-30 Hz muted in both": {
+   "p_neg": 0.9647330630573014,
+   "p_below_-0.1": 0.7842132224963546,
+   "median": -0.18164759772719732,
+   "effective samples": 191,
+   "typical lnL in band": 8.49
+  }
+ },
+ "GW230723_101834": {
+  "as published": {
+   "p_neg": 0.927,
+   "median": -0.16585999727249146
+  },
+  "20-30 Hz muted in H1": {
+   "p_neg": 0.9152808703943429,
+   "p_below_-0.1": 0.7087140947529366,
+   "median": -0.16937163186063475,
+   "effective samples": 3175,
+   "typical lnL in band": 0.64
+  },
+  "20-30 Hz muted in L1": {
+   "p_neg": 0.9145059335902408,
+   "p_below_-0.1": 0.7022937501578155,
+   "median": -0.16244565578800937,
+   "effective samples": 3008,
+   "typical lnL in band": 0.09
+  },
+  "20-30 Hz muted in both": {
+   "p_neg": 0.9021856543903961,
+   "p_below_-0.1": 0.6933458622098585,
+   "median": -0.1693129731010366,
+   "effective samples": 1190,
+   "typical lnL in band": 0.8
+  }
+ },
+ "GW250818_020858": {
+  "as published": {
+   "p_neg": 0.9252,
+   "median": -0.1752571165561676
+  },
+  "20-30 Hz muted in H1": {
+   "p_neg": 0.8355310135638708,
+   "p_below_-0.1": 0.5066143694733687,
+   "median": -0.1015507933085819,
+   "effective samples": 558,
+   "typical lnL in band": 1.77
+  },
+  "20-30 Hz muted in L1": {
+   "p_neg": 0.9212435770838789,
+   "p_below_-0.1": 0.7120312922684604,
+   "median": -0.16977196764293367,
+   "effective samples": 3922,
+   "typical lnL in band": -0.14
+  },
+  "20-30 Hz muted in both": {
+   "p_neg": 0.8623696928917369,
+   "p_below_-0.1": 0.5531066468357944,
+   "median": -0.1137071788164706,
+   "effective samples": 940,
+   "typical lnL in band": 1.44
+  }
+ },
+ "GW241225_082815": {
+  "as published": {
+   "p_neg": 0.9136,
+   "median": -0.16973209381103516
+  },
+  "20-30 Hz muted in H1": {
+   "p_neg": 0.9574915051370222,
+   "p_below_-0.1": 0.8125245970207742,
+   "median": -0.21594329481206376,
+   "effective samples": 2148,
+   "typical lnL in band": -0.1
+  },
+  "20-30 Hz muted in L1": {
+   "p_neg": 0.9530676737153176,
+   "p_below_-0.1": 0.8556149973199944,
+   "median": -0.30073447428264194,
+   "effective samples": 112,
+   "typical lnL in band": 0.56
+  },
+  "20-30 Hz muted in both": {
+   "p_neg": 0.9941230619098955,
+   "p_below_-0.1": 0.9686676756175678,
+   "median": -0.3855933932593121,
+   "effective samples": 18,
+   "typical lnL in band": 0.5
+  }
+ },
+ "GW241127_061008": {
+  "as published": {
+   "p_neg": 0.9792,
+   "median": -0.16425535082817078
+  },
+  "20-30 Hz muted in H1": {
+   "p_neg": 0.9841847508951439,
+   "p_below_-0.1": 0.806453876723678,
+   "median": -0.17972621051287438,
+   "effective samples": 353,
+   "typical lnL in band": 5.81
+  }
+ },
+ "GW240920_073424": {
+  "as published": {
+   "p_neg": 0.798,
+   "median": -0.09102330356836319
+  },
+  "20-30 Hz muted in H1": {
+   "p_neg": 0.7749652146090572,
+   "p_below_-0.1": 0.4498995782570236,
+   "median": -0.0876569870748264,
+   "effective samples": 3883,
+   "typical lnL in band": 0.18
+  },
+  "20-30 Hz muted in L1": {
+   "p_neg": 0.5722064185398936,
+   "p_below_-0.1": 0.2680183850911083,
+   "median": -0.016598200926863316,
+   "effective samples": 46,
+   "typical lnL in band": 3.96
+  },
+  "20-30 Hz muted in both": {
+   "p_neg": 0.644589107593373,
+   "p_below_-0.1": 0.3950823992447967,
+   "median": -0.05079805255425903,
+   "effective samples": 14,
+   "typical lnL in band": 4.08
+  }
+ }
+}

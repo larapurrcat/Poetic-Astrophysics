@@ -1,97 +1,102 @@
-# Rebels: results (21 Dec 2026)
+# Rebels: what we found (updated 26 December 2026)
 
-## Update, evening 21 Dec: selection effects + mass-dependent fit (the hint survives)
-Now using LVK's cumulative O1-O4c injection campaign (zenodo 22286569) to correct for the fact that
-detectors hear wrong-way spinners less easily (30 to 60% less, depending on mass).
+Most merging black hole pairs spin roughly the way they circle each other, like a ballroom where everyone
+turns together. We looked for the ones that turn against the room.
 
-Model: each binary is either **aligned** (born together, chi_eff >= 0) or in a **messy-spin** group whose
-spins point in many directions; a share `g` of that group spins wrong-way (g = 0.5 fully random,
-g = 0 never). Fraction `f` of messy-spin binaries is fitted separately in 4 mass windows. Evidence from
-nested sampling (`code/sel_fit.py`, results in `results/selection/`).
+**In short.** Of 297 black hole mergers, seven lean clearly backwards. None looks like a detector glitch. Two
+hold up best (**GW241110** and **GW250813**), four are leaning, one is shaky. Noise alone would fake about three
+to six of them, so the count is not the finding. The individual mergers have to carry it.
 
-| Question | Answer (ln Bayes factor) |
-|---|---|
-| Is a messy-spin group needed at all? | Yes, overwhelmingly (+18 vs aligned-only) |
-| Does it change with mass? | Yes, strongly (+11 vs one fraction for all masses) |
-| Do some of them spin wrong-way? | Yes, between 16 : 1 and 41 : 1 depending on the assumed mass distribution (+3.7 with our default, +3.4 and +2.8 with the two alternatives), compared with a messy group that never goes wrong-way |
+## 1. The scorecard
+Each number is the chance (%) that the merger's effective spin points against its orbit (`chi_eff < 0`).
 
-| Window (heavier BH) | messy-spin share f | share of those going wrong-way g | **wrong-way share of all binaries** |
-|---|---|---|---|
-| < 12 suns | 4% (0-16%) | | about 1% |
-| **12-20 suns** | **77% (48-97%)** | 18% (5-38%), leans forward | **14% (3-30%)** |
-| 20-45 suns | 8% (3-18%) | | about 2% |
-| **> 45 suns** | **74% (42-97%)** | 36% (13-49%), close to fully random | **26% (7-43%)** |
+| Merger (suns) | Own data | Other waveforms | Lowest notes muted | LVK crowd models | Our harshest crowd | Grade |
+|---|---|---|---|---|---|---|
+| **GW241110** (16 + 8) | 99.5 | 98.8-99.5 | 97.9 | 98.6 / 99.2 | 95 (78-98) | firm |
+| **GW250813** (34 + 29) | 99.1 | 98.5-99.5 | 96.5-99.0 | 90.4 / 96.1 | **28 (2-67)** | firm |
+| GW230723 (17 + 11) | 94.6 | 92.8-94.6 | 90.2-91.5 | 87.8 / 89.1 | 66 (27-85) | leaning |
+| GW241225 (59 + 36) | 96.1 | 89.2-96.1 | 95.3-95.7 | 96.1 / 95.5 | 76 (33-92) | leaning |
+| GW241127 (58 + 26) | 93.4 | 88.8-99.7 | 98.4 | 94.4 / 92.1 | 60 (19-85) | leaning |
+| GW250818 (19 + 9) | 93.0 | 92.0-94.4 | 83.6-92.1 | 81.5 / 80.6 | 58 (21-81) | leaning |
+| GW240920 (23 + 13) | 91.5 | 80.3-93.1 | 77.5 | 69.1 / 77.9 | 6 (0-23) | shaky |
 
-Noise-only test with selection effects included: 12-20 window, 3 confident rebels vs 0.35 expected (p = 0.008).
+- **Own data:** the public posterior LVK itself uses for population work, with LVK's default priors.
+- **Other waveforms:** three to five independent models of what a merger should sound like.
+- **Lowest notes muted:** 20-30 Hz removed in one or both LIGO detectors, where hums and rumbles live. Runs with
+  fewer than 100 independent samples are left out (two for GW240920, one for GW241225).
+- **LVK crowd models:** the same data read with the expectation that this merger resembles its neighbours, using
+  LVK's two published population models (ChiEffMixture / GTwoU).
+- **Our harshest crowd:** the same idea, but assuming that ordinary pairs can *never* spin backwards.
+- **Grades:** firm = 90% or more everywhere except our harshest crowd, leaning = 80% or more, shaky = below that
+  somewhere. We chose these limits after seeing the numbers.
 
-**Reading:** two "rebel districts" with different personalities. Above 45 suns the messy group looks
-fully random, the classic fingerprint of black holes meeting in dense star clusters (often black holes
-that are themselves products of earlier mergers). At 12-20 suns the group is messy but leans forward,
-so only some go wrong-way: a different, unexplained birth channel worth naming. In the 20-45 band almost
-everything is aligned, which makes GW250813 (34 suns, solid rebel) a genuine outlier, about a 2% kind of binary there.
+How the seven were picked: odds of `chi_eff < 0` above 10 to 1 **and** better than even odds of `chi_eff < -0.1`.
+Two more mergers pass the first rule but not the second: GW250114 sits barely below zero, and GW240615 is a near miss.
 
-Remaining caveats: fixed fiducial mass/redshift distribution for the selection weights (varied, results
-stable); random-spin magnitudes uniform up to 0.99; per-event likelihoods from posterior samples.
-This agrees with, and is independent of, LVK's own GWTC-6 mixture-fraction fit (regions B and D).
+## 2. Is it the black holes, or is it a glitch?
+Three tests on each of the 19 detector recordings we could use (`code/glitch_check.py`):
+does anything nearby rival the chirp, does every frequency band carry its share, and is anything hiding underneath
+once the chirp is subtracted?
 
----
-## First pass (afternoon 21 Dec)
+- **None of the seven looks like a glitch.** The band test gives 0.6 to 1.6 where pure noise gives about 1.
+- **Would we have noticed one?** Six fake glitches of three strengths, hidden in two of the recordings, were all found
+  at the right moment and pitch.
+- **Two footnotes.** GW230723 has a low rumble in Hanford 2.2 seconds before the merger, where its chirp is just
+  starting. GW250818 has a small blip in Livingston right after the merger, the kind that 19 tries should turn up once.
+- LVK's own settings use the standard data channel for all seven, which we read as no glitch having been erased. For
+  GW241110 and GW241127 they ignored everything below 30 Hz in Livingston.
 
-![census](figures/rebels_census.png)
+## 3. Would noise alone make seven?
+We simulated 20,000 catalogues in which no black hole spins backwards and gave each merger its own measurement noise
+(`code/mirror_universe.py`). They contain **5.6** fake rebels on average. Our simulated noise is a little rougher than the
+real one; matching it better brings that down to 2.6. So noise makes about three to six, and we see seven.
 
-**Sample.** 297 black hole mergers, the exact event list and PE runs LVK used for the GWTC-6.0
-population paper (GWTC-1 to GWTC-6.0, FAR < 1/yr). Posterior samples from the public Zenodo releases.
+One mass range does stand out: between 12 and 20 suns we see three rebels where noise makes 0.3 (p = 0.004; p = 0.008
+after trying every possible mass range). It leans on GW241110. Without it, the edge is weak (p = 0.08).
 
-## 1. Who are the rebels?
-"Confident wrong-way spinner" = posterior odds of chi_eff < 0 above 10:1 **and** more than 50% probability
-that chi_eff < -0.1 (so not just "spin is zero and noise tipped it negative", like the very loud GW250114).
+## 4. Where rebels live (already published by others)
+How spins change with mass is **not our discovery**. LVK's GWTC-6.0 population paper (arXiv:2612.23189) and Flanagan
+and others (arXiv:2607.00565) both find messier spins near 12-20 suns and above about 45. Our own fit, which also
+corrects for what detectors miss, agrees in part:
 
-| Event | m1, m2 (suns) | chi_eff (90%) | odds chi_eff<0 | Same verdict in every waveform model? |
-|---|---|---|---|---|
-| GW241110 | 16 + 8 | -0.34 (-0.51, -0.12) | 212:1 | yes (85 to 200:1) |
-| GW250813 | 34 + 29 | -0.18 (-0.32, -0.05) | 110:1 | yes (64 to 199:1) |
-| GW241225 | 59 + 36 | -0.23 (-0.44, -0.02) | 25:1 | mostly (8 to 25:1) |
-| GW230723 | 17 + 11 | -0.19 (-0.35, 0.00) | 18:1 | yes (13 to 18:1) |
-| GW241127 | 58 + 26 | -0.13 (-0.29, 0.01) | 14:1 | model-dependent (8 to 317:1) |
-| GW250818 | 19 + 9 | -0.18 (-0.37, 0.02) | 13:1 | yes (12 to 17:1) |
-| GW240920 | 23 + 13 | -0.14 (-0.29, 0.03) | 11:1 | model-dependent (4 to 13:1) |
+| Heavier black hole | Share clearly backwards (`chi_eff < -0.1`), LVK's GTwoU model | Our strict model |
+|---|---|---|
+| below 12 suns | 2% (0.5-6) | about 1% |
+| 12-20 | 20% (7-38) | 9% (2-19) |
+| 20-45 | **12% (5-21)** | **1% (0.1-5)** |
+| above 45 | 22% (9-37) | 13% (3-25) |
 
-Only GW241110 and GW250813 are rock solid on their own. GW241110 was already studied by LVK
-(GW241011/GW241110 paper, 2025). GW250813 is the one GWTC-6.0 flagged and did not study.
+The two models disagree most between 20 and 45 suns. Ours puts a hard wall at zero for ordinary pairs, so it forbids
+what LVK's allows. That is why GW250813 looks like a lone rebel in our model and like one of several in theirs.
 
-## 2. How sure can we be? (noise-only test)
-We built a "mirror universe" where no binary spins wrong-way (LVK's own GWTC-6 spin population with
-every chi_eff < 0 removed), gave every real event its own measurement noise, and counted how many
-fake rebels appear. 2000 simulated catalogues.
+In our fit, a population with wrong-way spins beats one without by **16 to 41 to 1**, depending on the assumed mass
+distribution. Nearly all of that comes from above 45 suns: allowing random spins only there already gives 13 to 1, while
+allowing them only at 12-20 suns does worse than allowing none. Before we corrected for what detectors miss, the same
+comparison pointed the other way. Treat it as a lean, not a proof.
 
-- Whole catalogue: 7 confident rebels observed vs 6.9 expected from noise (p = 0.53). **Across the
-  whole catalogue, the count of rebels is what noise alone would give.**
-- **12-20 solar-mass window: 3 observed (GW241110, GW230723, GW250818) vs 0.38 expected (p = 0.009;
-  about 0.03 after allowing for having looked in 4 mass windows).** No other window shows an excess.
-- Our own population fit (Gaussian peak + broad component, with vs without any chi_eff < 0, nested
-  sampling): whole catalogue ln BF = -3.4 (no need for wrong-way spins overall). In the 12-20 window
-  ln BF = +0.2 (undecided) but it is the only window where the "clearly wrong-way" fraction
-  (chi_eff < -0.1) comes out above zero: 9% (90%: 1 to 19%).
+## 5. What it could mean
+Pairs born together from two stars should spin roughly with their orbit. Black holes that meet later, in a crowded star
+cluster, can point any way. So a backwards spin hints at strangers who met, but it cannot prove it for any single pair.
 
-## 3. What it suggests about birth
-- Binaries born together from one pair of stars should spin roughly with their orbit. Black holes
-  that meet later in crowded star clusters get random spin directions, so about half of them land
-  wrong-way.
-- LVK's GWTC-6 population fit finds the "random-looking" broad spin component dominates at
-  m1 of about 12-20 and above 45 solar masses, and is almost absent at 20-45. Our rebels follow that map:
-  the 12-20 window is where they cluster. This sharpens the case that a cluster-born (dynamical)
-  group lives at those masses.
-- **GW250813 is the odd one out:** a rock-solid rebel at 34 solar masses, in the window where almost every
-  binary spins with its orbit. A rebel among the obedient. It is the best single target for a
-  detailed follow-up, exactly the study GWTC-6.0 says it did not do.
+## 6. What changed since the first version
+- "Two rebel districts" is no longer our headline. The pattern was already published.
+- GW250813 as a "lone rebel among the obedient" depends on our strict model. LVK's models give it 90-96%.
+- "Noise gives about seven" is now "three to six". The first simulation used noise that was too rough.
+- "Wrong-way pairs are 30 to 60% harder to hear" was too strong. It is 15-37% for `chi_eff` of -0.17 against +0.17, and
+  24-53% for -0.32 against +0.32.
+- Four of the seven, not two, stay above 10 to 1 in every waveform model. Two is the right number after all tests.
+- The noise test, scorecard, glitch check and muted-notes test are new.
 
-## Caveats (not done yet)
-- No detector selection effects in our population fit (positive spins are slightly easier to detect,
-  which would make our negative fractions conservative).
-- Per-event likelihoods are estimated from posterior samples on a grid; checked against the samples
-  to within 0.04 in probability.
-- The 12-20 window comes from LVK's analysis of the same data, so it is not fully independent.
+## 7. Limits
+- We use 297 of the 298 mergers on LVK's list. We leave out GW190814, whose lighter object (2.6 suns) may not be a black hole.
+- The mass ranges come from LVK's analysis of the same data, rounded, so they are not an independent choice.
+- Per-event likelihoods come from posterior samples on a grid, accurate to about 0.04 in probability.
+- The correction for what detectors miss assumes a fixed mass and distance distribution. We varied its slope.
+- No professional astronomer has reviewed this.
+
+![Every merger's effective spin against mass](figures/rebels_census.png)
 
 ## Files
-- `results/census.csv` every event; `results/summary.json` noise tests (overall and per window)
-- `results/hier_fit_*.json` population fits; `results/waveform_check.csv` model checks
+- `results/scorecard.csv` the table above, `results/checks/` the raw output of every test
+- `results/census.csv` all 302 events, `results/waveform_check.csv` every waveform model
+- `results/selection/` the population fits with the correction for what detectors miss, `results/hier_fit_*.json` without it

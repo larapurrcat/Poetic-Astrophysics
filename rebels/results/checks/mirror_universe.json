@@ -1,0 +1,294 @@
+{
+ "n_events": 297,
+ "seen": [
+  "GW230723_101834",
+  "GW240920_073424",
+  "GW241110_124123",
+  "GW241127_061008",
+  "GW241225_082815",
+  "GW250813_021200",
+  "GW250818_020858"
+ ],
+ "windows": {
+  "all masses": {
+   "mergers": 297,
+   "seen": 7,
+   "who": [
+    "GW230723_101834",
+    "GW240920_073424",
+    "GW241110_124123",
+    "GW241127_061008",
+    "GW241225_082815",
+    "GW250813_021200",
+    "GW250818_020858"
+   ],
+   "mirror": {
+    "expected": 5.58,
+    "range90": [
+     2.0,
+     10.0
+    ],
+    "P(at least this many)": 0.3258,
+    "P(at most this many)": 0.8004
+   },
+   "lvk": {
+    "expected": 24.23,
+    "range90": [
+     17.0,
+     32.0
+    ],
+    "P(at least this many)": 1.0,
+    "P(at most this many)": 0.0
+   }
+  },
+  "LVK edges: 0-11.32": {
+   "mergers": 34,
+   "seen": 0,
+   "who": [],
+   "mirror": {
+    "expected": 0.38,
+    "range90": [
+     0.0,
+     2.0
+    ],
+    "P(at least this many)": 1.0,
+    "P(at most this many)": 0.6856
+   },
+   "lvk": {
+    "expected": 2.33,
+    "range90": [
+     0.0,
+     5.0
+    ],
+    "P(at least this many)": 1.0,
+    "P(at most this many)": 0.0878
+   }
+  },
+  "LVK edges: 11.32-21.73": {
+   "mergers": 50,
+   "seen": 3,
+   "who": [
+    "GW230723_101834",
+    "GW241110_124123",
+    "GW250818_020858"
+   ],
+   "mirror": {
+    "expected": 0.49,
+    "range90": [
+     0.0,
+     2.0
+    ],
+    "P(at least this many)": 0.0127,
+    "P(at most this many)": 0.9986
+   },
+   "lvk": {
+    "expected": 7.46,
+    "range90": [
+     4.0,
+     12.0
+    ],
+    "P(at least this many)": 0.9877,
+    "P(at most this many)": 0.0455
+   }
+  },
+  "LVK edges: 21.73-40.46": {
+   "mergers": 117,
+   "seen": 2,
+   "who": [
+    "GW240920_073424",
+    "GW250813_021200"
+   ],
+   "mirror": {
+    "expected": 3.09,
+    "range90": [
+     1.0,
+     6.0
+    ],
+    "P(at least this many)": 0.8162,
+    "P(at most this many)": 0.3977
+   },
+   "lvk": {
+    "expected": 6.67,
+    "range90": [
+     3.0,
+     11.0
+    ],
+    "P(at least this many)": 0.9922,
+    "P(at most this many)": 0.034
+   }
+  },
+  "LVK edges: 40.46-up": {
+   "mergers": 96,
+   "seen": 2,
+   "who": [
+    "GW241127_061008",
+    "GW241225_082815"
+   ],
+   "mirror": {
+    "expected": 1.62,
+    "range90": [
+     0.0,
+     4.0
+    ],
+    "P(at least this many)": 0.4809,
+    "P(at most this many)": 0.7792
+   },
+   "lvk": {
+    "expected": 7.77,
+    "range90": [
+     4.0,
+     12.0
+    ],
+    "P(at least this many)": 0.9977,
+    "P(at most this many)": 0.0126
+   }
+  },
+  "round edges: 0-12": {
+   "mergers": 46,
+   "seen": 0,
+   "who": [],
+   "mirror": {
+    "expected": 0.54,
+    "range90": [
+     0.0,
+     2.0
+    ],
+    "P(at least this many)": 1.0,
+    "P(at most this many)": 0.584
+   },
+   "lvk": {
+    "expected": 4.02,
+    "range90": [
+     1.0,
+     7.0
+    ],
+    "P(at least this many)": 1.0,
+    "P(at most this many)": 0.0137
+   }
+  },
+  "round edges: 12-20": {
+   "mergers": 34,
+   "seen": 3,
+   "who": [
+    "GW230723_101834",
+    "GW241110_124123",
+    "GW250818_020858"
+   ],
+   "mirror": {
+    "expected": 0.3,
+    "range90": [
+     0.0,
+     1.0
+    ],
+    "P(at least this many)": 0.0036,
+    "P(at most this many)": 0.9998
+   },
+   "lvk": {
+    "expected": 5.59,
+    "range90": [
+     2.0,
+     9.0
+    ],
+    "P(at least this many)": 0.9379,
+    "P(at most this many)": 0.1616
+   }
+  },
+  "round edges: 20-45": {
+   "mergers": 149,
+   "seen": 2,
+   "who": [
+    "GW240920_073424",
+    "GW250813_021200"
+   ],
+   "mirror": {
+    "expected": 3.91,
+    "range90": [
+     1.0,
+     7.0
+    ],
+    "P(at least this many)": 0.9051,
+    "P(at most this many)": 0.2444
+   },
+   "lvk": {
+    "expected": 8.59,
+    "range90": [
+     4.0,
+     14.0
+    ],
+    "P(at least this many)": 0.9988,
+    "P(at most this many)": 0.0074
+   }
+  },
+  "round edges: 45-up": {
+   "mergers": 68,
+   "seen": 2,
+   "who": [
+    "GW241127_061008",
+    "GW241225_082815"
+   ],
+   "mirror": {
+    "expected": 0.83,
+    "range90": [
+     0.0,
+     3.0
+    ],
+    "P(at least this many)": 0.2019,
+    "P(at most this many)": 0.9498
+   },
+   "lvk": {
+    "expected": 6.02,
+    "range90": [
+     2.0,
+     10.0
+    ],
+    "P(at least this many)": 0.9873,
+    "P(at most this many)": 0.0528
+   }
+  },
+  "LVK region B without GW241110": {
+   "mergers": 49,
+   "seen": 2,
+   "who": [
+    "GW230723_101834",
+    "GW250818_020858"
+   ],
+   "mirror": {
+    "expected": 0.48,
+    "range90": [
+     0.0,
+     2.0
+    ],
+    "P(at least this many)": 0.0813,
+    "P(at most this many)": 0.9877
+   },
+   "lvk": {
+    "expected": 7.26,
+    "range90": [
+     3.0,
+     11.0
+    ],
+    "P(at least this many)": 0.9971,
+    "P(at most this many)": 0.0152
+   }
+  }
+ },
+ "strongest cases, mirror": {
+  "P(rank 1 at least as strong as ours, 182:1)": 0.538,
+  "P(rank 2 at least as strong as ours, 79:1)": 0.27,
+  "P(rank 3 at least as strong as ours, 23:1)": 0.4239
+ },
+ "strongest cases, lvk": {
+  "P(rank 1 at least as strong as ours, 182:1)": 1.0,
+  "P(rank 2 at least as strong as ours, 79:1)": 0.9998,
+  "P(rank 3 at least as strong as ours, 23:1)": 1.0
+ },
+ "best window anywhere": {
+  "from_Msun": 15.4,
+  "to_Msun": 20.4,
+  "mergers": 16,
+  "seen": 3,
+  "expected in mirror": 0.17,
+  "local p": 0.00045,
+  "p after trying every window": 0.00825
+ }
+}
