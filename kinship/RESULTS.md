@@ -3,16 +3,20 @@
 350 mergers (every event with per-event parameter estimates on Zenodo, O1 to O4c), 61,075 pairs,
 same waveform family and settings for all. Method and the checks it passed first: [GATE0.md](GATE0.md).
 
-## Twins: no lensed pair confirmed, one lead worth vetting
+## Twins: no lensed pair, and the first lead did not survive vetting
+
+*Updated 2026-12-26 after the vetting in [VETTING.md](VETTING.md).*
 
 **Across the catalog there are no more look-alike pairs than chance would make.** 170 pairs pass the
 first sieve (false-alarm probability below 1% against LVK-checked O4a pairs); about 150 are expected by
 chance. Within each observing run the counts match chance closely (O4a 38 vs 39, O4b 56 vs 49,
-O4c 20 vs 23). Pairs across runs show 39 vs ~20 expected. That excess most likely comes from our
-assumption about long time gaps (the delay factor past 220 days is extrapolated), so we don't read it
-as a signal yet. It's the first thing to test next.
+O4c 20 vs 23). Pairs across runs show 39 vs ~20 expected. That excess is explained: mock catalogs without any
+lensing also give about 35 such pairs (95% range 24 to 46).
 
-**Top lead: GW250906_122359 and GW250917_132154** (both O4c, 11 days apart), `data/twins_ranked.csv` row 1.
+**First lead, now retired: GW250906_122359 and GW250917_132154** (both O4c, 11 days apart), `data/twins_ranked.csv`
+row 1. The recordings point to two different mergers: they do not line up with any shift a galaxy lens can make, and
+they ask for different masses and spins. Luck alone makes a pair this good in a third of twin-free catalogs. What
+follows is what the first pass saw.
 
 | | GW250906_122359 | GW250917_132154 |
 |---|---|---|
@@ -30,18 +34,17 @@ as a signal yet. It's the first thing to test next.
 - The distance difference would mean the second image is magnified about 3 times more than the first
   (90% range 0.9 to 10; the second is the stronger one in 93% of the samples). This counts against the pair.
   In the simplest galaxy lens, a singular isothermal sphere, the image that arrives first is always the
-  stronger one. The pair would need an elliptical or disturbed lens, or a third image we have not found.
-  *(Corrected 2026-12-25: this line used to say only that a galaxy lens can do that.)*
-- **Why it's not a discovery yet:** with 61,075 pairs, a pair this close is expected by luck about 0.2
-  times (from an extrapolated tail of the background), so roughly a 1-in-5 chance somewhere in the
-  catalog. LVK has not yet published a lensing search on O4b/O4c that we could find.
-- **What would settle it (deep vetting):** a joint re-analysis of both signals under the lensing hypothesis
-  (as LVK's tiers 2 and 3: GOLUM / Hanabi-style), a phase-consistency check (Phazap-style), weighting by
-  the merger population (mergers near 10 solar masses are common), and a search for a third, fainter image.
+  stronger one. In simulated realistic lenses the second image is louder in 40% of the pairs we could detect, and at
+  least 3 times louder in 7%, so this alone does not decide it. *(Corrected 2026-12-25 and 2026-12-26.)*
+- **How often luck does this:** 32% of mock catalogs without lensing contain a pair at least this good, and the
+  average is 0.38 per catalog. *(Corrected 2026-12-26: this line used to say about 0.2, from an extrapolated tail.)*
+  LVK has not yet published a lensing search on O4b/O4c that we could find.
+- **What settled it:** the four checks in [VETTING.md](VETTING.md).
 
 Other leads in new data (O4b/O4c, not covered by LVK's O4a paper): GW240830_211120 + GW240922_142106,
 GW240629_145256 + GW250119_190238, GW241114_235258 + GW241130_110422. Each is at the level chance
-produces a few times per catalog.
+produces a few times per catalog. With realistic odds (how common each kind of merger is, how rare lenses are) no
+pair in the catalog comes close to 1 to 1. The best is GW231001_140220 + GW231004_232346 at about 1 to 650.
 
 Cross-check: our top O3a pair, GW190728 + GW190930, is the pair LVK's O3 follow-up paper
 ([arXiv:2306.03827](https://arxiv.org/abs/2306.03827)) noted at about 1 sigma. LVK's main O3b candidate,
