@@ -32,7 +32,7 @@ def plant(target, rec, row, z, loudness, turn, rng):
     Returns its loudness ratio and its template (chirp mass, mass ratio, spin), where the search for the best template starts.
     """
     sample = {k: float(z[k][row]) for k in M.NAMES}
-    h = np.array(M.precessing(sample, target.duration, target.spin_taylor))
+    h = np.array(M.precessing(sample, target.duration, *target.setup))
     f, tau = M._antennas(*(np.array([sample[k]]) for k in ("ra", "dec", "psi")), M.gmst_of(rec.at), M.RESPONSE, M.LOCATION)
     data, signal, power = rec.segment(target.duration), {}, 0.0
     late = rng.uniform(-0.02, 0.02)

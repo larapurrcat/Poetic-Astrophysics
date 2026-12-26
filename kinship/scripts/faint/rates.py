@@ -3,7 +3,7 @@
 Uses the simulated galaxy lenses (vetting/lenses.py) and LVK's population model (vetting/population.py). A merger that
 looks far away and heavy is more likely to be a magnified copy than one that is nearby and common.
 
-  python rates.py LIBRARY.npz POPULATION.h5 SAMPLES_DIR provable_twins.csv OUT.csv
+  python rates.py LIBRARY.npz POPULATION.h5 SAMPLES_DIR TARGETS.txt OUT.csv
       expected number of copies per target: all of them, those LVK would list, and those too faint for a sure detection
 """
 
@@ -121,7 +121,7 @@ def visible(target, rng, turns=24):
 
 def main(a):
     model = CopyRate(a.library, a.population)
-    names = pd.read_csv(a.targets).query("log10_odds_1_day > -2").event
+    names = [x.strip() for x in open(a.targets) if x.strip()]
     rng, rows = np.random.default_rng(0), []
     edges = np.geomspace(0.01, 100, 25)
     for name in names:

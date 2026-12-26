@@ -14,6 +14,8 @@ odds = L x p(match | copy) / (N x p(match | chance))
       share of planted copies and of chance signals that match at least this well
   python weigh.py pairs (same arguments) --near NEAR.csv
       odds for every listed signal within 100 days of a target
+  python weigh.py scale (same arguments) --planted PLANTED.csv
+      are the odds on the right scale? Compares chance signals and planted copies that reach the same odds
 """
 
 import argparse
@@ -253,24 +255,39 @@ def main_alike(a):
     print("signals:", {k: len(m) for k, m in groups.items()})
 
 
-def main_crowd(a):
-    """What luck alone gives. Every signal near a target is swapped for a random one from another time that was heard
-    by as many detectors. The time gaps stay."""
+def swaps(a):
+    """What may stand in for the signals near a target: random ones from another time that were heard by as many detectors
+    in the same observing run (or in all of O3 or O4, if there are fewer than 100). The time gaps stay.
+
+    Yields for every target, number of detectors and run: the gaps (as places on the grid R.GAPS), the number of signals
+    to draw from, and the loudness and the odds at every gap of those that match well enough to matter."""
     shapes, lists = W["shapes"], W["lists"]
     far = usable(pd.read_csv(a.far))
-    close = far[far.match > a.cut]
-    with mp.get_context("fork").Pool(a.procs) as pool:
-        curves = {n: c for n, _, c in pool.imap_unordered(weigh, list(close.groupby("target")), chunksize=1)}
+    close, kept = far[far.match > a.cut], a.curves or os.path.splitext(a.out)[0] + "_curves.npz"
+    if not os.path.exists(kept):  # this takes minutes, the rest only seconds
+        with mp.get_context("fork").Pool(a.procs) as pool:
+            np.savez(kept, **{n: c for n, _, c in pool.imap_unordered(weigh, list(close.groupby("target")), chunksize=1)})
+    curves = dict(np.load(kept))
     half = lists[~lists.known & ~lists.vetoed & lists.name.isin(shapes.detectors)]
-    detectors, number = half.name.map(shapes.detectors), far.groupby(["target", "n_det"]).size()
-    groups, grid = [], np.log(R.GAPS)
+    detectors = half.name.map(shapes.detectors)
+    in_run = far.groupby(["target", "n_det", "run"]).size()
+    in_era = far.groupby(["target", "n_det", far.run.str[:2]]).size()
+    grid = np.log(R.GAPS)
     for name, rows in close.groupby("target"):
         with np.load(os.path.join(a.samples, name + ".npz")) as z:
             gaps = np.abs(half.gps - np.median(z["geocent_time"])) / 86400
-        for n in sorted(shapes.ln_best):
-            x = np.log(np.maximum(gaps[(gaps < 100) & (detectors == n)], R.GAPS[0]))
+        for (n, run), x in np.log(np.maximum(gaps[gaps < 100], R.GAPS[0])).groupby([detectors, half.run]):
             at = np.clip((x.to_numpy() - grid[0]) / (grid[1] - grid[0]), 0, len(grid) - 1.001)
-            groups.append((at, number.get((name, n), 0), curves[name][rows.n_det.to_numpy() == n]))
+            count, like = in_run.get((name, n, run), 0), rows.run == run
+            if count < 100:
+                count, like = in_era.get((name, n, run[:2]), 0), rows.run.str[:2] == run[:2]
+            like = (like & (rows.n_det == n)).to_numpy()
+            yield at, count, rows.best.to_numpy()[like], curves[name][like]
+
+
+def main_crowd(a):
+    """What luck alone gives: 1,000 mock searches in which every signal near a target is swapped for a random one."""
+    groups = [(at, count, c) for at, count, _, c in swaps(a)]
     rng, best, total, leads = np.random.default_rng(3), [], [], []
     for _ in range(a.mocks):
         odds = [np.array([-30.0])]
@@ -288,6 +305,27 @@ def main_crowd(a):
     print(f"leads (better than 1 to 100) by luck: {np.mean(leads):.2f} on average, at least one in {np.mean(np.array(leads) > 0):.1%}")
 
 
+def main_scale(a):
+    """Are the odds on the right scale? If they were exact, the number of copies over the number of chance signals with
+    odds of about x would be x."""
+    low, high = a.loudness
+    edges = np.arange(-5, 0.01, 0.5)
+    chance = np.zeros(len(edges) - 1)
+    for at, count, best, c in swaps(a):
+        keep = (best > low) & (best < high)
+        if count and keep.any():
+            i, f = at.astype(int), at % 1
+            chance += np.histogram(c[keep][:, i] * (1 - f) + c[keep][:, i + 1] * f, edges)[0] / count
+    r = pd.read_csv(a.planted)
+    r = r[(r.detectors_then > 0) & (r.best > low) & (r.best < high)]
+    copies = np.histogram(r.log10_odds, edges, weights=r.expected)[0]
+    r = pd.DataFrame(dict(log10_odds=edges[:-1] + 0.25, chance_signals=chance, copies=copies))
+    with np.errstate(divide="ignore"):
+        r["log10_ratio"] = np.log10(copies / chance)
+    r.round(6).to_csv(a.out, index=False)
+    print(r.round(4).to_string(index=False))
+
+
 def main_pairs(a):
     near = pd.read_csv(a.near)
     good = usable(near)
@@ -303,7 +341,7 @@ def main_pairs(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(required=True)
-    for job, run in (("real", main_real), ("alike", main_alike), ("crowd", main_crowd), ("pairs", main_pairs)):
+    for job, run in (("real", main_real), ("alike", main_alike), ("crowd", main_crowd), ("pairs", main_pairs), ("scale", main_scale)):
         c = s.add_parser(job)
         for name in "library population samples strain lists live far copies targets out".split():
             c.add_argument(name)
@@ -312,9 +350,14 @@ if __name__ == "__main__":
         c.set_defaults(run=run)
         if job == "real":
             c.add_argument("-n", type=int, default=16, help="copies per target")
+        if job in ("real", "scale"):
             c.add_argument("--loudness", type=float, nargs=2, default=(7.5, 10.0), help="range of signal-to-noise ratios")
+        if job in ("crowd", "scale"):
+            c.add_argument("--curves", help="odds of the far signals at every gap, kept from an earlier run (OUT_curves.npz)")
         if job == "crowd":
             c.add_argument("--mocks", type=int, default=1000)
+        if job == "scale":
+            c.add_argument("--planted", required=True)
         if job == "pairs":
             c.add_argument("--near", required=True)
     a = p.parse_args()

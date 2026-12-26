@@ -5,12 +5,14 @@ time, and turned by 0 or by a quarter of a cycle. So LVK's posterior samples of 
 copy completely, apart from its loudness and its arrival time. This module compares that prediction with the public
 recording around another signal.
 
-  Target(path)       posterior samples of one merger and their waveforms (IMRPhenomXPHM with precession)
+  Target(path)       posterior samples of one merger and their waveforms (IMRPhenomXPHM with precession, set up like in
+                     LVK's own analysis of this merger: data/faint/settings.csv)
   Recording(path)    about 100 s of strain around one signal, filtered, with a noise curve per detector
   match(t, r, ...)   ln evidence for a copy of the target in the recording, against pure noise
   loudest(r, ...)    signal-to-noise ratio of the best template of any kind, found by a local search
 """
 
+import csv
 import os
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -25,7 +27,8 @@ from scipy.optimize import minimize
 from scipy.signal.windows import tukey
 
 RATE, FINE = 2048, 4096  # samples per second: strain files, filter output
-F_MIN, F_MAX, F_START, F_REF = 20.0, 900.0, 13.33, 20.0
+F_MIN, F_MAX, F_START = 20.0, 900.0, 13.33
+SETTINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../data/faint/settings.csv")
 DETECTORS = ("H1", "L1", "V1")
 RESPONSE = np.array([np.array(lal.cached_detector_by_prefix[d].response, float) for d in DETECTORS])
 LOCATION = np.array([lal.cached_detector_by_prefix[d].location for d in DETECTORS])
@@ -48,7 +51,16 @@ def typical_noise(f):
 # ---------------------------------------------------------------- the target
 
 
-def precessing(p, duration, spin_taylor=True):
+def reference(name):
+    """Reference frequency of LVK's analysis: the samples give spin angles and phase at this frequency."""
+    with open(SETTINGS) as f:
+        for row in csv.DictReader(f):
+            if row["target"] == name:
+                return float(row["f_ref"])
+    raise KeyError(f"{name} is not in {SETTINGS}: add it with settings.py")
+
+
+def precessing(p, duration, f_ref, spin_taylor):
     """h+ and hx on the analysis band at the sample's own distance."""
     opts = lal.CreateDict()
     if spin_taylor:  # O4 analyses
@@ -57,11 +69,11 @@ def precessing(p, duration, spin_taylor=True):
         ls.SimInspiralWaveformParamsInsertPhenomXPrecVersion(opts, 320)
     m1, m2 = p["mass_1"] * lal.MSUN_SI, p["mass_2"] * lal.MSUN_SI
     iota, *spins = ls.SimInspiralTransformPrecessingNewInitialConditions(
-        p["theta_jn"], p["phi_jl"], p["tilt_1"], p["tilt_2"], p["phi_12"], p["a_1"], p["a_2"], m1, m2, F_REF, p["phase"]
+        p["theta_jn"], p["phi_jl"], p["tilt_1"], p["tilt_2"], p["phi_12"], p["a_1"], p["a_2"], m1, m2, f_ref, p["phase"]
     )
     hp, hc = ls.SimInspiralChooseFDWaveform(
         m1, m2, *spins, p["luminosity_distance"] * 1e6 * lal.PC_SI, iota, p["phase"], 0.0, 0.0, 0.0,
-        1 / duration, F_START if spin_taylor else F_MIN, 1024.0, F_REF, opts, ls.IMRPhenomXPHM,
+        1 / duration, min(F_START, f_ref) if spin_taylor else F_MIN, 1024.0, f_ref, opts, ls.IMRPhenomXPHM,
     )  # fmt: skip
     a, b = int(F_MIN * duration), int(F_MAX * duration)
     return hp.data.data[a:b] / UNIT, hc.data.data[a:b] / UNIT
@@ -83,12 +95,12 @@ class Target:
         m1, m2 = z["mass_1"], z["mass_2"]
         self.chirp = float(np.median((m1 * m2) ** 0.6 / (m1 + m2) ** 0.2))
         self.duration = duration or (8 if self.chirp > 14 else 16)  # seconds
-        self.spin_taylor = self.name[2:4] >= "23"
+        self.setup = reference(self.name), self.name[2:4] >= "23"
         self.f = band(self.duration)
         white = 1 / np.sqrt(typical_noise(self.f))
         h = np.empty((n, 2, len(self.f)), np.complex64)
         for i in range(n):
-            pair = precessing({k: float(v[i]) for k, v in self.samples.items()}, self.duration, self.spin_taylor)
+            pair = precessing({k: float(v[i]) for k, v in self.samples.items()}, self.duration, *self.setup)
             h[i] = np.array(pair) * white
         size = np.sqrt((np.abs(h) ** 2).sum((1, 2), keepdims=True) / 2)
         h /= size
@@ -111,7 +123,8 @@ class Target:
         """The same target, kept on disk after the first time."""
         import pickle
 
-        file = os.path.join(folder, f"{os.path.basename(path)[:-4]}_{n}.pickle")
+        name = os.path.basename(path)[:-4]
+        file = os.path.join(folder, f"{name}_{n}_{reference(name):g}Hz.pickle")
         if not os.path.exists(file):
             os.makedirs(folder, exist_ok=True)
             with open(file + f".{os.getpid()}", "wb") as f:
@@ -369,7 +382,7 @@ class Aligned:
     def __call__(self, chirp, q, s1, s2):
         m1 = chirp * (1 + q) ** 0.2 * q**-0.6 * lal.MSUN_SI
         hp, _ = ls.SimInspiralChooseFDWaveformSequence(
-            0.0, m1, m1 * q, 0.0, 0.0, s1, 0.0, 0.0, s2, F_REF, 1e9 * lal.PC_SI, 0.0, lal.CreateDict(), ls.IMRPhenomXAS, self.f
+            0.0, m1, m1 * q, 0.0, 0.0, s1, 0.0, 0.0, s2, F_MIN, 1e9 * lal.PC_SI, 0.0, lal.CreateDict(), ls.IMRPhenomXAS, self.f
         )
         return hp.data.data / UNIT
 

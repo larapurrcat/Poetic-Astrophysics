@@ -22,10 +22,12 @@ other merger's.
 - [x] **Top lead vetted and retired.** The recordings of GW250906 + GW250917 point to two different mergers. Rules set
   before the checks, four checks, a joint re-analysis of both recordings. See [VETTING.md](VETTING.md)
 - [x] Realistic odds for the catalog: no pair comes close to even odds (`data/vetting/odds_catalog.csv`)
-- [ ] **Listening for faint second copies** of the 62 mergers whose twin could be proven, in LVK's lists of half-heard
-  signals. The rules are written, the search has not run yet. See [FAINT.md](FAINT.md)
-- [ ] Possible next step: a sharper kinship score that compares tempo at equal mass ratio and spins, tested on planted
-  twins before use
+- [x] **Faint second copies searched, none found.** We listened for second copies of the 62 mergers whose twin could be
+  proven, 7 of the 10 loneliest among them, in LVK's lists of half-heard signals (60,827 comparisons). The best pair
+  reaches odds of 1 to 430, a lead needed 1 to 35. Rules set before looking. See [FAINT.md](FAINT.md)
+- [ ] Possible next steps: a sharper kinship score that compares tempo at equal mass ratio and spins, tested on planted
+  twins before use. Or a check of every new signal, once the detectors listen again (expected from mid January 2027,
+  [observing plan](https://rtd.igwn.org/projects/userguide/en/latest/capabilities.html))
 
 ## Layout
 
