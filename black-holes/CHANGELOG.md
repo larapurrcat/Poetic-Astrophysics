@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-26
+New entries:
+- BH-095: Twelve sleeping black holes on slow orbits of 4.5 to 26 years, eleven of them new (https://arxiv.org/abs/2612.41239). Rung 3 Survived kill tests.
+- BH-096: White dwarfs with hidden partners: 28 wobble, but only Gaia BH27 needs a black hole (https://arxiv.org/abs/2612.39784). Method test.
+- BH-097: Gaia BH42 may have a third wheel: a faint star about 400 au from a sleeping black hole (https://arxiv.org/abs/2612.41350). Rung 2 Candidate.
+- BH-098: AT 2021aeuk flares a third time, brighter than before (https://arxiv.org/abs/2612.41385). Rung 2 Candidate.
+- BH-099: Four forgotten black hole outbursts found on glass plates from 1902 to 1940 (https://skydex.org/harvard-plates-four-bh-outbursts). Rung 2 Candidate.
+- BH-100: Two 'supernovae' that were probably black hole flares: SN 2022wqo and SN 2022gzi (https://skydex.org/supernovae-that-were-something-else). Rung 2 Candidate.
+- BH-101: WISEA J165552.2+425909: a quiet galaxy that flared in 2021, probably a star torn apart (https://skydex.org/j165552-tidal-disruption-candidate-hendrik). Rung 2 Candidate.
+- BH-102: Four more faint stars with heavy dark partners, from the finder of BH-080 (https://skydex.org/gaia-dr4-2283891946759932032-dark-companion). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-103: A metal-poor star swung by something of at least 3 Suns (Gaia DR4 4570685268486095744) (https://skydex.org/gaia-dr4-4570685268486095744-dark-companion). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-104: A map of 259 mergers finds black hole families and three oddballs (GWTC-5) (https://arxiv.org/abs/2612.39814). Rung 2 Candidate.
+- BH-105: Lens or wobble? When a spinning pair can pass for a lensed one (https://arxiv.org/abs/2609.06347). Method test. Missed in earlier sweeps.
+- BH-106: A star that vanished in NGC 253: did it collapse straight into a black hole? (https://skydex.org/ngc-253-hsc-73317313-fade). Rung 2 Candidate.
+
+Ladder moves: none. Closest calls:
+- BH-080: the twelve new black holes in BH-095 were found with the same kind of evidence. If this star is one of them, that is a second team's confirmation. The paper's table of star numbers could not be opened today, so the rung is held.
+- BH-095 enters at rung 3, not 2, because in nine of twelve systems older images showed the motion that Gaia's orbit predicted. This is the same standard used for BH-080.
+- BH-106: two analyses agree that the star faded. That confirms the fading, not a black hole, so it enters at rung 2.
+
+Other edits:
+- BH-058: a second paper, now published in PRL, reaches the same conclusion (arXiv 2607.02380). Summary updated.
+- BH-089: four follow-ups on a third microlensing candidate, Arawnisia. Summary and next_test updated.
+- BH-011, BH-030, BH-032, BH-070, BH-080, BH-083, BH-086: next_test updated with pointers to today's entries.
+
+A tension to watch: BH-096 finds that only Gaia BH27 needs a black hole among the white dwarfs it searched within 500 pc, while BH-095 reports two new white dwarf plus black hole pairs at 167 and 418 pc. The two searches may simply have selected different stars; this was not checked.
+
+Limits today: re-checks covered Skydex findings and follow-ups added since 25 December 04:42 UTC, the arXiv listings and targeted searches, not a separate search for all 94 entries. The astro-ph.HE and gr-qc listings read were Friday 25 December; the end of the gr-qc page was not read. The astro-ph.GA page was a stored copy from 23 December, so later papers there may be missing. arXiv limited access after one paper page: BH-095 was read as an abstract and BH-098 only as a listing entry. TNS and ATel were not checked, so BH-055 and BH-022 have no new class and BH-100 and BH-101 may have earlier reports. X was not read directly. Community entries were read as their authors' own write-ups; nothing was recomputed here.
+
+Not added: Gaia DR4 5752490050199587328, a possible 3-Sun companion whose author says it is not a black hole claim; 22 changing galaxy nuclei (Hendrik); six infrared galaxy flares (Ludan); brightness changes of 13 little red dot candidates (SputnikKaputtnik); NGC 3621's vanished star, the sibling of BH-106; a new search statistic for LISA inspirals (2612.40252); fairer model comparison for gravitational waves (2612.40905, 2612.40906); primordial black hole limits from galaxy clusters (2612.41266).
+
 ## 2026-12-25
 New entries:
 - BH-080: A faint orange star pulled around by something of about 9 to 12 Suns, and new images back the orbit (https://skydex.org/gaia-dr4-5614271989676116352-dark-companion). Rung 3 Survived kill tests.
