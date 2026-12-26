@@ -22,6 +22,8 @@ other merger's.
 - [x] **Top lead vetted and retired.** The recordings of GW250906 + GW250917 point to two different mergers. Rules set
   before the checks, four checks, a joint re-analysis of both recordings. See [VETTING.md](VETTING.md)
 - [x] Realistic odds for the catalog: no pair comes close to even odds (`data/vetting/odds_catalog.csv`)
+- [ ] **Listening for faint second copies** of the 62 mergers whose twin could be proven, in LVK's lists of half-heard
+  signals. The rules are written, the search has not run yet. See [FAINT.md](FAINT.md)
 - [ ] Possible next step: a sharper kinship score that compares tempo at equal mass ratio and spins, tested on planted
   twins before use
 
@@ -34,6 +36,7 @@ other merger's.
 - `scripts/time_delay.py`: time-delay factor fitted to LVK's O4a values -> `data/time_delay_fit.json`
 - `scripts/gate0_compare.py`, `scripts/injections.py`: Gate 0 checks
 - `scripts/vetting/`: everything used to test a lead (listed in [VETTING.md](VETTING.md)); results in `data/vetting/`
+- `scripts/faint/`: the search for faint second copies (listed in [FAINT.md](FAINT.md)); results in `data/faint/`
 
 Posterior samples themselves (~1.5 GB) are not in git; they are re-creatable with the fetch scripts.
 
