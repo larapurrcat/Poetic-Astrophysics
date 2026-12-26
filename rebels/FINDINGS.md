@@ -55,9 +55,12 @@ One mass range does stand out: between 12 and 20 suns we see three rebels where 
 after trying every possible mass range). It leans on GW241110. Without it, the edge is weak (p = 0.08).
 
 ## 4. Where rebels live (already published by others)
-How spins change with mass is **not our discovery**. LVK's GWTC-6.0 population paper (arXiv:2612.23189) and Flanagan
-and others (arXiv:2607.00565) both find messier spins near 12-20 suns and above about 45. Our own fit, which also
-corrects for what detectors miss, agrees in part:
+How spins change with mass is **not our discovery**. LVK's population papers for GWTC-5.0 (arXiv:2605.27226) and
+GWTC-6.0 (arXiv:2612.23189) find two mass ranges where spins get messier: roughly 12-20 suns, and above about 40.
+Flanagan and others (arXiv:2606.14472) also find two, at about 18-30 suns and above about 45. A second paper by much of
+the same team (arXiv:2607.00565) looks only at the lighter change and places it near 15 suns (11.4-19.5). It credits the
+first signs of that one to Tong and others (2025) and Plunkett and others (2026), and the heavier one to Antonini and
+others (2025). Our own fit, which also corrects for what detectors miss, agrees in part:
 
 | Heavier black hole | Share clearly backwards (`chi_eff < -0.1`), LVK's GTwoU model | Our strict model |
 |---|---|---|
@@ -89,7 +92,8 @@ cluster, can point any way. So a backwards spin hints at strangers who met, but 
 
 ## 7. Limits
 - We use 297 of the 298 mergers on LVK's list. We leave out GW190814, whose lighter object (2.6 suns) may not be a black hole.
-- The mass ranges come from LVK's analysis of the same data, rounded, so they are not an independent choice.
+- The mass ranges follow published analyses of the same data, so they are not an independent choice. LVK's own fit puts
+  the edges near 11, 22 and 40 suns. Ours are 12, 20 and 45.
 - Per-event likelihoods come from posterior samples on a grid, accurate to about 0.04 in probability.
 - The correction for what detectors miss assumes a fixed mass and distance distribution. We varied its slope.
 - No professional astronomer has reviewed this.

@@ -89,7 +89,7 @@ known_check:
   sources:
     - "GWTC-6.0 catalogue, arXiv:2612.23563 (flags GW250813 and GW250818)"
     - "LVK paper on GW241011 and GW241110 (GW241110 already reported as anti-aligned)"
-    - "GWTC-6.0 population paper, arXiv:2612.23189, and arXiv:2607.00565 (how spins change with mass)"
+    - "LVK population papers, arXiv:2605.27226 and arXiv:2612.23189, and Flanagan and others, arXiv:2606.14472 and arXiv:2607.00565 (how spins change with mass)"
   result: "LVK had already flagged GW241110, GW250813 and GW250818, and the link between spin and mass is published. We found no dedicated study of GW250813. New here: one set of tests applied to all seven."
 
 reported_to: "not yet"
