@@ -1,0 +1,12 @@
+{
+ "wrong-way (chi = -0.2)": {
+  "duration_from_20Hz_s": 1.548583984375,
+  "cycles_from_20Hz": 34.59130084527019,
+  "peak_strain": 4.271010104559828e-22
+ },
+ "obedient twin (chi = +0.2)": {
+  "duration_from_20Hz_s": 1.54833984375,
+  "cycles_from_20Hz": 36.63448476649388,
+  "peak_strain": 4.260633840061003e-22
+ }
+}
