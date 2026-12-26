@@ -59,14 +59,15 @@ shows that these are two mergers.
 
 **The twist is wrong.** A lens can shift the phase of a copy, but only by fixed amounts. In 881,000 simulated
 image pairs behind single galaxies, the later image is shifted by 0 or by 1/4 of a cycle, never by 1/2 or 3/4.
-The recordings ask for a shift between 169° and 287° (99% range), which excludes 0° and 90°. A planted twin that we
-turned by 90° on purpose peaks at 90° (99% range 62° to 180°).
+The recordings ask for a shift between 169° and 287° (99% range), which excludes 0° and 90°. The planted twin
+in the figure was turned by 90° on purpose, and its curve peaks there (99% range 62° to 180°).
 
 **The tempo differs.** The chirp mass sets how fast a signal sweeps upwards. On its own it is the same for both
 events, 9.41, which is why they looked like twins. But most of its uncertainty comes from not knowing the mass
 ratio and spins. For any one choice of those, GW250906 asks for a chirp mass 0.7 to 0.8% higher than GW250917, in
 the recordings and in LVK's own posterior samples, for all four of their analyses (3.3 to 4.2 times the
-measurement error). Those include precessing spins. Copies of one wave must agree here, because a lens does not change the tempo.
+measurement error). Those include precessing spins. Copies of one wave must agree here, because a lens does not
+change the tempo.
 
 How often would noise alone do this to a real twin? We fitted both recordings twice, once with separate and once
 with shared masses and spins. Sharing makes the fit worse by 8.2 in log likelihood. For 120 planted twins the
@@ -75,13 +76,25 @@ roughly once in 400 to 1,100 cases.
 
 ### Would a real twin have passed?
 
-Not at this mass and loudness, and that is worth knowing. We planted a twin with the masses and loudness of this
-pair into simulated noise and ran it through the same analysis. It ends at odds of about 1 to 700, so our rule
-would have retired it too. The recordings are not the problem. Mergers near 10 solar masses are the most common
-kind and lenses are rare, so chance is hard to rule out even when everything matches.
+Not at this mass and loudness, and that is worth knowing. We planted three twins with the masses and loudness of this
+pair into simulated noise and ran them through the same analysis. They end at odds of 1 to 700, 1 to 8,600 and
+1 to 1,800, so our rule would have retired them too. The recordings are not the problem. Mergers near 10 solar masses
+are the most common kind and lenses are rare, so chance is hard to rule out even when everything matches.
 
 So being retired does not by itself prove that a pair is no twin. The recordings are what separates the two cases.
-For the best shift a galaxy can make, log10 C is 7.9 for the planted twin and −3.6 for this pair.
+For the best shift a galaxy can make, log10 C is 7.9, 6.7 and 7.6 for the planted twins and −3.6 for this pair. We had
+turned all three by 90°. Their measured shifts peak at 90°, 79° and 73°, and in the third case 0° fits as well as 90°.
+
+### Which twins could be proven?
+
+We asked the same question for every black hole merger in the catalog. If a perfect twin of it had arrived one day
+later and equally loud, what odds would the published kind of measurements give? They would be better than 1 to 100 for
+65 of 341 mergers and better than even for 12. For a gap of ten days the numbers are 26 and 5.
+
+These are strange mergers, which have few look-alikes, and very loud ones, which are measured best. Of the ten
+loneliest black hole mergers in [RESULTS.md](RESULTS.md), seven would pass 1 to 100. Of the other 331, 58 would. A
+new search has the best chances there. This is a first estimate. It trusts the population model for rare mergers, where the
+model is least certain. All values: `data/vetting/provable_twins.csv`.
 
 ### Why the first pass was fooled
 
@@ -149,7 +162,7 @@ Scripts in `scripts/vetting/`, each with its usage at the top:
 | `tempo.py` | the tempo test, from LVK's samples and from the recordings |
 | `lenses.py`, `population.py` | simulated galaxy lenses, and how common mergers are |
 | `gap.py` | check 4 |
-| `odds.py` | the final odds for the lead or a planted twin, and realistic odds for the catalog |
+| `odds.py` | the final odds for the lead or a planted twin, realistic odds for the catalog, and which twins could be proven |
 | `check_likelihood.py` | our likelihood against LVK's |
 | `figure.py` | the figure above |
 

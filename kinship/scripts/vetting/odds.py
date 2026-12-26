@@ -5,6 +5,9 @@ odds = rate of lensed pairs that look like this / (rate of mergers like the firs
   python odds.py catalog LIBRARY.npz POPULATION.h5 SAMPLES_DIR pairs_all.csv OUT.csv [--cut -1]
       every pair in the catalog with log10 overlap above the cut: masses, spins, sky, distances and time gap,
       but nothing from the waveform phase
+  python odds.py provable LIBRARY.npz POPULATION.h5 SAMPLES_DIR OUT.csv
+      for every merger: if a perfect twin of it had been heard 1 or 10 days later, equally loud, what odds would
+      the published kind of measurements give the pair?
   python odds.py lead LIBRARY.npz POPULATION.h5 PE_1.h5 STRAIN_1 PE_2.h5 STRAIN_2 JOINT.npz JOINT.json OUT.json
       the lead pair with everything, using the joint analysis of the recordings (joint.py)
       with --planted SEED --twist DEG: the same for the planted twin of joint.py. What odds would a real twin get?
@@ -18,6 +21,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")  # one thread per worker process, 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 import datetime as dt
+import glob
 import json
 import multiprocessing as mp
 import sys
@@ -27,10 +31,14 @@ import numpy as np
 import pandas as pd
 from scipy.ndimage import gaussian_filter
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+import overlap as kinship
 from lenses import LUMINOSITY, Z, Library
 from population import SHELL_GPC, Population, distance_prior_shape
 
 KINSHIP_AREA = 399.0**2 / 2  # the kinship score assumes masses flat between 1 and 400
+WORK = {}  # filled before worker processes start
 
 
 # ---------------------------------------------------------------- the whole catalog
@@ -96,57 +104,67 @@ def day(event):
     return dt.datetime.strptime(event[2:], "%y%m%d_%H%M%S").timestamp() / 86400
 
 
-def catalog(a):
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    import overlap as kinship
+class CatalogOdds:
+    """Odds from published samples: parameters x (kinship order), kernel h, distances d and the rate of such mergers."""
 
-    table, pop = lens_table(Library(a.library)), Population(a.population)
-    pairs = pd.read_csv(a.pairs)
-    pairs = pairs[pairs.log10_overlap > a.cut]
-    events = {}
-    for e in sorted(set(pairs.event1) | set(pairs.event2)):
-        _, c, x = kinship.load(os.path.join(a.samples, e + ".npz"), n=3000, seed=1)
+    def __init__(self, library, population):
+        self.table, self.pop = lens_table(Library(library)), Population(population)
+        self.ln_dl, self.dz = np.log(np.interp(REDSHIFTS, Z, LUMINOSITY)), np.gradient(REDSHIFTS)
+        self.source = np.interp(REDSHIFTS, Z, SHELL_GPC) / (1 + REDSHIFTS) ** 3 * self.pop.evolution(REDSHIFTS)
+
+    def load(self, path):
+        _, c, x = kinship.load(path, n=3000, seed=1)
         n = len(c["mass_1"])
         rows = np.random.default_rng(1).choice(n, 3000, replace=False) if n > 3000 else np.arange(n)
         d = c["luminosity_distance"][rows]
         m1, m2 = np.maximum(x[:, 0], x[:, 1]), np.minimum(x[:, 0], x[:, 1])
-        alone = np.mean(pop.observed(m1, m2, d) * pop.spins(*x[:, 2:6].T) / distance_prior_shape(d)) * KINSHIP_AREA
-        events[e] = (x, kinship.bandwidth(x), d, alone)
-    no_rate = [e for e in events if not events[e][3] > 0]
-    print(len(events), "events;", len(no_rate), "outside the black hole population model:", ", ".join(no_rate))
+        alone = np.mean(self.pop.observed(m1, m2, d) * self.pop.spins(*x[:, 2:6].T) / distance_prior_shape(d)) * KINSHIP_AREA
+        return x, kinship.bandwidth(x), d, alone
 
-    ln_dl, dz = np.log(np.interp(REDSHIFTS, Z, LUMINOSITY)), np.gradient(REDSHIFTS)
-    source = np.interp(REDSHIFTS, Z, SHELL_GPC) / (1 + REDSHIFTS) ** 3 * pop.evolution(REDSHIFTS)
-    rng, n, rows = np.random.default_rng(0), 700, []
-    running = np.empty(n * n)
-    for e1, e2, score in zip(pairs.event1, pairs.event2, pairs.log10_overlap):
-        e1, e2 = sorted((e1, e2), key=day)
-        gap = day(e2) - day(e1)
-        (x1, h1, d1, r1), (x2, h2, d2, r2) = events[e1], events[e2]
-        if not (r1 > 0 and r2 > 0):
-            rows.append((e1, e2, score, np.nan, gap))
-            continue
+    def log10_odds(self, first, second, score, gaps, rng, n=700):
+        """score = log10 overlap of the two posteriors, gaps in days. None where the posteriors never meet."""
+        (x1, h1, d1, r1), (x2, h2, d2, r2) = first, second
         # draw parameters where the two measurements agree
         whiten = np.linalg.inv(np.linalg.cholesky(h1 + h2)).T
         i, j = (rng.choice(len(x), n, replace=len(x) < n) for x in (x1, x2))
         y = x2[j].copy()
         turn = y[:, kinship.RA] - np.median(x1[i][:, kinship.RA])
         y[:, kinship.RA] -= 2 * np.pi * np.round(turn / (2 * np.pi))
+        running = np.empty(n * n)
         total = _overlap(x1[i] @ whiten, y @ whiten, running)
         if total <= 0:
-            rows.append((e1, e2, score, np.nan, gap))
-            continue
+            return None
         k = np.searchsorted(running, rng.random(300) * total)
         i, j = i[np.minimum(k // n, n - 1)], j[k % n]
         x = 0.5 * (x1[i] + x2[j])
         m1, m2 = np.maximum(x[:, 0], x[:, 1]), np.minimum(x[:, 0], x[:, 1])
-        rate = np.array([pop.masses(m1 / (1 + z), m2 / (1 + z)) for z in REDSHIFTS]).T * source
-        out = np.empty(300)
-        at = np.log(gap / GAPS[0]) / np.log(GAPS[1] / GAPS[0])
-        _lensed_rate(d1[i], d2[j], at, table, rate, ln_dl, dz, out)
+        rate = np.array([self.pop.masses(m1 / (1 + z), m2 / (1 + z)) for z in REDSHIFTS]).T * self.source
         prior = distance_prior_shape(d1[i]) * distance_prior_shape(d2[j])
-        lensed = np.mean(out * pop.spins(*x[:, 2:6].T) / prior) * KINSHIP_AREA * 365.25
-        rows.append((e1, e2, score, score + np.log10(max(lensed, 1e-300) / (r1 * r2)), gap))
+        odds = []
+        for gap in gaps:
+            out = np.empty(300)
+            at = np.log(gap / GAPS[0]) / np.log(GAPS[1] / GAPS[0])
+            _lensed_rate(d1[i], d2[j], at, self.table, rate, self.ln_dl, self.dz, out)
+            lensed = np.mean(out * self.pop.spins(*x[:, 2:6].T) / prior) * KINSHIP_AREA * 365.25
+            odds.append(score + np.log10(max(lensed, 1e-300) / (r1 * r2)))
+        return odds
+
+
+def catalog(a):
+    model = CatalogOdds(a.library, a.population)
+    pairs = pd.read_csv(a.pairs)
+    pairs = pairs[pairs.log10_overlap > a.cut]
+    names = sorted(set(pairs.event1) | set(pairs.event2))
+    events = {e: model.load(os.path.join(a.samples, e + ".npz")) for e in names}
+    no_rate = [e for e in events if not events[e][3] > 0]
+    print(len(events), "events;", len(no_rate), "outside the black hole population model:", ", ".join(no_rate))
+    rng, rows = np.random.default_rng(0), []
+    for e1, e2, score in zip(pairs.event1, pairs.event2, pairs.log10_overlap):
+        e1, e2 = sorted((e1, e2), key=day)
+        gap, odds = day(e2) - day(e1), None
+        if events[e1][3] > 0 and events[e2][3] > 0:
+            odds = model.log10_odds(events[e1], events[e2], score, [gap], rng)
+        rows.append((e1, e2, score, odds[0] if odds else np.nan, gap))
     r = pd.DataFrame(rows, columns=["event1", "event2", "log10_overlap", "log10_odds", "gap_days"])
     r = r.sort_values("log10_odds", ascending=False).round(5)
     r.to_csv(a.out, index=False)
@@ -156,11 +174,48 @@ def catalog(a):
     print(f"sum of all odds, the expected number of lensed pairs in the catalog: {np.nansum(10**r.log10_odds):.2g}")
 
 
+# ---------------------------------------------------------------- which twins could be proven?
+
+LOW = np.array([1, 1, 0, 0, -1, -1, -np.inf, -1])  # physical limits, kinship order
+HIGH = np.array([np.inf, np.inf, 0.99, 0.99, 1, 1, np.inf, 1])
+
+
+def perfect_twin(job):
+    """Median log10 odds over planted twins of one merger: the same measurement, shifted by the noise of both."""
+    path, twins = job
+    name = os.path.basename(path)[:-4]
+    model, rng = WORK["model"], np.random.default_rng([9, *name.encode()])
+    x, h, d, alone = event = model.load(path)
+    if not alone > 0:
+        return name, np.nan, np.nan
+    odds = []
+    for _ in range(twins):
+        y = np.clip(x + x[rng.integers(len(x))] - x[rng.integers(len(x))], LOW, HIGH)
+        y[:, kinship.RA] = np.mod(y[:, kinship.RA], 2 * np.pi)
+        found = model.log10_odds(event, (y, h, d, alone), kinship.log10_overlap(x, h, y, h), (1.0, 10.0), rng)
+        odds.append(found or [-30, -30])
+    return name, *np.median(odds, axis=0)
+
+
+def provable(a):
+    WORK["model"] = CatalogOdds(a.library, a.population)
+    jobs = [(p, a.n) for p in sorted(glob.glob(os.path.join(a.samples, "GW*.npz")))]
+    with mp.get_context("fork").Pool(a.procs) as pool:
+        r = pd.DataFrame(pool.map(perfect_twin, jobs, chunksize=2), columns=["event", "log10_odds_1_day", "log10_odds_10_days"])
+    r = r.dropna().sort_values("log10_odds_1_day", ascending=False).round(3)
+    r.to_csv(a.out, index=False)
+    print(r.head(15).to_string(index=False))
+    for c in r.columns[1:]:
+        v = r[c]
+        print(
+            f"{c}: {(v > 0).sum()} of {len(v)} mergers above even odds, {(v > -2).sum()} above 1 to 100, median 1 to {10 ** -v.median():.0f}"
+        )
+
+
 # ---------------------------------------------------------------- the lead, with the recordings
 
 LN_D = np.linspace(np.log(80), np.log(6000), 88)
 DISTANCES, STEP_D = np.exp(LN_D), LN_D[1] - LN_D[0]
-WORK = {}
 
 
 @nb.njit(fastmath=True)
@@ -314,6 +369,11 @@ if __name__ == "__main__":
         c.add_argument(name)
     c.add_argument("--cut", type=float, default=-1.0)
     c.set_defaults(run=catalog)
+    c = s.add_parser("provable")
+    for name in "library population samples out".split():
+        c.add_argument(name)
+    c.add_argument("-n", type=int, default=8), c.add_argument("--procs", type=int, default=4)
+    c.set_defaults(run=provable)
     c = s.add_parser("lead")
     for name in "library population pe1 strain1 pe2 strain2 joint_npz joint_json out".split():
         c.add_argument(name)
