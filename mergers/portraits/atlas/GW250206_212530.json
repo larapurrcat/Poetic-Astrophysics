@@ -1,0 +1,52 @@
+{
+ "event": "GW250206_212530",
+ "gps_approx": 1422912348.0,
+ "analysis": "IMRPhenomNSBH:Bilby:multiband",
+ "mass_1_source_median": 3.3823,
+ "mass_1_source_lower": 1.024,
+ "mass_1_source_upper": 1.081,
+ "mass_2_source_median": 1.3636,
+ "mass_2_source_lower": 0.2687,
+ "mass_2_source_upper": 0.5189,
+ "total_mass_source_median": 4.7392,
+ "total_mass_source_lower": 0.524,
+ "total_mass_source_upper": 0.8273,
+ "chirp_mass_source_median": 1.831,
+ "chirp_mass_source_lower": 0.0737,
+ "chirp_mass_source_upper": 0.0831,
+ "final_mass_source_median": 4.5831,
+ "final_mass_source_lower": 0.5447,
+ "final_mass_source_upper": 0.8525,
+ "chi_eff_median": -0.0172,
+ "chi_eff_lower": 0.1383,
+ "chi_eff_upper": 0.1396,
+ "final_spin_median": 0.5732,
+ "final_spin_lower": 0.0319,
+ "final_spin_upper": 0.0512,
+ "luminosity_distance_median": 408.5735,
+ "luminosity_distance_lower": 228.3402,
+ "luminosity_distance_upper": 233.1487,
+ "redshift_median": 0.0867,
+ "redshift_lower": 0.0472,
+ "redshift_upper": 0.0455,
+ "network_matched_filter_snr_median": 9.2524,
+ "network_matched_filter_snr_lower": 0.5935,
+ "network_matched_filter_snr_upper": 0.3885,
+ "detectors_with_data": [
+  "H1",
+  "L1"
+ ],
+ "voice_detector": "H1",
+ "data_gaps": {},
+ "merger_gps": 1422912348.4,
+ "ringdown_hz_detector_frame": 3171.3,
+ "qscan_peak_time_offset": {
+  "H1": -0.0346,
+  "L1": 0.0652
+ },
+ "qscan_window_s": 6.3,
+ "qscan_peak_energy": {
+  "H1": 8.4,
+  "L1": 8.2
+ }
+}

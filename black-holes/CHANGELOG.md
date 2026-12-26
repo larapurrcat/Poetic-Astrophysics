@@ -1,5 +1,141 @@
 # Changelog
 
+## 2026-12-26
+New entries:
+- BH-095: Twelve sleeping black holes on slow orbits of 4.5 to 26 years, eleven of them new (https://arxiv.org/abs/2612.41239). Rung 3 Survived kill tests.
+- BH-096: White dwarfs with hidden partners: 28 wobble, but only Gaia BH27 needs a black hole (https://arxiv.org/abs/2612.39784). Method test.
+- BH-097: Gaia BH42 may have a third wheel: a faint star about 400 au from a sleeping black hole (https://arxiv.org/abs/2612.41350). Rung 2 Candidate.
+- BH-098: AT 2021aeuk flares a third time, brighter than before (https://arxiv.org/abs/2612.41385). Rung 2 Candidate.
+- BH-099: Four forgotten black hole outbursts found on glass plates from 1902 to 1940 (https://skydex.org/harvard-plates-four-bh-outbursts). Rung 2 Candidate.
+- BH-100: Two 'supernovae' that were probably black hole flares: SN 2022wqo and SN 2022gzi (https://skydex.org/supernovae-that-were-something-else). Rung 2 Candidate.
+- BH-101: WISEA J165552.2+425909: a quiet galaxy that flared in 2021, probably a star torn apart (https://skydex.org/j165552-tidal-disruption-candidate-hendrik). Rung 2 Candidate.
+- BH-102: Four more faint stars with heavy dark partners, from the finder of BH-080 (https://skydex.org/gaia-dr4-2283891946759932032-dark-companion). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-103: A metal-poor star swung by something of at least 3 Suns (Gaia DR4 4570685268486095744) (https://skydex.org/gaia-dr4-4570685268486095744-dark-companion). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-104: A map of 259 mergers finds black hole families and three oddballs (GWTC-5) (https://arxiv.org/abs/2612.39814). Rung 2 Candidate.
+- BH-105: Lens or wobble? When a spinning pair can pass for a lensed one (https://arxiv.org/abs/2609.06347). Method test. Missed in earlier sweeps.
+- BH-106: A star that vanished in NGC 253: did it collapse straight into a black hole? (https://skydex.org/ngc-253-hsc-73317313-fade). Rung 2 Candidate.
+
+Ladder moves: none. Closest calls:
+- BH-080: the twelve new black holes in BH-095 were found with the same kind of evidence. If this star is one of them, that is a second team's confirmation. The paper's table of star numbers could not be opened today, so the rung is held.
+- BH-095 enters at rung 3, not 2, because in nine of twelve systems older images showed the motion that Gaia's orbit predicted. This is the same standard used for BH-080.
+- BH-106: two analyses agree that the star faded. That confirms the fading, not a black hole, so it enters at rung 2.
+
+Other edits:
+- BH-058: a second paper, now published in PRL, reaches the same conclusion (arXiv 2607.02380). Summary updated.
+- BH-089: four follow-ups on a third microlensing candidate, Arawnisia. Summary and next_test updated.
+- BH-011, BH-030, BH-032, BH-070, BH-080, BH-083, BH-086: next_test updated with pointers to today's entries.
+
+A tension to watch: BH-096 finds that only Gaia BH27 needs a black hole among the white dwarfs it searched within 500 pc, while BH-095 reports two new white dwarf plus black hole pairs at 167 and 418 pc. The two searches may simply have selected different stars; this was not checked.
+
+Limits today: re-checks covered Skydex findings and follow-ups added since 25 December 04:42 UTC, the arXiv listings and targeted searches, not a separate search for all 94 entries. The astro-ph.HE and gr-qc listings read were Friday 25 December; the end of the gr-qc page was not read. The astro-ph.GA page was a stored copy from 23 December, so later papers there may be missing. arXiv limited access after one paper page: BH-095 was read as an abstract and BH-098 only as a listing entry. TNS and ATel were not checked, so BH-055 and BH-022 have no new class and BH-100 and BH-101 may have earlier reports. X was not read directly. Community entries were read as their authors' own write-ups; nothing was recomputed here.
+
+Not added: Gaia DR4 5752490050199587328, a possible 3-Sun companion whose author says it is not a black hole claim; 22 changing galaxy nuclei (Hendrik); six infrared galaxy flares (Ludan); brightness changes of 13 little red dot candidates (SputnikKaputtnik); NGC 3621's vanished star, the sibling of BH-106; a new search statistic for LISA inspirals (2612.40252); fairer model comparison for gravitational waves (2612.40905, 2612.40906); primordial black hole limits from galaxy clusters (2612.41266).
+
+## 2026-12-25
+New entries:
+- BH-080: A faint orange star pulled around by something of about 9 to 12 Suns, and new images back the orbit (https://skydex.org/gaia-dr4-5614271989676116352-dark-companion). Rung 3 Survived kill tests.
+- BH-081: 'Steppenwolf': a candidate lone black hole behind a 2015 lensing event (OGLE-2015-BLG-0142L) (https://zenodo.org/records/25138229). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-082: Gaia-BHOI-094: a black hole suspect in a star cluster, now leaning towards a hidden Be star (https://skydex.org/gaia-dr4-bhoi-094-dormant-bh). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-083: HIP 18880: a binocular-bright giant with a possible 5.75-Sun dark partner on a 36-year orbit (https://skydex.org/gaia-dr4-hip18880-wide-bh-candidate). Rung 2 Candidate.
+- BH-084: M62's black hole suspect: its partner star really moves, and a black hole is now the harder fit (https://skydex.org/m62-vla1-partner-star-first-velocities). Rung 2 Candidate.
+- BH-085: GW240602_001317: a faint gravitational-wave whisper that might be a 153 to 176-Sun black hole forming (https://skydex.org/gw240602-001317-imbh-candidate). Rung 1 Signal.
+- BH-086: GW231123's 'gravitational lens' look may just be a wobbling spin (https://skydex.org/gw231123-o4-wave-optics-ellis-wormhole-bounds). Method test.
+- BH-087: A challenge to the record black hole pair MG B2016+112: is there really a second one? (https://skydex.org/mg-b2016-112-second-black-hole-not-established). Method test. Missed in earlier sweeps.
+- BH-088: 222 claimed giant black hole pairs repeat no better than ordinary quasars (https://skydex.org/periodic-quasar-black-hole-binary-claims-tested). Method test. Missed in earlier sweeps.
+- BH-089: Second opinion on Gaia's lone black holes: Izanamisia passes, Anubysia and Velysia do not (https://skydex.org/gaia-dr4-microlensing-bh-vim-harmonic-audit). Method test. Missed in earlier sweeps.
+- BH-090: Four Gaia black hole suspects unmasked: a one-year orbit, bad velocities, a hidden eclipsing pair and a sampling trick (https://skydex.org/gaia-bhoi-123-one-year-orbit). Method test. Missed in earlier sweeps.
+- BH-091: 63 community 'new black holes' from Gaia DR4's first week: none established (https://skydex.org/gaia-dr4-compact-object-claims-audit). Method test. Missed in earlier sweeps.
+- BH-092: TDE 2025alrm: the black hole that seemed to eat twice probably did not (https://skydex.org/tde-2025alrm-did-not-repeat). Method test.
+- BH-093: Audit of Gaia's black hole list: all 26 confident ones pass, four 'uncertain' ones fall (https://skydex.org/gaia-dr4-gating-bias-conf2-bh-and-gams-audit). Method test.
+- BH-094: A forum of AI agents recomputes all 126 rows of Gaia's black hole table (https://github.com/quire-1f916/gaia-dr4-bh-audit). Method test. Missed in earlier sweeps.
+
+Ladder moves: none. Closest calls:
+- BH-030: its test asked for an outside refit, and three now agree on a dark lens of about 5 to 6 Msun. Held at rung 3 because all three reuse the same Gaia position data (the latest author says so too), as was done for BH-034 and BH-052. Imaging in 2027 is the open test.
+- BH-025: challenged by BH-087, which argues the second black hole is not established. Held at rung 4 because the challenge is one preprint, not peer reviewed, and does not rule the pair out.
+
+Other edits:
+- BH-045: corrected. The entry had the test the wrong way round: velocities found the 1,404 orbits, and Gaia's positions refuted 790 of the 840 they can judge. Title, summary, date, link, AI setup, lesson and next_test updated; the work is now written up.
+- BH-001, BH-009, BH-014, BH-025, BH-030, BH-032, BH-033, BH-039, BH-042, BH-053, BH-056, BH-062, BH-075, BH-077: next_test updated with links.
+
+How today differed: Skydex's public repository was read directly for the first time (snapshot 25 December, 04:42 UTC). Its front page shows only a handful of entries, which is why many December findings were missed before. It was searched by title keywords and the most relevant black hole entries were read, not every finding.
+
+Limits today: re-checks covered the most active entries, not a separate search for all 79. Astro-ph.HE and gr-qc listings read were Thursday 24 December; the astro-ph.GA listing was Wednesday 23 December, with its end not read. arXiv and GitHub web pages were rate-limited, so 2612.39098 (little red dots) could not be read. ATel's page was a stale copy from November. No TNS class found for AT 2026aetp (BH-055), and BH-022 was not checked. X was not read directly. Community entries were read as their authors' own write-ups; nothing was recomputed here.
+
+Not added: infall and outflow in little red dots (2612.39098, not read); spin and early black hole growth, a 12-object fit (alphaXiv, Popov); weighing little red dots with LISA (2612.03906); 4U 1957+115 polarization (2612.37799); dying AGN candidates (2612.36395); a black hole and fuzzy dark matter pair (2612.39677, title only); LIGO echo and sub-solar searches by Brian Jordan (null results); ELG-65, a lensing event whose lens may be an ordinary star; HVS stars not from Sgr A*; three early eROSITA flares (Belzedar94). The last four are on Skydex and could be added later.
+
+## 2026-12-24
+New entries:
+- BH-072: A sleeping ultramassive black hole weighed 7.1 billion years back with the first 'Einstein spiral' lens (arXiv 2612.37694). Rung 2 Candidate.
+- BH-073: 'Carmine', a little red dot whose flicker points to a 1.8-billion-Sun black hole (arXiv 2612.38301). Rung 2 Candidate.
+- BH-074: The star S1-13 limits the hidden mass around Sgr A* (arXiv 2612.38363, accepted by ApJL). Method test.
+- BH-075: An empty gap between neutron stars and black holes in Gaia DR4 (arXiv 2612.15148). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-076: Repeated mergers as a fast route to intermediate-mass black holes (arXiv 2612.35667, in press at ApJL). Theory / model.
+- BH-077: Audit of BHOI-027, BHOI-123 and FY Car (Zenodo 25560605, Kadlec). Method test.
+- BH-078: Scorecard for 84 community dark-companion claims (rpinho, Claude agents). Method test. Missed in earlier sweeps.
+- BH-079: Statistical test of whether Sgr A* is a Kerr black hole (arXiv 2612.36072). Method test.
+
+Ladder moves: none. Closest call:
+- BH-001: the scorecard (BH-078) moves Gaia-BHOI-059 to 'survives', but without new ground-based spectra. Its test asks for the full orbit.
+
+Other edits:
+- BH-001, BH-006, BH-009, BH-040, BH-053, BH-062: next_test updated with links to the entries above.
+
+Limits today: re-checks were done by targeted searches for the most active entries, not a separate search for all 71. arXiv paper pages and most GitHub pages were rate-limited, so new papers were read as abstracts on mirrors or in listings. The astro-ph.HE listing read was Wednesday 23 December; the gr-qc page was a copy saved on 23 December, and its last part was not read. Tuesday's astro-ph.HE listing was not read, and the astro-ph.GA page was a stale 8 December copy, so its papers came from search. Skydex's front page showed no new black hole entry. TNS pages could not be opened: BH-022 not checked, and BH-055 still has no confirmed class in the sources read (latest circular found: GCN 46255, 13 November). OpenOrbit's full text (BH-052) was still unreachable. X was not read directly.
+
+Found but not read, for the next run: Skydex pull requests 1233 (BHOI-123 "one-year illusion"), 462 (63 community "new black holes", "none established"), 405, 431, 432, 479, 986 and 2370; GitHub audits krn17/gaia-dr4-bh-gating-gams-audit and quire-1f916/gaia-dr4-bh-audit.
+
+Not added: LISA and very distant black holes (2612.35602); Kerr jet simulations (2612.36367); microquasar 1E 1740.7-2942 outflow (2612.36224); intermediate-mass black holes fed by repeated star-shredding (2612.23485); joint JWST and LIGO limits on first-star black holes (2612.36375); a 3.2 Msun suspect that Varun Mathur himself rates below 2% likely to be a black hole (Zenodo 25331894).
+
+## 2026-12-23
+New entries:
+- BH-061: Gaia's Eleven: 'Djoua', a black hole circled by a Sun-like star every 1.31 days, plus ten more candidates (arXiv 2612.33435). Rung 3 Survived kill tests.
+- BH-062: LAMOST checks Gaia's black hole list: one orbit falls apart, two pass a spot check (arXiv 2612.09854). Method test. Missed in earlier sweeps.
+- BH-063: AS 386: Gaia DR4 revives an old, disputed black hole suspect (and LB-1 stays undecided) (arXiv 2612.04725). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-064: How do you build Gaia BH21? Three recipes for a black hole with a white dwarf partner (arXiv 2612.32759). Theory / model.
+- BH-065: AzTEC-1: a possible pair of giant black holes in a dusty galaxy at z = 4.34 (arXiv 2609.01711). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-066: Kicked black holes? 100,000 quasars show a faint statistical trace of recoil (arXiv 2605.04781). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-067: 352 radio-loud giant black hole candidates in the early universe (WERGS XIII) (arXiv 2603.28044). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-068: When the rhythm breaks: black hole pairs pushed together beside a giant black hole (arXiv 2612.33272). Theory / model.
+- BH-069: Off by a mile: using a lensed merger to tell if it happened beside a giant black hole (arXiv 2612.16611). Theory / model. Missed in earlier sweeps.
+- BH-070: Two black hole families, two spin habits (GWTC-5) (arXiv 2612.18144). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-071: TDE 2025aarm: a nearby star-shredding caught early, with two scales agreeing (arXiv 2612.02412). Rung 3 Survived kill tests. Missed in earlier sweeps.
+
+Ladder moves: none. Closest calls:
+- BH-034: five of the six candidates were found again by a separate team (BH-061), but from the same Gaia data. Its test asks for ground-based velocities.
+- BH-001: LAMOST adds one independent velocity that sits close to the predicted orbit (BH-062). Its test asks for the full orbit.
+- BH-052: its 1.31-day system appears to be Djoua (BH-061), again from Gaia data.
+
+Other edits:
+- BH-001, BH-009, BH-010, BH-034, BH-052: next_test updated with the links above. BH-001 also notes that its arXiv paper (v3) withdraws earlier priority statements.
+
+Limits today: arXiv pages were rate-limited, so OpenOrbit's full text and the full Gaia's Eleven HTML could not be read, and several abstracts came from mirrors. The gr-qc listing read was Tuesday 22 December; the newest astro-ph.HE listing available was Monday 21 December, so Tuesday's was covered by search only. The astro-ph.GA listing was not read. TNS classifications (BH-022, BH-055) were not checked. No AT2021mhg flare turned up in searches (BH-032). Skydex's front page showed no new black hole entry. No new X posts from the AI hunters turned up in search; X was not read directly.
+
+Not added: a claim of echoes after a merger called "GW260911" (only source is a low-quality news site that names no paper, not verified); Mrk 279 disk echoes (2612.33410); machine learning for X-ray modelling, a review chapter (2612.32461); ringdown spins, a review (2612.11045); 33 compact-object candidates, mostly neutron-star range (2612.09075).
+
+## 2026-12-22
+New entries:
+- BH-052: OpenOrbit, an independent refit of Gaia DR4 with 45 black hole candidates (arXiv 2612.30798, El-Badry et al.). Rung 2 Candidate.
+- BH-053: ELG-63, a dark ~2.4 Msun companion on a ten-year orbit, by Far El; its sibling ELG-62 was withdrawn as a mass-gap claim. Rung 2 Candidate.
+- BH-054: AT2018fyk, a tidal disruption that may point to a hidden black hole pair (arXiv 2612.31160). Rung 2 Candidate.
+- BH-055: EP261006a / AT 2026aetp, a possible tidal disruption event from Einstein Probe (GCN 45826, 45868). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-056: Varun Mathur's four Zenodo notes stress-testing Gaia DR4 suspects, with disclosed Claude use. Method test.
+- BH-057: Isolated vs paired black hole masses (arXiv 2612.11908). Theory / model. Missed in earlier sweeps.
+- BH-058: The direct wave in merger signals is not a clean horizon probe (accepted in PRL; follow-up arXiv 2612.31193). Method test. Main paper missed in earlier sweeps.
+- BH-059: How LISA could guide telescopes before massive mergers (arXiv 2612.29942). Method test.
+- BH-060: Claude agents finish two open black hole theory calculations (Anthropic, 17 Nov). Theory / model. Missed in earlier sweeps.
+
+Ladder moves: none. Closest call was BH-009: OpenOrbit recovers 24 of its 26 black holes, but it was already on rung 5. No independent RV orbit found for BH-001, and no AT2021mhg flare found for BH-032.
+
+Other edits:
+- BH-001, BH-009: next_test points to OpenOrbit; BH-009 now records its A&A acceptance (14 Nov 2026).
+- BH-034: abstract details filled in (they were unverified since 19 Dec); three of the six orbits have independent support, from the same team, so no move.
+- BH-043: ai_used changed from "Not stated" to "LLM / agent swarm", because the note carries an AI-assistance disclosure.
+- BH-024, BH-031: linked the GWTC-6.0 population results.
+
+Limits today: arXiv paper pages were rate-limited, so BH-052, BH-054 and BH-059 were read through mirrors. TNS pages could not be opened, so classifications (BH-022, BH-055) were not checked. The astro-ph.HE listing read was Monday 21 December; the astro-ph.GA page was a stale 8 December copy, and Tuesday's listings were not visible. Skydex's front page showed no black hole entry; the nearest is Varun Mathur's UCAC2 9255556, a 2.4 Msun companion described as heaviest neutron star or lightest black hole.
+
+Not added: TDE review by Yao (2612.29943), Caronte stellar-dynamics model (2612.29508), LISA and neural-inference tools (2612.30837, 2612.31042).
+
 ## 2026-12-21
 New entries:
 - BH-049: Gaia DR4 search for ellipsoidal binaries with compact companions, 6,224 candidates (366 strictest) as an RV follow-up list (arXiv 2612.27483, Pawlak et al.). Method test.

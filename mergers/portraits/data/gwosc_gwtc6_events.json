@@ -1,0 +1,974 @@
+{
+ "GW250129_035022": {
+  "gps": 1422157840.8,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250129_170803": {
+  "gps": 1422205701.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250131_031041": {
+  "gps": 1422328259.2,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250202_184902": {
+  "gps": 1422557360.5,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250204_052240": {
+  "gps": 1422681778.8,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250204_055259": {
+  "gps": 1422683597.0,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250205_103541": {
+  "gps": 1422786959.6,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250205_215215": {
+  "gps": 1422827553.9,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250206_212530": {
+  "gps": 1422912348.4,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250207_115645": {
+  "gps": 1422964623.3,
+  "detectors": [
+   "L1",
+   "V1"
+  ],
+  "version": 2,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250207_160944": {
+  "gps": 1422979802.7,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250208_035106": {
+  "gps": 1423021884.8,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250208_112702": {
+  "gps": 1423049240.2,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250209_211438": {
+  "gps": 1423170896.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250210_123213": {
+  "gps": 1423225951.9,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250211_022546": {
+  "gps": 1423275964.6,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250211_043543": {
+  "gps": 1423283761.1,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250213_151127": {
+  "gps": 1423494705.8,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250226_224838": {
+  "gps": 1424645336.7,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250227_001245": {
+  "gps": 1424650383.5,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250228_013839": {
+  "gps": 1424741937.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250304_014131": {
+  "gps": 1425087709.7,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250304_062245": {
+  "gps": 1425104583.6,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250313_022623": {
+  "gps": 1425868001.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250315_015805": {
+  "gps": 1426039103.4,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250319_062536": {
+  "gps": 1426400754.5,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250319_125814": {
+  "gps": 1426424312.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250321_024326": {
+  "gps": 1426560224.6,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250326_015406": {
+  "gps": 1426989264.2,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250327_015331": {
+  "gps": 1427075629.2,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250328_054027": {
+  "gps": 1427175645.4,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250331_013448": {
+  "gps": 1427420106.4,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250619_203353": {
+  "gps": 1434400451.8,
+  "detectors": [
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250628_182319": {
+  "gps": 1435170217.8,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250629_055036": {
+  "gps": 1435211454.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250629_121304": {
+  "gps": 1435234402.4,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250701_203440": {
+  "gps": 1435437298.9,
+  "detectors": [
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250701_231746": {
+  "gps": 1435447084.9,
+  "detectors": [
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250702_133200": {
+  "gps": 1435498338.4,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250704_043048": {
+  "gps": 1435638666.1,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250704_132820": {
+  "gps": 1435670918.5,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250705_162956": {
+  "gps": 1435768214.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250711_032725": {
+  "gps": 1436239663.1,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250711_064646": {
+  "gps": 1436251624.5,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250712_142532": {
+  "gps": 1436365550.3,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250717_090104": {
+  "gps": 1436778082.0,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250725_040944": {
+  "gps": 1437451802.2,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250725_042050": {
+  "gps": 1437452468.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250726_082815": {
+  "gps": 1437553713.4,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250727_180329": {
+  "gps": 1437674627.7,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250727_200148": {
+  "gps": 1437681726.5,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250727_220426": {
+  "gps": 1437689084.5,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250802_202512": {
+  "gps": 1438201530.0,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250802_223937": {
+  "gps": 1438209595.4,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250804_005531": {
+  "gps": 1438304149.5,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250805_134908": {
+  "gps": 1438436966.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250806_074831": {
+  "gps": 1438501729.9,
+  "detectors": [
+   "H1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250810_024336": {
+  "gps": 1438829034.3,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250810_091103": {
+  "gps": 1438852281.2,
+  "detectors": [
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250810_142357": {
+  "gps": 1438871055.3,
+  "detectors": [
+   "H1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250813_021200": {
+  "gps": 1439086338.4,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250815_155141": {
+  "gps": 1439308319.7,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250816_090243": {
+  "gps": 1439370181.3,
+  "detectors": [
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250818_020858": {
+  "gps": 1439518156.4,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250827_012757": {
+  "gps": 1440293295.5,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250827_224940": {
+  "gps": 1440370198.3,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250830_032709": {
+  "gps": 1440559647.0,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250830_102418": {
+  "gps": 1440584676.8,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250901_185941": {
+  "gps": 1440788400.0,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250903_191818": {
+  "gps": 1440962316.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250904_033307": {
+  "gps": 1440992005.7,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250904_102208": {
+  "gps": 1441016546.0,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250904_134952": {
+  "gps": 1441029010.5,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250906_122359": {
+  "gps": 1441196657.1,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250908_143428": {
+  "gps": 1441377287.0,
+  "detectors": [
+   "H1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250911_074639": {
+  "gps": 1441612017.3,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250912_064008": {
+  "gps": 1441694426.9,
+  "detectors": [
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250912_200417": {
+  "gps": 1441742675.6,
+  "detectors": [
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250917_132154": {
+  "gps": 1442150532.4,
+  "detectors": [
+   "H1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250926_021111": {
+  "gps": 1442887890.0,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250927_152448": {
+  "gps": 1443021906.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250927_173041": {
+  "gps": 1443029459.7,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250929_002732": {
+  "gps": 1443140870.4,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW250929_024108": {
+  "gps": 1443148886.7,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251006_233717": {
+  "gps": 1443829056.0,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251007_073016": {
+  "gps": 1443857434.7,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251013_024414": {
+  "gps": 1444358672.3,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251014_113323": {
+  "gps": 1444476821.4,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251016_125505": {
+  "gps": 1444654523.4,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251018_152547": {
+  "gps": 1444836365.0,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251021_032215": {
+  "gps": 1445052153.2,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251026_211605": {
+  "gps": 1445548583.3,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251031_185915": {
+  "gps": 1445972373.9,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251103_220526": {
+  "gps": 1446242744.5,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251105_125919": {
+  "gps": 1446382778.0,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251108_103243": {
+  "gps": 1446633181.6,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251108_173726": {
+  "gps": 1446658664.1,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251108_191328": {
+  "gps": 1446664426.5,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251110_054357": {
+  "gps": 1446788655.8,
+  "detectors": [
+   "H1",
+   "L1",
+   "V1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251116_232221": {
+  "gps": 1447370559.8,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ },
+ "GW251117_213833": {
+  "gps": 1447450731.1,
+  "detectors": [
+   "H1",
+   "L1"
+  ],
+  "version": 1,
+  "doi": "https://doi.org/10.7935/mfe7-gm11"
+ }
+}

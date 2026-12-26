@@ -1,0 +1,52 @@
+{
+ "event": "GW251021_032215",
+ "gps_approx": 1445052153.0,
+ "analysis": "SEOBNRv5PHM:Bilby",
+ "mass_1_source_median": 65.0592,
+ "mass_1_source_lower": 15.574,
+ "mass_1_source_upper": 22.513,
+ "mass_2_source_median": 44.9899,
+ "mass_2_source_lower": 15.9963,
+ "mass_2_source_upper": 17.18,
+ "total_mass_source_median": 109.3232,
+ "total_mass_source_lower": 19.9499,
+ "total_mass_source_upper": 31.3451,
+ "chirp_mass_source_median": 46.0833,
+ "chirp_mass_source_lower": 9.1578,
+ "chirp_mass_source_upper": 13.8886,
+ "final_mass_source_median": 104.0232,
+ "final_mass_source_lower": 18.9789,
+ "final_mass_source_upper": 29.4888,
+ "chi_eff_median": 0.1327,
+ "chi_eff_lower": 0.3092,
+ "chi_eff_upper": 0.3109,
+ "final_spin_median": 0.7297,
+ "final_spin_lower": 0.132,
+ "final_spin_upper": 0.1213,
+ "luminosity_distance_median": 5668.8842,
+ "luminosity_distance_lower": 3030.5832,
+ "luminosity_distance_upper": 4033.2911,
+ "redshift_median": 0.8635,
+ "redshift_lower": 0.404,
+ "redshift_upper": 0.4718,
+ "network_matched_filter_snr_median": 9.9718,
+ "network_matched_filter_snr_lower": 0.4005,
+ "network_matched_filter_snr_upper": 0.2691,
+ "detectors_with_data": [
+  "H1",
+  "L1"
+ ],
+ "voice_detector": "H1",
+ "data_gaps": {},
+ "merger_gps": 1445052153.2,
+ "ringdown_hz_detector_frame": 91.4,
+ "qscan_peak_time_offset": {
+  "H1": -0.0326,
+  "L1": -0.0342
+ },
+ "qscan_window_s": 1.3,
+ "qscan_peak_energy": {
+  "H1": 41.0,
+  "L1": 11.8
+ }
+}
