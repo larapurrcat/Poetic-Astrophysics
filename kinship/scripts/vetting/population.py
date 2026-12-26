@@ -44,8 +44,8 @@ class Population:
         self.beta, self.low, self.width = h["beta"][draw], h["mlow_2"][draw], h["delta_m_2"][draw]
         self.growth, self.rate_peak, self.use_spins = h["lamb"][draw], rate_peak, use_spins
         self.rate = rate / np.trapezoid(rate, self.m) * h["rate"][draw]  # dR/dm1 today
-        self.m1 = np.linspace(3, 60, 400)
-        self.norm = np.full(400, np.inf)
+        self.m1 = np.geomspace(3, self.m[-1], 800)
+        self.norm = np.full(800, np.inf)
         for i, x in enumerate(self.m1):
             if x > self.low + 0.01:
                 y = np.linspace(self.low + 1e-3, x, 400)

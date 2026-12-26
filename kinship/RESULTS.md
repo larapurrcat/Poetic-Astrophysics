@@ -44,7 +44,7 @@ follows is what the first pass saw.
 Other leads in new data (O4b/O4c, not covered by LVK's O4a paper): GW240830_211120 + GW240922_142106,
 GW240629_145256 + GW250119_190238, GW241114_235258 + GW241130_110422. Each is at the level chance
 produces a few times per catalog. With realistic odds (how common each kind of merger is, how rare lenses are) no
-pair in the catalog comes close to 1 to 1. The best is GW231001_140220 + GW231004_232346 at about 1 to 650.
+pair in the catalog comes close to 1 to 1. The best is GW231001_140220 + GW231004_232346 at about 1 to 600.
 
 Cross-check: our top O3a pair, GW190728 + GW190930, is the pair LVK's O3 follow-up paper
 ([arXiv:2306.03827](https://arxiv.org/abs/2306.03827)) noted at about 1 sigma. LVK's main O3b candidate,

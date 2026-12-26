@@ -100,16 +100,16 @@ spins, sky, distances and the time gap, but not the waveform phase.
 
 | rank | pair | gap (days) | odds of being lensed |
 |---|---|---|---|
-| 1 | GW231001_140220 + GW231004_232346 | 3.4 | 1 to 650 |
-| 2 | GW230707_124047 + GW230708_230935 | 1.4 | 1 to 880 |
-| 3 | GW250629_055036 + GW250629_121304 | 0.3 | 1 to 1,400 |
-| 4 | GW230922_040658 + GW231005_021030 | 12.9 | 1 to 2,000 |
-| 5 | GW250830_032709 + GW250912_064008 | 13.1 | 1 to 2,200 |
-| 112 | GW250906_122359 + GW250917_132154 | 11.0 | 1 to 180,000 |
+| 1 | GW231001_140220 + GW231004_232346 | 3.4 | 1 to 590 |
+| 2 | GW230707_124047 + GW230708_230935 | 1.4 | 1 to 850 |
+| 3 | GW250629_055036 + GW250629_121304 | 0.3 | 1 to 1,300 |
+| 4 | GW230922_040658 + GW231005_021030 | 12.9 | 1 to 1,600 |
+| 5 | GW250830_032709 + GW250912_064008 | 13.1 | 1 to 1,900 |
+| 115 | GW250906_122359 + GW250917_132154 | 11.0 | 1 to 180,000 |
 
 - **No pair in the public catalog is a convincing twin.** Added up over all pairs, we expect 0.01 lensed pairs
   that our quick score can see.
-- The old lead falls to 112th because mergers near 10 solar masses are the most common kind, and light
+- The old lead falls to 115th because mergers near 10 solar masses are the most common kind, and light
   mergers are only heard nearby, where few galaxies sit in the way.
 - Full list: `data/vetting/odds_catalog.csv` (9,086 pairs). The other pairs scored too low to matter. Seven
   events with a neutron star are outside the black hole population model and are not ranked.
