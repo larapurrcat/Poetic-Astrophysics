@@ -508,7 +508,7 @@
     "ai_setup": "Fallback-rate template and TDE model fits (ML not mentioned).",
     "posted": "2026-12-02",
     "ladder": "2 Candidate",
-    "next_test": "A third flare near February 2027 in ZTF/ATLAS/Rubin light curves (anyone can check public photometry). Siblings: AT 2022dsb and AT 2022dyt re-flared in X-rays (BH-038). BH-092 shows why the exact position of each flare matters for repeat claims. AT 2021aeuk has now flared three times (BH-098).",
+    "next_test": "A third flare near February 2027 in ZTF/ATLAS/Rubin light curves (anyone can check public photometry). Siblings: AT 2022dsb and AT 2022dyt re-flared in X-rays (BH-038). BH-092 shows why the exact position of each flare matters for repeat claims. AT 2021aeuk has now flared three times (BH-098). AT 2022czy joins the possible repeaters (BH-109).",
     "lesson": "The best claims come with a date: a prediction you can check on a calendar."
   },
   {
@@ -604,7 +604,7 @@
     "ai_setup": "X-ray monitoring (details not verified).",
     "posted": "2026-12-17 (approx.)",
     "ladder": "2 Candidate",
-    "next_test": "A third flare on the predicted schedule, or spectra showing the same star returning (rules out unrelated AGN flaring).",
+    "next_test": "A third flare on the predicted schedule, or spectra showing the same star returning (rules out unrelated AGN flaring). AT 2022czy (BH-109) also lost its X-rays around a flare.",
     "lesson": "A star that survives its first bite comes back on a clock: repeat flares turn a one-off explosion into a predictable orbit."
   },
   {
@@ -1164,7 +1164,7 @@
     "ai_setup": "JWST spectra at several dates plus joint modelling; AI use not stated.",
     "posted": "2026-12-23",
     "ladder": "2 Candidate",
-    "next_test": "More JWST spectra to see whether the line keeps changing as an orbiting disc should, and a rerun of the public data by another team.",
+    "next_test": "More JWST spectra to see whether the line keeps changing as an orbiting disc should, and a rerun of the public data by another team. BH-114 finds no large brightness change in 65 other little red dots.",
     "lesson": "Speed of change is a ruler: something that dims in weeks must be small. Little red dots usually get their masses argued down (BH-019, BH-020); this one argues up."
   },
   {
@@ -1218,7 +1218,7 @@
   {
     "id": "BH-077",
     "title": "A second look at three Gaia black hole suspects: BHOI-027, BHOI-123 and FY Car",
-    "summary": "Zenodo dataset v3, revising the author's own earlier version. BHOI-123: removing a single epoch collapses the evidence (delta chi^2 from 119 to 5), and a free period search prefers ~369 days, close to one year, over the listed 125. BHOI-027: the chance of a companion above 3 Msun swings between 11% and 57% depending on starting assumptions, so the author withdraws an earlier LAMOST-based exclusion. BHOI-085 (FY Car): that chance is only 0.2 to 12%. Code and data included. Not peer reviewed.",
+    "summary": "Zenodo dataset v3, revising the author's own earlier version. BHOI-123: removing a single epoch collapses the evidence (delta chi^2 from 119 to 5), and a free period search prefers ~369 days, close to one year, over the listed 125. BHOI-027: the chance of a companion above 3 Msun swings between 11% and 57% depending on starting assumptions, so the author withdraws an earlier LAMOST-based exclusion. BHOI-085 (FY Car): that chance is only 0.2 to 12%. Code and data included. Not peer reviewed. Update 27 Dec: version 5 is out (zenodo.org/records/25672350); it still rejects the published orbits of BHOI-123 and FY Car.",
     "who": "Robert Kadlec (Masaryk University)",
     "x_handle": "",
     "url": "https://zenodo.org/records/25560605",
@@ -1276,7 +1276,7 @@
     "ai_setup": "The follow-up states that Claude did the analysis and drafting under James Guillochon's direction. The original finding carries no AI statement.",
     "posted": "2026-12-22",
     "ladder": "3 Survived kill tests",
-    "next_test": "One spectrum in early 2027, then one a year. A black hole should shift the star by about 13 km/s by early 2029 (range 2 to 30). Check whether it is one of the twelve in BH-095; that would be a second team's confirmation.",
+    "next_test": "One spectrum in early 2027, then one a year. A black hole should shift the star by about 13 km/s by early 2029 (range 2 to 30). Desk check: BH-095 describes its BH47 as a K dwarf in the Galactic plane, and this star is a K dwarf 1 degree from the plane. That is a resemblance, not a match; the star numbers still need comparing.",
     "lesson": "Say where the star will be, then go and look. A prediction that comes true on images nobody had used is worth far more than a better fit to the old ones."
   },
   {
@@ -1324,7 +1324,7 @@
     "ai_setup": "Credits Google Antigravity.",
     "posted": "2026-12-21",
     "ladder": "2 Candidate",
-    "next_test": "One 500-second ultraviolet image with the Swift telescope (hidden hot stars would glow) and one optical spectrum in 2027. Check whether it is one of the twelve in BH-095.",
+    "next_test": "One 500-second ultraviolet image with the Swift telescope (hidden hot stars would glow) and one optical spectrum in 2027. Probably not one of the twelve in BH-095, whose two red giants lie about 9 kpc away, too far for a star this bright (our inference).",
     "lesson": "Two missions decades apart make one long baseline. Slow orbits need patience or an archive."
   },
   {
@@ -1404,7 +1404,7 @@
     "ai_setup": "Analysis with Claude via Claude Code (disclosed).",
     "posted": "2026-12-11",
     "ladder": "Method test",
-    "next_test": "Repeat with the CRTS discovery light curves (their server was down) and with Rubin's longer, denser data.",
+    "next_test": "Repeat with the CRTS discovery light curves (their server was down) and with Rubin's longer, denser data. A second author's sealed forecast (BH-111) reaches a similar answer.",
     "lesson": "Stare at noise long enough and you will hear a rhythm. The control group is what tells you so."
   },
   {
@@ -1506,7 +1506,7 @@
   {
     "id": "BH-095",
     "title": "Twelve sleeping black holes on slow orbits of 4.5 to 26 years, eleven of them new",
-    "summary": "Gaia watched for only 5.5 years, too short for orbits this slow, so the team added older sky images, mostly from ground-based surveys. In nine systems the star was found where Gaia's orbit predicted; in the other three the old images tighten the orbit. The dark objects weigh at least 3.2 to 18.9 Msun (3-sigma limits). Two are new white dwarf plus black hole pairs, 167 and 418 pc away. The four highest best estimates are 32 to 41 Msun, but three of those depend on the assumed distance. A Skydex hunter, Avi Agola, says their blind search found one of the twelve (Gaia DR4 5717548807626661632) without knowing of the paper. Preprint, abstract read; the full tables could not be opened.",
+    "summary": "Gaia watched for only 5.5 years, too short for orbits this slow, so the team added older sky images, mostly from ground-based surveys. In nine systems the star was found where Gaia's orbit predicted; in the other three the old images tighten the orbit. The dark objects weigh at least 3.2 to 18.9 Msun (3-sigma limits). Two are new white dwarf plus black hole pairs, 167 and 418 pc away. The four highest best estimates are 32 to 41 Msun, but three of those depend on the assumed distance. A Skydex hunter, Avi Agola, says their blind search found one of the twelve (Gaia DR4 5717548807626661632) without knowing of the paper. Preprint, abstract read; the full tables could not be opened. Update 27 Dec: the paper names them Gaia BH41 to BH52.",
     "who": "Kareem El-Badry, Hans-Walter Rix, Samuel Whitebook, Cheyanne Shariat, Casey Lam, Joshua Simon et al.",
     "x_handle": "",
     "url": "https://arxiv.org/abs/2612.41239",
@@ -1516,7 +1516,7 @@
     "ai_setup": "Joint fit of Gaia DR4 positions and archival images; the abstract does not mention AI.",
     "posted": "2026-12-24",
     "ladder": "3 Survived kill tests",
-    "next_test": "Peer review, and ground-based velocities for the two white dwarf pairs and the heaviest systems. Desk check for us: are BH-080, BH-083 or the four stars in BH-102 among the twelve?",
+    "next_test": "Peer review, and ground-based velocities for the two white dwarf pairs and the heaviest systems. Desk check for us: open the paper's main table and compare star numbers with BH-080 and BH-102.",
     "lesson": "Old photos are a time machine. When a new telescope has not watched long enough, look for someone who photographed the same star decades ago."
   },
   {
@@ -1628,7 +1628,7 @@
     "ai_setup": "The two refits were done by Claude under James Guillochon's direction. The original findings use the finder's own orbit code, 'longarc', and carry no AI statement.",
     "posted": "2026-12-23",
     "ladder": "2 Candidate",
-    "next_test": "Velocities, starting with 2283891946759932032, the best tested of the four. Desk check: are any of them among the twelve in BH-095?",
+    "next_test": "Velocities, starting with 2283891946759932032, the best tested of the four. Desk check: BH-095 lists a halo K dwarf (BH49) and four masses of 32 to 41 Msun, which loosely resembles 4360749599221880320. The star numbers still need comparing.",
     "lesson": "A second person getting the same number from the same data checks the arithmetic. New data checks the sky."
   },
   {
@@ -1682,11 +1682,11 @@
   {
     "id": "BH-106",
     "title": "A star that vanished in NGC 253: did it collapse straight into a black hole?",
-    "summary": "A luminous, dust-wrapped star seen by Hubble in 2006 was gone in 2020 and 2025, and most of its infrared light went too. Webb still sees faint warm dust. One explanation is a failed supernova: the star fell in quietly and left a black hole. Varun Mathur's separate reduction confirms the fading and finds no bright X-rays or radio. A survivor hidden behind dust, or the aftermath of an outburst nobody saw, fits equally well. The fading is confirmed; the black hole is not.",
+    "summary": "A luminous, dust-wrapped star seen by Hubble in 2006 was gone in 2020 and 2025, and most of its infrared light went too. Webb still sees faint warm dust. One explanation is a failed supernova: the star fell in quietly and left a black hole. Varun Mathur's separate reduction confirms the fading and finds no bright X-rays or radio. A survivor hidden behind dust, or the aftermath of an outburst nobody saw, fits equally well. The fading is confirmed; the black hole is not. Update 27 Dec: Mathur's full paper puts the failed-supernova odds at only about 10 to 30%.",
     "who": "Will DePue (finding); Varun Mathur (independent check)",
     "x_handle": "@0hq",
     "url": "https://skydex.org/ngc-253-hsc-73317313-fade",
-    "url2": "https://zenodo.org/records/25645582",
+    "url2": "https://zenodo.org/records/25650787",
     "object": "Failed supernova",
     "ai_used": "LLM / agent swarm",
     "ai_setup": "DePue used OpenAI Codex; Mathur used Claude (both disclosed).",
@@ -1694,5 +1694,133 @@
     "ladder": "2 Candidate",
     "next_test": "Webb's scheduled infrared visits. Mathur has already frozen predictions for what each explanation should show.",
     "lesson": "Confirm the event and the cause separately. Two teams agree the light went out; nobody knows yet who switched it off."
+  },
+  {
+    "id": "BH-107",
+    "title": "A Sun-like star with a dark partner of about 8 Suns, weighed with photographs going back to 1897",
+    "summary": "Gaia DR4 5601383548728752128 is an ordinary Sun-like star 394 pc away (about 1,280 light-years). Its path bends, but the orbit lasts 90 years or more, so Gaia alone allows a partner of anywhere from 0.8 to 31 Msun. Danielius Stasiulis measured 34 photographs from 1897 to 1992, and in 1901 the star sat 1.25 arcseconds from where a straight path would put it. That gives about 8 Msun (99.7% range 5.7 to 15.6). A day later Avi Agola repeated the plate step with positions from Harvard's own software: at least 5.2 Msun. Plates from two other telescopes alone give at least 4.0 (95%). Most of the glass is shared, both used Claude, and no velocity tests the orbit yet. Not peer reviewed.",
+    "who": "Danielius Stasiulis (finding); Avi Agola (follow-up)",
+    "x_handle": "@xndanius, @Phytonking",
+    "url": "https://skydex.org/gaia-dr4-5601383548728752128-black-hole-candidate",
+    "url2": "https://doi.org/10.5281/zenodo.25654473",
+    "object": "Dormant BH binary",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Both used Claude (disclosed). The finder also had a second, blind AI run re-measure the plates.",
+    "posted": "2026-12-25",
+    "ladder": "3 Survived kill tests",
+    "next_test": "One spectrum in January 2027, good to 1 km/s. The black hole orbit predicts the star moving away at 43 km/s (95% range 37 to 45.5); below about 35 would count against it.",
+    "lesson": "Write the prediction down before the test. A number with a date on it is worth more than ten extra plots."
+  },
+  {
+    "id": "BH-108",
+    "title": "A giant star, a hidden hot star and maybe a black hole: Gaia DR4 277802646532785920",
+    "summary": "An orange giant 1.36 kpc away is pulled by something unseen on an orbit of roughly 42 years, only a quarter of which has been watched. The finder estimates 10.6 Msun in total (95% range 4.3 to 21.3) and sees faint blue light from a hidden star of about 1.6 Msun, which would leave about 8.9 Msun for a black hole. On 27 December Avi Agola refitted the same data: only a lower limit holds, 3.4 Msun (95%) or 2.1 (99.7%), so a black hole is possible but not proven. The refit also shows that the finder's planned 2027 speed test cannot decide. Skydex post, not peer reviewed. Finding missed in earlier sweeps.",
+    "who": "daghotur (finding); Avi Agola (follow-up)",
+    "x_handle": "@daghotur, @Phytonking",
+    "url": "https://skydex.org/gaia-dr4-277802646532785920",
+    "url2": "",
+    "object": "Dormant BH binary",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "The follow-up used Claude (disclosed). The finder does not state whether AI was used.",
+    "posted": "2026-12-15",
+    "ladder": "2 Candidate",
+    "next_test": "Gaia positions taken after 2019, in a later data release; in the follow-up's simulations these give the right answer either way. Sooner: blue spectra over a few weeks, to see whether the hidden hot star races around something heavy.",
+    "lesson": "Test your test. Before asking for telescope time, simulate both answers and check that the measurement could tell them apart."
+  },
+  {
+    "id": "BH-109",
+    "title": "AT 2022czy flares a second time just as its X-rays go out, plus three new flare suspects",
+    "summary": "A star was torn apart in this galaxy in 2022. Josh Ludan finds a second flare from May to July 2024 in two independent sky surveys, while the X-rays shut off between 12 and 26 May, dropping more than fiftyfold. The simplest reading is one star losing gas on each pass; a second star, or a change in the gas disc, is not ruled out. The three suspects are AT 2022jai, 2MASX J13042654-2027357 and WISEA J061745.68-581822.6. None has a spectrum from its flare, and for the second an ordinary active galaxy is at least as likely. Skydex post with code; no outside check yet.",
+    "who": "Josh Ludan",
+    "x_handle": "@JMRLudan",
+    "url": "https://skydex.org/stars-probably-torn-apart-by-black-holes",
+    "url2": "https://skydex.org/at-2022czy-radio-brightening",
+    "object": "Tidal disruption event",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Claude agents (disclosed), working on public images, X-ray files and catalogues.",
+    "posted": "2026-12-26",
+    "ladder": "2 Candidate",
+    "next_test": "X-rays seen on in July 2026 (XMM-Newton data public in January 2027) but off again in early 2027 would point to a third return, due around September 2026. The three suspects need spectra.",
+    "lesson": "When two signals trade places, look at the timing. One light going out as another comes on is a clue that neither gives alone."
+  },
+  {
+    "id": "BH-110",
+    "title": "A year-long lensing event of 2019 in Cygnus that may be a lone black hole (Gaia DR4 2059530178157564928)",
+    "summary": "In June 2019 a faint star became about 24 times brighter, following the smooth curve of one gravitational lens passing almost exactly in front of it. The event was very slow (Einstein time about 390 days, 95% range 260 to 690), which hints at a heavy lens. The mass is not measured: it would be about 3.6 Msun (1.3 to 12) if the lens drifts 1 milliarcsecond a year, and more if faster. A simple galaxy model gives a black hole 74 to 97% odds, but it leaves out nearby extra light that could belong to an ordinary star acting as the lens. Three-page Zenodo note; no outside check yet.",
+    "who": "Raymond Flanagan",
+    "x_handle": "",
+    "url": "https://zenodo.org/records/25667987",
+    "url2": "https://doi.org/10.5281/zenodo.25667987",
+    "object": "Isolated BH (microlensing)",
+    "ai_used": "Not stated",
+    "ai_setup": "The note does not mention AI.",
+    "posted": "2026-12-26",
+    "ladder": "2 Candidate",
+    "next_test": "High-resolution images to see whether the extra light moves away from the lensed star, and how fast; that speed gives the mass. Gaia's next data release may show the shift too.",
+    "lesson": "Duration alone is not a weight. A slow lens can be heavy, or just slow."
+  },
+  {
+    "id": "BH-111",
+    "title": "Can the rhythm of a quasar predict its future? A test sealed in advance says no",
+    "summary": "If a flickering quasar really hides two orbiting giant black holes, its published rhythm should forecast later brightness. Berkh Jadamba made the predictions public before Gaia's DR4 release, then compared them with the new data. In the main sample 4 of 61 testable quasars passed, where chance alone gives 3.6. At most 11% follow their claimed cycle (95% limit). A side sample did better, 12 of 36, but almost as many passed with the rhythms swapped between quasars, so that excess is unexplained. This agrees with BH-088, by a different author and route. Zenodo preprint; not peer reviewed.",
+    "who": "Berkh Jadamba",
+    "x_handle": "",
+    "url": "https://doi.org/10.5281/zenodo.25487736",
+    "url2": "https://zenodo.org/records/25647498",
+    "object": "Supermassive BH pair",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Claude wrote the analysis code and drafted the text; ChatGPT simplified the wording (disclosed).",
+    "posted": "2026-12-26",
+    "ladder": "Method test",
+    "next_test": "The same sealed forecast against Rubin's longer light curves, and an explanation for the unexplained side sample.",
+    "lesson": "Seal your prediction before the data arrive. Nobody, including you, can then say you drew the target around the arrow."
+  },
+  {
+    "id": "BH-112",
+    "title": "Ansky's X-ray hiccups: do two giant black holes set the beat?",
+    "summary": "Ansky is a galaxy centre that burps X-rays on a schedule, and the schedule keeps changing: about 5 days apart in 2024, 10 in 2025 and 13.5 in early 2026. Two teams independently blame a second giant black hole. Li and colleagues let a star orbit a 1.5-million-Sun black hole whose 0.9-million-Sun partner circles every 60 days or so. Wang and colleagues use a smaller black hole punching through a gas disc while a distant giant tugs on it. Both are models fitted to timing already seen, not detections; Li's has 17 adjustable numbers. Preprints; Li's was read as text, Wang's as an abstract on a mirror. Missed in earlier sweeps.",
+    "who": "Huojun Li, Xian Chen, Fukun Liu, Shuo Li; Na Wang, Tong Liu, Yan-Qing Qi, Jing-Tong Xing",
+    "x_handle": "",
+    "url": "https://arxiv.org/abs/2612.16799",
+    "url2": "https://arxiv.org/abs/2612.07076",
+    "object": "Supermassive BH pair",
+    "ai_used": "Not stated",
+    "ai_setup": "",
+    "posted": "2026-12-04",
+    "ladder": "Theory / model",
+    "next_test": "Continued X-ray timing. Li's model allows unevenly spaced flares (long, short, long) and sudden jumps in the period.",
+    "lesson": "Two teams, one villain, two different plots. Agreement on the culprit is not proof when both stories were written after the crime."
+  },
+  {
+    "id": "BH-113",
+    "title": "1,555 X-ray suspects for feeding giant black holes in Euclid's first big data release",
+    "summary": "Deepnil Ray matched X-ray sources from Chandra and XMM-Newton to Euclid's new images, looking for galaxies whose X-rays point to a feeding giant black hole. To learn how often a match is pure luck, the same matching was run at four deliberately wrong positions. The best 310 candidates have an estimated 3% share of chance matches; the full list has 18%. Of the 1,555, 111 show up only in Euclid's infrared, which can mean dust or great distance. The author flags 1,062 with a reason for doubt. Most distances are estimates from colours. Zenodo preprint with catalogue; no outside check yet.",
+    "who": "Deepnil Ray",
+    "x_handle": "",
+    "url": "https://zenodo.org/records/25654869",
+    "url2": "https://doi.org/10.5281/zenodo.25654869",
+    "object": "Supermassive BH",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "Claude wrote and ran the code, inspected images and drafted the text (disclosed).",
+    "posted": "2026-12-26",
+    "ladder": "2 Candidate",
+    "next_test": "Spectra of the best 310, starting with the 24 seen only in the infrared.",
+    "lesson": "Measure your luck. Shift the map on purpose, count the false matches, and you know how much to trust the real ones."
+  },
+  {
+    "id": "BH-114",
+    "title": "65 little red dots hold still: no big flicker in repeat Webb images",
+    "summary": "If feeding black holes power the little red dots, their light might flicker. Brian Jordan compared repeat Webb images from 2022 to 2026 for 65 bright ones, and none changed by 0.30 magnitudes (about 30%) or more. That puts fewer than about 4.7% of such objects in the strongly changing group (95% limit). It does not rule out black holes: ordinary quasars change by only about 0.1 magnitudes over similar spans, and half of these dots were followed for 93 days or less in their own time. Zenodo note; not peer reviewed.",
+    "who": "Brian Jordan",
+    "x_handle": "@bcjordan",
+    "url": "https://skydex.org/jwst-little-red-dots-variability-limit",
+    "url2": "https://doi.org/10.5281/zenodo.25647811",
+    "object": "Early-universe BH",
+    "ai_used": "LLM / agent swarm",
+    "ai_setup": "AI tools helped with code, analysis and writing (disclosed on Zenodo; which tools is not stated there).",
+    "posted": "2026-12-24",
+    "ladder": "Method test",
+    "next_test": "Deeper repeat images over longer spans, able to catch changes near 0.1 magnitudes.",
+    "lesson": "A quiet result needs a volume knob. Say how loud a signal would have to be before you would have heard it."
   }
 ]
