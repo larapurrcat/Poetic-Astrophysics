@@ -63,3 +63,18 @@ one is measured.
   script is `code/false_alarm_test.py`. "Luck" sounded as if we were counting on it. No fake had been measured yet, apart
   from the few that check the hiding itself: six fakes added to the raw recording before any cleaning score the same as
   when they are added after it (their edges differ by 0.02 at most).
+- **27 December 2026, 23:35 UTC. The practice run caught a flaw in our ruler, so we built a second one.** The fakes were
+  measured with quick settings (250 live points; GW241110 got 500 and stricter ones). With 15 of the 20 scored, the truth was
+  inside our 90% range only 12 times, and every backwards fake came out too close to zero. The reason: nautilus walks towards
+  the best fits, and with few live points it stops looking at the places where the fit is a little worse. On two fakes it had
+  lost about two thirds of the answer.
+  The second ruler is `code/rounds.py`. It does not walk. It casts a net: thousands of pairs drawn from LVK's starting
+  assumptions, more of them where fits turn out good, then the plan is frozen and only the pairs drawn after that count. It also
+  says how uncertain its own percentages are. On GW241110 the two rulers agree (98.5% and 98.8% backwards).
+  **What changes:** `measure.py --net 1000` replaces nautilus in tests 1, 4 and 5, and GW241110 is measured once more with it.
+  The second practice run uses the same 20 fakes and the same rule: 16 of 20, or our measurement does not count. We publish both
+  scores. We built the second ruler while looking at four of these fakes (01, 02, 07 and 10), so we also give the score without
+  them. The 50 fakes of [FAINT_RULES.md](FAINT_RULES.md), which neither ruler has met, are the fresh test.
+  **What we noticed too late:** two of the 20 fakes (true chi_eff -0.56 and +0.55) sit at the very edge of what the fakes' own
+  assumptions allow, where even a perfect ruler misses. A perfect ruler would get about 17 of 20 here and pass in 85 of 100
+  tries. We keep the rule as it was.

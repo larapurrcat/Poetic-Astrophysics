@@ -12,7 +12,8 @@ Practice run (--inject): hides a computed wave with a known answer in the same r
 real event, and measures that instead. The program is not told the answer.
 
 Usage: python measure.py RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR [--fmin H,L,V] [--dets HLV] [--mute LOW,HIGH] [--live N]
-                         [--strict] [--inject TRUTH.json --offset SECONDS] [--seed N]
+                         [--strict] [--net ENOUGH [--most N]] [--inject TRUTH.json --offset SECONDS] [--seed N]
+--net uses our second method (rounds.py) in place of nautilus and stops when the answer is worth ENOUGH independent samples.
 RAW_DIR/EVENT holds H_EVENT.hdf5, L_EVENT.hdf5 and, if Virgo was on, V_EVENT.hdf5 (cogwheel's data.download_timeseries).
 CHIRP_MASS (suns, as seen on Earth) only tells the search where to start. Needs: pip install cogwheel-pe.
 Writes OUT_DIR/samples.npz (weights: our answer, weights_simple: with the simpler recipe) and OUT_DIR/result.json.
@@ -25,6 +26,7 @@ for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_N
 warnings.filterwarnings("ignore")
 logging.disable(logging.WARNING)
 import numpy as np
+import pandas as pd
 from cogwheel import data, posterior, sampling, waveform
 
 RECIPE = "SimInspiralWaveformParamsInsertPhenomXPrecVersion"
@@ -83,6 +85,30 @@ def simple_weights(post, s, w, rng):
     return out / out.sum()
 
 
+def follow_nose(post, out, a):
+    """Our first method: nautilus follows its nose towards the best fits."""
+    run = sampling.Nautilus(post, run_kwargs={"n_live": a.live, "verbose": False, "seed": a.seed, "n_eff": 8 * a.live, "discard_exploration": a.strict})
+    begun = sorted(out.rglob("checkpoint.hdf5"))                        # a run that was cut off goes on where it stopped
+    run.to_json(begun[0].parent if begun else run.get_rundir(out), overwrite=True)
+    run._run()                                    # run.run() without its profiler, which slows everything down
+    s = run.load_samples()
+    s = s[s["weights"] > 1e-7 * s["weights"].max()].reset_index(drop=True)
+    return s, (s["weights"] / s["weights"].sum()).to_numpy(), int(run.sampler.n_like) * 2, float(run.load_evidence()["log_ev"])
+
+
+def cast_net(post, ev, low, a):
+    """Our second method: rounds.py tries binaries everywhere."""
+    from rounds import Net
+    noise = 1 / np.sqrt(np.maximum((ev.wht_filter ** 2).sum(0), 1e-60))     # one noise curve for all detectors together
+    loud = np.sqrt(2 * max(post.likelihood._max_lnl_marginalized + 12, 20))
+    net = Net(post, lambda f: np.interp(f, ev.frequencies, noise), min(low), loud, np.random.default_rng(a.seed))
+    x, w, keep, found, evidence, tried = net.run(a.net, a.most, lambda text: print(text, flush=True))
+    s = pd.DataFrame(found)
+    s["mchirp"], s["lnl_marginalized"] = np.exp(x["lnm"][keep]), x["lnl"][keep]
+    print(f"left out: {1 - w[keep].sum() / w.sum():.4f} of the answer (hopeless fits)", flush=True)
+    return s, w[keep] / w[keep].sum(), tried, evidence
+
+
 def effective(s):
     return (s["m1"] * s["s1z"] + s["m2"] * s["s2z"]) / (s["m1"] + s["m2"])
 
@@ -97,7 +123,8 @@ def summary(chi, q, w):
     return {"chi_eff 5, 50, 95%": spread(chi), "q 5, 50, 95%": spread(q),
             "backwards at all": round(float(w[chi < 0].sum()), 4), "clearly backwards": round(float(w[chi < -0.1].sum()), 4),
             "clearly backwards if q > 0.3": round(float(w[(chi < -0.1) & even].sum() / w[even].sum()), 4),
-            "q < 0.3": round(float(w[~even].sum()), 4), "independent samples": int(1 / np.sum(w ** 2))}
+            "q < 0.3": round(float(w[~even].sum()), 4), "independent samples": int(1 / np.sum(w ** 2)),
+            "error of backwards at all, clearly backwards": [round(float(np.sqrt(np.sum(w ** 2 * ((chi < c) - w[chi < c].sum()) ** 2))), 4) for c in (0, -0.1)]}
 
 
 def main():
@@ -106,6 +133,7 @@ def main():
         a.add_argument(name, type=float if name in ("gps", "mchirp") else str)
     a.add_argument("--fmin", default="20,20,20"); a.add_argument("--dets", default="HLV"); a.add_argument("--mute")
     a.add_argument("--live", type=int, default=500); a.add_argument("--strict", action="store_true")
+    a.add_argument("--net", type=int, default=0); a.add_argument("--most", type=int, default=30000)
     a.add_argument("--inject"); a.add_argument("--offset", type=float, default=0.0); a.add_argument("--seed", type=int, default=1)
     a = a.parse_args()
     out, t0 = pathlib.Path(a.out), time.time()
@@ -115,21 +143,15 @@ def main():
     truth = json.load(open(a.inject)) if a.inject else None
     loud = hide(ev, truth) if truth else None
     post = set_up(ev, a.mchirp)
-    run = sampling.Nautilus(post, run_kwargs={"n_live": a.live, "verbose": False, "seed": a.seed, "n_eff": 8 * a.live, "discard_exploration": a.strict})
-    begun = sorted(out.rglob("checkpoint.hdf5"))                        # a run that was cut off goes on where it stopped
-    run.to_json(begun[0].parent if begun else run.get_rundir(out), overwrite=True)
-    run._run()                                    # run.run() without its profiler, which slows everything down
-    s = run.load_samples()
-    s = s[s["weights"] > 1e-7 * s["weights"].max()].reset_index(drop=True)
-    w = (s["weights"] / s["weights"].sum()).to_numpy()
-    tried, gave_up = int(run.sampler.n_like) * 2, post.likelihood.gave_up
+    s, w, tried, evidence = cast_net(post, ev, low, a) if a.net else follow_nose(post, out, a)
+    gave_up = post.likelihood.gave_up
     simple = simple_weights(post, s, w, np.random.default_rng(a.seed))
     chi, q = effective(s).to_numpy(), (s["m2"] / s["m1"]).to_numpy()
     np.savez_compressed(out / "samples.npz", weights=w, weights_simple=simple, chi_eff=chi, q=q,
                         **{k: s[k].to_numpy() for k in s.columns if k != "weights" and s[k].dtype.kind in "fiu"})
-    res = {"event": a.event, "detectors": dets, "lowest note (Hz)": low, "muted": a.mute, "live points": a.live,
+    res = {"event": a.event, "detectors": dets, "lowest note (Hz)": low, "muted": a.mute, **({"method": "net"} if a.net else {"method": "nautilus", "live points": a.live}),
            **summary(chi, q, w), "with the simpler recipe": summary(chi, q, simple),
-           "ln evidence": round(float(run.load_evidence()["log_ev"]), 2), "best fit (ln likelihood)": round(float(s["lnl"].max()), 1),
+           "ln evidence": round(evidence, 2), "best fit (ln likelihood)": round(float(s["lnl"].max()), 1),
            "waves tried": tried, "waves the recipe could not follow": gave_up, "minutes": round((time.time() - t0) / 60, 1)}
     if truth:
         c = float(effective(truth))
