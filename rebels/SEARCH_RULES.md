@@ -48,5 +48,5 @@ to learn what a bigger search would take.
 ---
 ## Changes after this point
 
-- **27 December 2026, 23:35 UTC.** Finds are measured with the new method in `code/rounds.py` (`measure.py --net 1000`), for the reason
+- **27 December 2026, 23:28 UTC.** Finds are measured with the new method in `code/rounds.py` (`measure.py --net 1000`), for the reason
   given in [RULES.md](RULES.md). Nothing had been searched yet, apart from the 68 minutes around GW241110 that showed that the search works.

@@ -63,7 +63,7 @@ one is measured.
   script is `code/false_alarm_test.py`. "Luck" sounded as if we were counting on it. No fake had been measured yet, apart
   from the few that check the hiding itself: six fakes added to the raw recording before any cleaning score the same as
   when they are added after it (their edges differ by 0.02 at most).
-- **27 December 2026, 23:35 UTC. The practice run caught a flaw in our ruler, so we built a second one.** The fakes were
+- **27 December 2026, 23:28 UTC. The practice run caught a flaw in our ruler, so we built a second one.** The fakes were
   measured with quick settings (250 live points; GW241110 got 500 and stricter ones). With 15 of the 20 scored, the truth was
   inside our 90% range only 12 times, and every backwards fake came out too close to zero. The reason: nautilus walks towards
   the best fits, and with few live points it stops looking at the places where the fit is a little worse. On two fakes it had

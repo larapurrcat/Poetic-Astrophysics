@@ -67,7 +67,7 @@ side it helps.
 ---
 ## Changes after this point
 
-- **27 December 2026, 23:35 UTC. A better ruler, before any of the 82 was measured.** Our practice run on GW241110 showed that
+- **27 December 2026, 23:28 UTC. A better ruler, before any of the 82 was measured.** Our practice run on GW241110 showed that
   nautilus with few live points makes answers too narrow (see [RULES.md](RULES.md)). So everything here is measured with the new
   method, `code/rounds.py`: `--net 400 --most 15000` in place of 100 live points, `--net 1000` in place of 500. That goes for the
   29 known mergers, the 50 fakes, the 40 noise signals and the 82. Four of the known ones had already been measured the old
