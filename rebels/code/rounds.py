@@ -190,9 +190,13 @@ class Net:
         loud = np.abs(plain[0]) > 1e-3 * np.abs(plain[0]).max() * (self.fbin / self.fbin[0]) ** -3
         turn = np.divide(plain[1:], plain[0], out=np.ones_like(plain[1:]), where=loud)
         slid = h[:, None] * turn[None]                                                                                 # (+ and x, slide, note)
-        dh = np.abs(self.d @ slid.reshape(-1, slid.shape[2]).conj().T.astype(np.complex64)).reshape(*self.d_shape, 2, SLIDES) ** 2
-        hh = np.einsum("db,psb->ds", self.hh, np.abs(slid) ** 2)
-        fit = (0.5 * dh.sum(2).max(0) / hh).sum(0)
+        dh = (self.d @ slid.reshape(-1, slid.shape[2]).conj().T.astype(np.complex64)).reshape(*self.d_shape, 2, SLIDES)
+        # the best mix of + and x for each detector and moment (they differ a lot when the orbit wobbles)
+        (pp, px), (_, xx) = np.einsum("db,psb,rsb->prds", self.hh, slid.conj(), slid)
+        pp, xx = (z.real + 0.02 * (pp.real + xx.real) for z in (pp, xx))
+        plus, cross = dh[:, :, 0], dh[:, :, 1]
+        mix = xx * np.abs(plus) ** 2 + pp * np.abs(cross) ** 2 - 2 * (plus.conj() * px * cross).real
+        fit = (0.5 * mix.max(0) / (pp * xx - np.abs(px) ** 2)).sum(0)
         v = np.exp(fit - fit.max())
         v /= v.sum()
         mid = v @ u
@@ -247,7 +251,7 @@ class Net:
         x = {k: np.concatenate([r[k] for r in self.rows]) for k in self.rows[0]}
         lnw, soft = x["lnw"] - x["lnw"].max(), 1.0
         v = np.exp(lnw)
-        while v.sum() ** 2 / (v ** 2).sum() < 60 and soft > 0.05:       # few good fits so far: let the next best ones speak too
+        while v.sum() ** 2 / (v ** 2).sum() < 100 and soft > 0.05:       # few good fits so far: let the next best ones speak too
             soft *= 0.8
             v = np.exp(soft * lnw)
         v, half = v / v.sum(), np.exp(0.5 * soft * lnw)
@@ -270,7 +274,7 @@ class Net:
         r["middle"] = np.angle(v @ np.exp(2j * np.pi * u[:, 6:])) / ANGLES
         y = self.ridge(x, r["middle"])
         y = y - v @ y
-        r["lean"] = 0.45 * np.linalg.cholesky((y * v[:, None]).T @ y + np.diag(np.array([0.01, 0.04, 0.03, 0.03, 0.06, 0.06, 0.03, 0.03]) ** 2))
+        r["lean"] = 0.65 * np.linalg.cholesky((y * v[:, None]).T @ y + np.diag(np.array([0.01, 0.04, 0.03, 0.03, 0.06, 0.06, 0.03, 0.03]) ** 2))
         # which of the three ways of throwing would have caught the good fits?
         last = self.rounds[-1]["parts"]
         parts = last if len(last) == 3 else np.full(3, 1 / 3)
@@ -292,17 +296,19 @@ class Net:
         return x, extra
 
     def run(self, enough, most=30000, say=lambda text: None):
-        """Learn where to look, then throw the net that counts until the answer is worth ENOUGH independent samples (or MOST tries are used up)."""
+        """Learn where to look, freeze the net, and throw it until the catch is worth ENOUGH independent samples (or MOST tries are used up).
+        A net that catches badly makes way for a better one, at most twice. Every frozen net counts, each by what its catch is worth."""
         worth = lambda w: w.sum() ** 2 / (w ** 2).sum()
-        for course in range(3):
-            for k in range(LESSONS if course == 0 else LESSONS // 3):  # a second or third course builds on the first
-                x, _ = self.round(self.next_round(), FIRST if not self.rounds else A_LESSON)
+        nets, done = [], False
+        while not done:
+            for k in range(LESSONS // 3 if nets else LESSONS):         # a second or third net builds on the first
+                x, _ = self.round(self.next_round(), A_LESSON if self.rounds else FIRST)
                 w = np.exp(x["lnw"] - x["lnw"].max())
                 say(f"learning: {sum(len(y['chi']) for y in self.rows)} tried, this round worth {worth(w):.0f}, parts {self.rounds[-1]['parts'].round(2)}")
                 if k >= 3 and worth(w) > 0.08 * len(w):
                     break
-            r, catch, extra = self.next_round(), [], []
-            while True:
+            r, catch, extra, poor = self.next_round(), [], [], False
+            while not (done or poor):
                 x, e = self.round(r, A_ROUND)
                 catch.append(x)
                 extra += e
@@ -310,11 +316,16 @@ class Net:
                 lnw, evidence = self.weigh(x, x["looked"])
                 w = np.exp(lnw - lnw.max())
                 n, tried = len(w), sum(len(y["chi"]) for y in self.rows)
-                say(f"{n} count, worth {worth(w):.0f}, biggest single share {w.max() / w.sum():.3f}, below zero {w[x['chi'] < 0].sum() / w.sum():.3f}, evidence {evidence:.2f}, "
-                    f"should be 1: {np.mean(~x['out'] / (r['parts'] @ self.looked_at(r, x))):.2f}")
-                if worth(w) >= enough or tried >= most or (course < 2 and n >= 3000 and worth(w) < 0.03 * n):
-                    break
-            if worth(w) >= enough or tried >= most:
-                break
+                total = worth(w) + sum(worth(b[1]) for b in nets)
+                say(f"net {len(nets) + 1}: {n} count, worth {worth(w):.0f} (all nets {total:.0f}), biggest single share {w.max() / w.sum():.3f}, "
+                    f"below zero {w[x['chi'] < 0].sum() / w.sum():.3f}, evidence {evidence:.2f}, should be 1: {np.mean(~x['out'] / (r['parts'] @ self.looked_at(r, x))):.2f}")
+                done = total >= enough or tried >= most
+                poor = len(nets) < 2 and n >= 3000 and worth(w) < 0.03 * n
+            nets.append((x, w / w.sum(), extra, evidence))
+        trust = np.array([worth(b[1]) for b in nets])
+        trust /= trust.sum()
+        x = {k: np.concatenate([b[0][k] for b in nets]) for k in nets[0][0]}
+        w, extra = np.concatenate([t * b[1] for t, b in zip(trust, nets)]), sum((b[2] for b in nets), [])
+        evidence += float(np.log(trust @ np.exp([b[3] - evidence for b in nets])))
         keep = np.array([e is not None for e in extra]) & (w > 1e-7 * w.max())
         return x, w, keep, [extra[i] for i in np.flatnonzero(keep)], evidence, tried

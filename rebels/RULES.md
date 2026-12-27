@@ -78,3 +78,7 @@ one is measured.
   **What we noticed too late:** two of the 20 fakes (true chi_eff -0.56 and +0.55) sit at the very edge of what the fakes' own
   assumptions allow, where even a perfect ruler misses. A perfect ruler would get about 17 of 20 here and pass in 85 of 100
   tries. We keep the rule as it was.
+- **27 December 2026, 23:57 UTC. Two repairs to the new ruler, before its first score.** Its quick pre-check judged strongly wobbling
+  pairs too harshly (we saw that on fake 00), and a net that makes way for a better one now still counts. The three runs that had
+  started were stopped unscored, and all 20 start again. That makes five fakes the new ruler was built on: 00, 01, 02, 07 and 10. The score
+  without them will stand next to the full one.
