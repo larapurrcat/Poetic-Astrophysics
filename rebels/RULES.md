@@ -1,0 +1,60 @@
+# The rules, written down before we looked
+
+It is easy to fool yourself with data. You run a test, you don't love the answer, you change the test a little. So we
+wrote these rules first and saved them here with a date. If we have to change one, the change goes at the bottom, with
+the reason. Nothing above that line gets edited.
+
+**Written on 27 December 2026.** `chi_eff` is the effective spin: how much two black holes spin with their orbit (above
+zero) or against it (below zero). *Backwards* means below 0, *clearly backwards* means below -0.1.
+
+## What we had already seen
+- LVK's published measurements of all seven suspects, and every test in [FINDINGS.md](FINDINGS.md).
+- Our own measurement of GW241110, almost finished: chi_eff -0.32 (-0.50 to -0.08), 98.9% backwards.
+- Three of the twenty practice mergers.
+- GW241110 on the fast yardstick (`code/wave_wall.py`): the best backwards wave beats the best ordinary wave by 4.0 in
+  ln likelihood. Hanford alone says 94% backwards, Livingston alone 91%. No fake merger had been measured with it.
+- The doubt we have to answer. Tenorio ([arXiv 2601.02467](https://arxiv.org/abs/2601.02467)) simulated catalogues of 150
+  mergers and picked the most backwards one from each. In about 70% of them, that merger did not really spin backwards.
+  Our own simulation says something similar: in a world without backwards pairs, the best case among 297 mergers would
+  still look as strong as GW241110 about half the time.
+
+## 1. The practice run
+**Question:** can `measure.py` read back spins that we know?
+**Test:** 20 fake mergers with chi_eff from -0.55 to +0.55, hidden in the recording that holds GW241110
+(`code/practice.py`). For the score, each answer is weighed with the assumptions the fakes were drawn from.
+**Rule:** the 90% range has to contain the truth in at least 16 of 20. (A perfect ruler manages that 96 times in 100.)
+Otherwise our own measurement does not count, and we say so.
+
+## 2. The luck test
+**Question:** how often does an ordinary merger look as backwards as GW241110 by accident?
+**Test:** 1,000 mergers with chi_eff of zero or more, one every four seconds in the same recording, as loud as GW241110
+and chosen to be as hard as possible to tell from it (`code/luck_test.py`). The score is the edge: how much better the
+best backwards wave fits than the best ordinary one.
+**Rule:** we count the fakes whose edge is at least GW241110's. One in a hundred or fewer: the measurement itself is
+unlikely to be luck. More than that: we stop calling GW241110 the strongest case.
+**What it cannot do:** answer the doubt above. We searched 297 mergers, so rare luck gets 297 chances. We report that
+number next to this one, whatever it is.
+
+## 3. The oval orbit test
+**Question:** could an ordinary pair on an oval orbit look like a backwards one? Both shorten the signal.
+**Test:** waves for oval orbits (SEOBNRv5EHM), with an eccentricity from 0 to 0.3 when the main note passes 20 Hz, every
+value equally likely, on the same yardstick.
+**Rule:** the minus sign survives if at least 90% of the answer is still backwards. If an ordinary oval wave fits within 1
+in ln likelihood of the best backwards one, we say that this recording cannot tell the two apart.
+
+## 4. One detector, one band of notes at a time
+**Test:** GW241110 again with Hanford alone, with Livingston alone, and with the notes from 20 to 40, 40 to 80, 80 to 160 and
+above 160 Hz muted, one band at a time.
+**Rule:** no single detector and no single band may turn the answer around, meaning below 50% backwards.
+
+## 5. The other six
+Measured with `measure.py` in exactly the same way, whatever the practice run says about the method. We keep our number even if we
+like LVK's better.
+
+## 6. The half-heard signals
+82 signals from 2024 and 2025 that are more likely real than not (LVK's own estimate, 50% or more) but too faint for LVK
+to publish their spins. Their list is in `code/faint/`. The rules for them are written in a separate file before the first
+one is measured.
+
+---
+## Changes after this point

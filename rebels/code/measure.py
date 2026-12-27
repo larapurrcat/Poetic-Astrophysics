@@ -1,0 +1,144 @@
+"""Our own spin measurement, from the raw recordings and without LVK's results.
+
+Uses cogwheel (Roulet and others, arXiv 2207.03508 and 2404.02435), a program written outside LVK. We measure the noise
+ourselves from 4096 s of public strain around the event, compare the recording with computed waves (IMRPhenomXPHM: two
+black holes, precession, higher notes) and let nautilus map which binaries fit. Same starting assumptions as LVK: every
+mass equally likely as seen on Earth, every spin size up to 1 equally likely, spin directions and sky position random.
+
+The wobble of the orbit is computed with LVK's own recipe (320, SpinTaylor). At the end every sample is weighed again
+with a second, simpler recipe (102), to see whether the answer depends on the choice.
+
+Practice run (--inject): hides a computed wave with a known answer in the same recording, OFFSET seconds away from the
+real event, and measures that instead. The program is not told the answer.
+
+Usage: python measure.py RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR [--fmin H,L,V] [--dets HLV] [--mute LOW,HIGH] [--live N]
+                         [--strict] [--inject TRUTH.json --offset SECONDS] [--seed N]
+RAW_DIR/EVENT holds H_EVENT.hdf5, L_EVENT.hdf5 and, if Virgo was on, V_EVENT.hdf5 (cogwheel's data.download_timeseries).
+CHIRP_MASS (suns, as seen on Earth) only tells the search where to start. Needs: pip install cogwheel-pe.
+Writes OUT_DIR/samples.npz (weights: our answer, weights_simple: with the simpler recipe) and OUT_DIR/result.json.
+"""
+import argparse, json, logging, os, pathlib, time, warnings
+os.environ.setdefault("LAL_DEBUG_LEVEL", "0")
+os.environ.setdefault("HDF5_USE_FILE_LOCKING", "FALSE")
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
+    os.environ.setdefault(k, "1")
+warnings.filterwarnings("ignore")
+logging.disable(logging.WARNING)
+import numpy as np
+from cogwheel import data, posterior, sampling, waveform
+
+RECIPE = "SimInspiralWaveformParamsInsertPhenomXPrecVersion"
+LVK, SIMPLE = ((RECIPE, 320),), ((RECIPE, 102),)
+HOPELESS = 12.0                          # samples that fit this much worse (ln likelihood) than the best get a rough answer only
+N_AGAIN = 2000                           # samples that are weighed again with the simpler recipe
+
+
+def load(raw, event, gps, dets="HLV", fmin="20,20,20", mute=None):
+    files = [f for f in sorted(pathlib.Path(raw, event).glob(f"?_{event}.hdf5")) if f.name[0] in dets]
+    dets = "".join(f.name[0] for f in files)
+    low = [dict(zip("HLV", map(float, fmin.split(","))))[d] for d in dets]
+    ev = data.EventData.from_timeseries(files, event, dets, gps, t_before=16, t_after=16, fmin=low, fmax=1024.0)
+    if mute:
+        lo, hi = map(float, mute.split(","))
+        ev.wht_filter[:, (ev.frequencies >= lo) & (ev.frequencies < hi)] = 0
+        ev._set_strain(ev.strain)
+    return ev, dets, low
+
+
+def hide(ev, truth):
+    """Add a computed wave to the recording. Returns its loudness in our detectors (signal-to-noise ratio)."""
+    make = waveform.WaveformGenerator.from_event_data(ev, "IMRPhenomXPHM", lalsimulation_commands=LVK)
+    h = np.zeros_like(ev.strain)
+    h[:, ev.fslice] = make.get_strain_at_detectors(ev.frequencies[ev.fslice], {**truth, "t_geocenter": 0.0})
+    ev._set_strain(ev.strain + h)
+    return float(np.sqrt(4 * ev.df * np.sum(np.abs(h * ev.wht_filter) ** 2)))
+
+
+def set_up(ev, mchirp):
+    post = posterior.Posterior.from_event(ev, mchirp, "IMRPhenomXPHM", "IntrinsicLVCPrior", prior_kwargs={"q_min": 1 / 20},
+                                          likelihood_kwargs={"dlnl_marginalized_threshold": HOPELESS})
+    like = post.likelihood
+    like.waveform_generator.lalsimulation_commands = LVK
+    exact, like.gave_up = like.lnlike_and_metadata, 0
+
+    def forgiving(par):                  # LVK's recipe cannot follow a few extreme binaries. LVK drops them, and so do we
+        try:
+            return exact(par)
+        except RuntimeError:
+            like.gave_up += 1
+            return -np.inf, None
+    like.lnlike_and_metadata = forgiving
+    return post
+
+
+def simple_weights(post, s, w, rng):
+    """Draw equal-weight samples of our answer and weigh them again with the simpler recipe."""
+    i = np.searchsorted(np.cumsum(w), (np.arange(N_AGAIN) + rng.random()) / N_AGAIN).clip(0, len(w) - 1)
+    i, times = np.unique(i, return_counts=True)
+    post.likelihood.waveform_generator.lalsimulation_commands = SIMPLE
+    lnl = np.array([post.likelihood.lnlike_and_metadata(par)[0] for par in s.iloc[i][post.prior.standard_params].to_dict("records")])
+    d = lnl - s["lnl_marginalized"].to_numpy()[i]
+    out = np.zeros(len(w))
+    out[i] = times * np.exp(d - d.max())
+    return out / out.sum()
+
+
+def effective(s):
+    return (s["m1"] * s["s1z"] + s["m2"] * s["s2z"]) / (s["m1"] + s["m2"])
+
+
+def summary(chi, q, w):
+    w = w / w.sum()
+
+    def spread(x):
+        o = np.argsort(x)
+        return [round(float(np.interp(p, np.cumsum(w[o]), x[o])), 3) for p in (0.05, 0.5, 0.95)]
+    even = q > 0.3
+    return {"chi_eff 5, 50, 95%": spread(chi), "q 5, 50, 95%": spread(q),
+            "backwards at all": round(float(w[chi < 0].sum()), 4), "clearly backwards": round(float(w[chi < -0.1].sum()), 4),
+            "clearly backwards if q > 0.3": round(float(w[(chi < -0.1) & even].sum() / w[even].sum()), 4),
+            "q < 0.3": round(float(w[~even].sum()), 4), "independent samples": int(1 / np.sum(w ** 2))}
+
+
+def main():
+    a = argparse.ArgumentParser()
+    for name in ("raw", "event", "gps", "mchirp", "out"):
+        a.add_argument(name, type=float if name in ("gps", "mchirp") else str)
+    a.add_argument("--fmin", default="20,20,20"); a.add_argument("--dets", default="HLV"); a.add_argument("--mute")
+    a.add_argument("--live", type=int, default=500); a.add_argument("--strict", action="store_true")
+    a.add_argument("--inject"); a.add_argument("--offset", type=float, default=0.0); a.add_argument("--seed", type=int, default=1)
+    a = a.parse_args()
+    out, t0 = pathlib.Path(a.out), time.time()
+    out.mkdir(parents=True, exist_ok=True)
+    np.random.seed(a.seed)
+    ev, dets, low = load(a.raw, a.event, a.gps + a.offset, a.dets, a.fmin, a.mute)
+    truth = json.load(open(a.inject)) if a.inject else None
+    loud = hide(ev, truth) if truth else None
+    post = set_up(ev, a.mchirp)
+    run = sampling.Nautilus(post, run_kwargs={"n_live": a.live, "verbose": False, "seed": a.seed, "n_eff": 8 * a.live, "discard_exploration": a.strict})
+    begun = sorted(out.rglob("checkpoint.hdf5"))                        # a run that was cut off goes on where it stopped
+    run.to_json(begun[0].parent if begun else run.get_rundir(out), overwrite=True)
+    run._run()                                    # run.run() without its profiler, which slows everything down
+    s = run.load_samples()
+    s = s[s["weights"] > 1e-7 * s["weights"].max()].reset_index(drop=True)
+    w = (s["weights"] / s["weights"].sum()).to_numpy()
+    tried, gave_up = int(run.sampler.n_like) * 2, post.likelihood.gave_up
+    simple = simple_weights(post, s, w, np.random.default_rng(a.seed))
+    chi, q = effective(s).to_numpy(), (s["m2"] / s["m1"]).to_numpy()
+    np.savez_compressed(out / "samples.npz", weights=w, weights_simple=simple, chi_eff=chi, q=q,
+                        **{k: s[k].to_numpy() for k in s.columns if k != "weights" and s[k].dtype.kind in "fiu"})
+    res = {"event": a.event, "detectors": dets, "lowest note (Hz)": low, "muted": a.mute, "live points": a.live,
+           **summary(chi, q, w), "with the simpler recipe": summary(chi, q, simple),
+           "ln evidence": round(float(run.load_evidence()["log_ev"]), 2), "best fit (ln likelihood)": round(float(s["lnl"].max()), 1),
+           "waves tried": tried, "waves the recipe could not follow": gave_up, "minutes": round((time.time() - t0) / 60, 1)}
+    if truth:
+        c = float(effective(truth))
+        res.update({"offset": a.offset, "loudness": round(loud, 2), "true chi_eff": round(c, 3), "true q": round(truth["m2"] / truth["m1"], 3),
+                    "share of answer below the truth": round(float(w[chi < c].sum()), 3),
+                    "share of answer below the truth, simpler recipe": round(float(simple[chi < c].sum()), 3)})
+    json.dump(res, open(out / "result.json", "w"), indent=1)
+    print(json.dumps(res), flush=True)
+
+
+if __name__ == "__main__":
+    main()
