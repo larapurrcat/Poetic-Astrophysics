@@ -28,6 +28,23 @@ def moments(n):
     return t[np.linspace(0, len(t) - 1, n).round().astype(int)]
 
 
+class Hider:
+    """Turns line I of an answer of measure.py into the wave our detectors would have recorded."""
+
+    def __init__(self, rec, s):
+        from cogwheel import waveform
+        from measure import LVK
+        self.rec, self.s, self.on = rec, s, F >= 19
+        self.make = waveform.WaveformGenerator(tuple(rec.dets), GPS, 0.0, "IMRPhenomXPHM", lalsimulation_commands=LVK)
+        self.names = ["m1", "m2", "s1x_n", "s1y_n", "s1z", "s2x_n", "s2y_n", "s2z", "l1", "l2", "d_luminosity", "iota", "phi_ref", "f_ref", "ra", "dec", "psi"]
+
+    def __call__(self, i, loudness=None):
+        h = np.zeros((len(self.rec.dets), len(F)), complex)
+        h[:, self.on] = self.make.get_strain_at_detectors(F[self.on], {**{x: float(self.s[x][i]) for x in self.names}, "t_geocenter": 0.0})
+        h = self.rec.add(h)
+        return h * float(loudness) / np.sqrt(4 / SECONDS * np.sum(np.abs(h) ** 2)) if loudness else h
+
+
 def row(when, chi, q, a):
     return dict(zip(FIELDS, [round(float(x), 5) for x in (when, chi, q, a["loudness"], a["edge"], a["backwards at all"], a["clearly backwards"], *a["chi_eff"])]))
 
@@ -40,10 +57,8 @@ def total(real, rows):
 
 
 def main(raw, samples, out, table, n=1000, part=0, parts=1, loudness=None):
-    from cogwheel import waveform
-    from measure import LVK
     n, part, parts = int(n), int(part), int(parts)
-    s = np.load(samples)
+    s = {k: v for k, v in np.load(samples).items()}
     rec = Recording(raw, EVENT, "HL", LOWEST)
     best = int(np.nanargmax(s["lnl"]))
     ref = dict(mchirp=float(s["mchirp"][best]), q=float(s["q"][best]), s1z=float(s["s1z"][best]), s2z=float(s["s2z"][best]))
@@ -55,17 +70,10 @@ def main(raw, samples, out, table, n=1000, part=0, parts=1, loudness=None):
 
     ok = s["chi_eff"] >= 0
     pick = rng.choice(np.flatnonzero(ok), n, p=s["weights"][ok] / s["weights"][ok].sum())
-    make = waveform.WaveformGenerator(tuple(rec.dets), GPS, 0.0, "IMRPhenomXPHM", lalsimulation_commands=LVK)
-    names = [k for k in ("m1", "m2", "s1x_n", "s1y_n", "s1z", "s2x_n", "s2y_n", "s2z", "l1", "l2", "d_luminosity", "iota", "phi_ref", "f_ref", "ra", "dec", "psi")]
-    rows, on = [], F >= 19
+    hide, rows = Hider(rec, s), []
     for k, when in list(enumerate(moments(n)))[part::parts]:
         i = pick[k]
-        h = np.zeros((len(rec.dets), len(F)), complex)
-        h[:, on] = make.get_strain_at_detectors(F[on], {**{x: float(s[x][i]) for x in names}, "t_geocenter": 0.0})
-        hidden = rec.add(h)
-        if loudness:
-            hidden *= float(loudness) / np.sqrt(4 / SECONDS * np.sum(np.abs(hidden) ** 2))
-        a = wall.answer(wall.fit(rec.cut(GPS + when) + hidden))
+        a = wall.answer(wall.fit(rec.cut(GPS + when) + hide(i, loudness)))
         rows.append(row(when, s["chi_eff"][i], s["q"][i], a))
         if len(rows) % 50 == 0:
             print(len(rows), sum(r["edge"] >= real["edge"] for r in rows), flush=True)

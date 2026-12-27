@@ -8,8 +8,10 @@ LVK's GWTC-6.0 release (December 2026) flagged two such mergers, GW250813 and GW
 "does not include a detailed study" of them. We asked the whole catalogue which ones lean backwards, and then tried to
 break every one of them.
 
-**Answer:** seven of 297 lean clearly backwards. None looks like a glitch. Two hold up best (GW241110 and GW250813),
-four are leaning, one is shaky.
+**Answer so far:** seven of 297 seem to spin backwards. None looks like a glitch. Only GW241110 stays backwards in every test,
+four are leaning and two are open. GW241110 is our strongest candidate, not proof: with 297 mergers to choose from, an
+ordinary one would look like it about half the time. We are now measuring the spins ourselves from the raw recordings. The
+rules for that were written first: [RULES.md](RULES.md), [FAINT_RULES.md](FAINT_RULES.md) and [SEARCH_RULES.md](SEARCH_RULES.md).
 
 - [FINDINGS.md](FINDINGS.md): the scorecard, every test, what changed since the first version, and the limits
 - [gw250813/PORTRAIT.md](gw250813/PORTRAIT.md): a closer look at the most interesting one
