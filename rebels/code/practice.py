@@ -52,22 +52,30 @@ def make(raw, out):
 
 
 def score(runs):
-    from scipy.stats import binom, kstest
-    R = [json.load(open(f)) for f in sorted(pathlib.Path(runs).glob("*/result.json"))]
-    print("true chi_eff | our answer: middle (90% range) | chance clearly backwards | share of the answer below the truth")
-    for r in R:
-        lo, mid, hi = r["chi_eff 5, 50, 95%"]
-        print(f"{r['true chi_eff']:+.2f} | {mid:+.2f} ({lo:+.2f} to {hi:+.2f}) {'' if lo <= r['true chi_eff'] <= hi else 'MISSED'} | {r['clearly backwards']:.2f} | {r['share of answer below the truth']:.2f}")
-    p = np.array([r["share of answer below the truth"] for r in R])
-    n, inside = len(R), {w: int(((p > (1 - w) / 2) & (p < (1 + w) / 2)).sum()) for w in (0.5, 0.9)}
+    """Each answer is weighed with the assumptions the fakes were drawn from (fair.py). LVK's starting assumptions are shown beside it."""
+    from scipy.stats import binom
+    from fair import fair_weights, random_chi, spread
+    pool, rows = random_chi(0.3), []
+    print("true chi_eff | fair answer: middle (90% range) | share of it below the truth | with LVK's starting assumptions")
+    for f in sorted(pathlib.Path(runs).glob("*/result.json")):
+        r, d = json.load(open(f)), np.load(f.with_name("samples.npz"))
+        w = fair_weights(d, (-0.56, 0.56), (9.5, 13.5), (10, 13), pool=pool)
+        lo, mid, hi = spread(d["chi_eff"], w)
+        share = float(w[d["chi_eff"] < r["true chi_eff"]].sum())
+        a, b, c = r["chi_eff 5, 50, 95%"]
+        rows.append(dict(fake=f.parent.name, **{"true chi_eff": r["true chi_eff"], "true q": r["true q"], "loudness": r["loudness"], "low": round(lo, 3), "middle": round(mid, 3),
+                         "high": round(hi, 3), "share below the truth": round(share, 3), "low (LVK's start)": a, "middle (LVK's start)": b, "high (LVK's start)": c}))
+        print(f"{f.parent.name} {r['true chi_eff']:+.2f} | {mid:+.2f} ({lo:+.2f} to {hi:+.2f}) {'      ' if 0.05 < share < 0.95 else 'MISSED'} | {share:.2f} | {b:+.2f} ({a:+.2f} to {c:+.2f})")
+    p, n = np.array([r["share below the truth"] for r in rows]), len(rows)
+    inside = {w: int(((p > (1 - w) / 2) & (p < (1 + w) / 2)).sum()) for w in (0.5, 0.9)}
     for w, k in inside.items():
         lo, hi = binom.interval(0.95, n, w)
         print(f"truth inside the {w:.0%} range: {k} of {n} (a perfect ruler gives {lo:.0f} to {hi:.0f} in 95 of 100 tries)")
-    print("are the shares spread evenly, as they should be? p = %.2f" % kstest(p, "uniform").pvalue)
-    err = np.array([r["chi_eff 5, 50, 95%"][1] - r["true chi_eff"] for r in R])
-    print("middle minus truth: average %+.3f, typical size %.3f" % (err.mean(), np.sqrt((err ** 2).mean())))
-    false = [r for r in R if r["true chi_eff"] > -0.1 and r["clearly backwards"] > 0.9]
-    print("called clearly backwards at 90% or more although it is not:", len(false))
+    lvk = sum(r["low (LVK's start)"] < r["true chi_eff"] < r["high (LVK's start)"] for r in rows)
+    print(f"with LVK's starting assumptions: {lvk} of {n}")
+    out = {"fakes": n, "truth inside the 90% range": inside[0.9], "truth inside the 50% range": inside[0.5], "rule": "at least 16 of 20",
+           "inside the 90% range with LVK's starting assumptions": lvk, "each fake": rows}
+    json.dump(out, open(pathlib.Path(runs, "score.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

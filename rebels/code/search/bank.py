@@ -1,6 +1,6 @@
 """The set of waves we search with: enough that every pair in our range sounds almost like one of them.
 
-Range: chirp mass 7 to 30 suns as seen on Earth, mass ratio 0.25 to 1, both holes spinning along or against the orbit with
+Range: chirp mass 7 to 50 suns as seen on Earth, mass ratio 0.25 to 1, both holes spinning along or against the orbit with
 the same chi from -0.9 to +0.6. We throw random pairs and keep one only if no kept wave sounds at least ALIKE like it, until
 almost every new pair is already covered (a "stochastic bank"). "Alike" is the overlap of two whitened waves at the best
 arrival time and phase, 1 for the same wave. We stop when 98 of 100 new pairs are already covered.
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from wave_wall import component_masses, wave                       # before numpy: it limits numpy to one core
 import numpy as np
 
-LIGHT, HEAVY, Q_MIN, CHI = 7.0, 30.0, 0.25, (-0.9, 0.6)
+LIGHT, HEAVY, Q_MIN, CHI = 7.0, 50.0, 0.25, (-0.9, 0.6)
 F = np.arange(20, 480, 0.25)                                       # coarse notes are enough to compare waves
 
 

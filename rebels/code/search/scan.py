@@ -10,13 +10,16 @@ Nobody tells this script where to look. For every block of recordings in which H
 Loudness is a signal-to-noise ratio, "clean loudness" is the same after the penalty from step 4.
 
 Usage: python scan.py BANK.npz OUT_DIR BLOCK [BLOCK ...]     each BLOCK is H_FILE,L_FILE (4096 s from GWOSC, 4096 Hz)
+       python scan.py --hide FAKES.csv BANK.npz OUT_DIR BLOCK [BLOCK ...]          the same with the mergers of hide.py added
        python scan.py list OUT_DIR                          rank everything found so far
+       python scan.py missed OUT_DIR HIDDEN_DIR FAKES.csv   how many hidden mergers did we find? (HIDDEN_DIR: made with --hide)
 """
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from wave_wall import component_masses, wave                       # before numpy: it limits numpy to one core
 import json, pathlib, time
 import h5py
+import numba
 import numpy as np
 import scipy.fft as fft
 from scipy.signal import get_window
@@ -117,6 +120,19 @@ class Bank:
         return out
 
 
+@numba.njit(fastmath=True)
+def loudest_in_bin(w, steps):
+    """Largest power in each run of STEPS values."""
+    out = np.empty((w.shape[0], w.shape[1] // steps), np.float32)
+    for i in range(out.shape[0]):
+        for j in range(out.shape[1]):
+            top = 0.0
+            for k in range(j * steps, (j + 1) * steps):
+                top = max(top, w[i, k].real ** 2 + w[i, k].imag ** 2)
+            out[i, j] = top
+    return out
+
+
 def listen(y, i, group):
     """Loudness squared of every wave of a group in every time bin of the 112 s that end this window."""
     b, mix = group
@@ -124,9 +140,7 @@ def listen(y, i, group):
     z = fft.ifft(b * s, axis=1)[:, :HOP * RATE // 2] * np.float32(N // 2)                          # so 512 steps per second are enough
     out = np.empty((len(mix), HOP * RATE // BIN), np.float32)
     for a in range(0, len(mix), 50):
-        w = mix[a:a + 50] @ z
-        p = (w.real ** 2 + w.imag ** 2).reshape(len(w), -1, BIN // 2)
-        out[a:a + 50] = p.max(2)
+        out[a:a + 50] = loudest_in_bin(mix[a:a + 50] @ z, BIN // 2)
     return out
 
 
@@ -171,7 +185,7 @@ def clean(rho, chisq):
     return rho / ((1 + max(chisq, 1.0) ** 3) / 2) ** (1 / 6)
 
 
-def scan(bank, pair, out):
+def scan(bank, pair, out, fakes=None):
     t0 = time.time()
     (h, start), (l, start_l) = (load(p) for p in pair.split(","))
     first = max(start, start_l)
@@ -183,12 +197,14 @@ def scan(bank, pair, out):
     for a, b in edges.reshape(-1, 2):
         if b - a < 256:
             continue
-        span = {}
-        for d, x in (("H", h), ("L", l)):
-            x = x[a * 4096:b * 4096]
-            asd = noise(x)
-            y, bangs = flatten(x, asd)
-            span[d] = (y, asd, bank.blocks(asd)); info.append(f"{d} {first + a:.0f}+{b - a} bangs {bangs}")
+        cuts = {"H": h[a * 4096:b * 4096].copy(), "L": l[a * 4096:b * 4096].copy()}
+        curves, span = {d: noise(x) for d, x in cuts.items()}, {}
+        if fakes:
+            import hide
+            hide.add(cuts, first + a, curves, [r for r in hide.read(fakes, start) if first + a + 30 < r["gps"] < first + b - 6])
+        for d, x in cuts.items():
+            y, bangs = flatten(x, curves[d])
+            span[d] = (y, curves[d], bank.blocks(curves[d])); info.append(f"{d} {first + a:.0f}+{b - a} bangs {bangs}")
         found, chance = [], []
         for i in range(0, (b - a - WINDOW) // HOP + 1):
             i = i * HOP * RATE
@@ -236,40 +252,73 @@ def scan(bank, pair, out):
     print(name, f"{seconds:.0f} s searched, {len(real)} moments, {len(fake)} from shifted time,", "; ".join(info), f"{time.time() - t0:.0f} s", flush=True)
 
 
-def rank(out):
-    """All candidates, the loudest first, with the rate at which noise alone makes something as loud."""
+def loudest(folder):
+    """What a folder of scans holds: candidates (the loudest first, one per second), chance pairs from shifted time, seconds searched."""
     R, B, T = [], [], 0.0
-    for f in sorted(pathlib.Path(out).glob("[0-9]*.npz")):
+    for f in sorted(pathlib.Path(folder).glob("[0-9]*.npz")):
         d = np.load(f)
         T += float(d["seconds"])
         for r in d["real"]:
             k = int(r[5])
             R.append((np.hypot(clean(r[1], r[2]), clean(r[3], r[4])), *r[:5], d["mchirp"][k], d["q"][k], d["chi"][k]))
         B += [np.hypot(clean(r[0], r[1]), clean(r[2], r[3])) for r in d["fake"]]
-    B, once = np.sort(B), []
-    for r in sorted(R, reverse=True):                              # one entry per moment: the loudest within a second
-        if all(abs(r[1] - x[1]) > 1 for x in once):
-            once.append(r)
-    R = once
-    lived = T * len(SHIFTS)
+    once = {}
+    for r in sorted(R, reverse=True):
+        t = int(r[1])
+        if not any(abs(r[1] - once[k][1]) <= 1 for k in (t - 1, t, t + 1) if k in once):
+            once[t] = r
+    return [*once.values()], np.sort(B), T
+
+
+def rank(out, back=None):
+    """All candidates with the rate at which noise alone makes something as loud (from the folder BACK)."""
+    R, B, T = loudest(out)
+    if back:
+        _, B, T = loudest(back)
+    lived, rows = T * len(SHIFTS), []
     print(f"{T / 86400:.2f} days searched, {lived / 86400:.0f} days of shifted time, {len(B)} chance pairs")
-    print("clean loudness | false alarms per day | GPS | Hanford (chi2) | Livingston (chi2) | chirp mass q chi")
-    rows = []
-    for r in R[:40]:
+    for r in R:
         louder = len(B) - np.searchsorted(B, r[0])
-        rate = max(louder, 1) / lived * 86400
-        rows.append(dict(clean=round(r[0], 2), per_day=float(f"{rate:.3g}"), limit=bool(louder == 0), gps=round(r[1], 3), H=round(r[2], 2), H_chi2=round(r[3], 2),
-                         L=round(r[4], 2), L_chi2=round(r[5], 2), mchirp=round(r[6], 2), q=round(r[7], 2), chi=round(r[8], 2)))
-        x = rows[-1]
+        rows.append(dict(clean=round(float(r[0]), 2), per_day=float(f"{max(louder, 1) / lived * 86400:.3g}"), limit=bool(louder == 0), gps=round(float(r[1]), 3),
+                         **{k: round(float(x), 2) for k, x in zip(("H", "H_chi2", "L", "L_chi2", "mchirp", "q", "chi"), r[2:])}))
+    json.dump(rows, open(pathlib.Path(out, "candidates.json"), "w"), indent=0)
+    return rows
+
+
+def show(rows):
+    print("clean loudness | false alarms per day | GPS | Hanford (chi2) | Livingston (chi2) | chirp mass q chi")
+    for x in rows:
         print(f"{x['clean']:6.2f} | {'<' if x['limit'] else ' '}{x['per_day']:9.3g} | {x['gps']:.2f} | {x['H']:5.2f} ({x['H_chi2']:.2f}) | {x['L']:5.2f} ({x['L_chi2']:.2f}) | {x['mchirp']} {x['q']} {x['chi']}")
-    json.dump(rows, open(pathlib.Path(out, "candidates.json"), "w"), indent=1)
+
+
+def missed(out, hidden, fakes):
+    """Which hidden mergers became a find (less than one false alarm in 100 days)?"""
+    import csv
+    rows, table = rank(hidden, back=out), []
+    for r in csv.DictReader(open(fakes)):
+        near = [x for x in rows if abs(x["gps"] - float(r["gps"])) < 0.3]
+        best = near[0] if near else None
+        table.append(dict(gps=r["gps"], loudness=r["loudness"], chi_eff=r["chi_eff"], mchirp=r["mchirp"], heard=round(best["clean"], 2) if best else 0,
+                          per_day=best["per_day"] if best else "", chi_found=best["chi"] if best else "", mchirp_found=best["mchirp"] if best else "",
+                          find=bool(best and best["per_day"] < 0.01), maybe=bool(best and best["per_day"] < 0.25)))
+    with open(pathlib.Path(hidden, "missed.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, table[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(table)
+    for name, ok in (("clearly backwards", lambda c: c < -0.1), ("the others", lambda c: c >= -0.1)):
+        for lo, hi in ((7, 8.5), (8.5, 10), (10, 12), (12, 14)):
+            t = [x for x in table if ok(float(x["chi_eff"])) and lo <= float(x["loudness"]) < hi]
+            print(f"{name}, loudness {lo} to {hi}: {sum(x['find'] for x in t)} finds, {sum(x['maybe'] for x in t)} finds and maybes, of {len(t)}")
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "list":
-        rank(sys.argv[2])
+        show(rank(sys.argv[2])[:25])
+    elif sys.argv[1] == "missed":
+        missed(*sys.argv[2:5])
     else:
-        bank = Bank(sys.argv[1])
-        pathlib.Path(sys.argv[2]).mkdir(parents=True, exist_ok=True)
-        for pair in sys.argv[3:]:
-            scan(bank, pair, sys.argv[2])
+        rest = sys.argv[1:]
+        fakes = rest[1] if rest[0] == "--hide" else None
+        bank_file, folder, *blocks = rest[2:] if fakes else rest
+        bank = Bank(bank_file)
+        pathlib.Path(folder).mkdir(parents=True, exist_ok=True)
+        for pair in blocks:
+            scan(bank, pair, folder, fakes)

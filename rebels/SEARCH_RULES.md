@@ -1,0 +1,49 @@
+# The rules for our own search, written down before we drew the recordings
+
+Everything else in this folder starts from a list that LVK made. This part does not. We take a piece of raw recording that
+nobody chose, listen to all of it ourselves, and write down what we hear before we open any list. Changes go below the last
+line, with a date and a reason.
+
+**Written on 27 December 2026.** `chi_eff` is the effective spin: above zero, two black holes spin with their orbit; below
+zero, against it. *Clearly backwards* means below -0.1.
+
+## What we had already seen
+The first version of the search ran on one recording, the 68 minutes around GW241110. It was not told where to look and put
+GW241110 first. We also hid 20 fake mergers in that recording: it heard 13 of them well. Of
+the seven it missed, four were quiet, one sat on a bang, one was seen edge-on and one was almost silent in Hanford. No other
+recording has been searched.
+
+## Where we listen
+Four days of recordings in which Hanford and Livingston were both on. The start is drawn by lot from the 19 months of the
+runs O4b and O4c (`code/search/lot.py`). The seed of the draw is today's date, 20261227, so that it cannot be a lucky pick
+either.
+
+## How we listen
+- `code/search/bank.py` makes the waves: black hole pairs with a chirp mass of 7 to 50 suns, a mass ratio of 0.25 to 1 and
+  chi_eff from -0.9 to +0.6. Backwards pairs get as much room as ordinary ones. That is the point of doing it ourselves: we do not
+  tell the search that backwards pairs are rare.
+- `code/search/scan.py` slides all of them along both recordings and keeps the moments when the same wave stands out in both
+  detectors within the time a gravitational wave needs to travel between them. Then it checks that every part of the wave is as loud as
+  it should be, which bangs in the detector fail.
+- To learn what noise can do, it repeats this 108 times with one recording shifted by seconds. Whatever lines up then is
+  chance. The real mergers stay in while we do this, so our false alarm rates err on the pessimistic side.
+
+## What counts
+- **A find:** noise makes something this loud less than once in 100 days. In four days, luck should fake 0.04 of those.
+- **A maybe:** less than once in four days. Luck should fake about one.
+- The list of finds and maybes is saved here, with its date, **before** we compare it with LVK's lists. Then we count: which
+  of LVK's mergers did we hear, which did we miss, and do we have any that LVK does not?
+- Every find is measured with `code/measure.py`. If it looks backwards by the cut that picked the seven, it gets the same tests.
+
+## What we would miss
+200 fake mergers, hidden in ten of the recordings: loudness 7 to 14, chi_eff from -0.8 to +0.5, wobble and higher notes
+included. How many do we find, and are backwards pairs as easy to find as ordinary ones?
+
+## What we expect
+LVK found 130 mergers in the 221 days of O4b and O4c when both detectors were on, so there should be two or three in our four
+days. Our search is much simpler than LVK's, so one or two finds would be a good result. About one merger in forty looks
+backwards, so a new rebel in four days would be a surprise. The point is to show that we can hear mergers without a list, and
+to learn what a bigger search would take.
+
+---
+## Changes after this point

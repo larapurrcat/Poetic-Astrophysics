@@ -1,0 +1,23 @@
+{
+ "GW241110": {
+  "loudness": 10.034197457400001,
+  "chi_eff": [
+   -0.5305849799668887,
+   -0.3704923107882196,
+   -0.11630996976722764
+  ],
+  "backwards at all": 0.9917350943418445,
+  "clearly backwards": 0.9600084849310254,
+  "edge": 3.8936481994352548,
+  "best chi_eff": -0.4724819594781894,
+  "best q": 0.7166311004202981,
+  "samples": 971.9311298646403
+ },
+ "ordinary mergers hidden": 1000,
+ "as backwards as GW241110": {
+  "edge": 3,
+  "backwards at all": 2,
+  "clearly backwards": 1
+ },
+ "chance of a false alarm this strong, one merger": 0.004
+}

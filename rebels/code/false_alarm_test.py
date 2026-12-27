@@ -8,12 +8,13 @@ and we take the ones on that list that do not spin backwards. Same loudness, sam
 The score, fixed before the first fake was measured (RULES.md): how much better the best backwards wave fits than the
 best ordinary wave, in ln likelihood ("edge"). It does not depend on any starting assumption.
 
-Usage: python false_alarm_test.py RAW_DIR SAMPLES.npz OUT.json FAKES.csv [HOW_MANY] [PART OF_PARTS]
+Usage: python false_alarm_test.py RAW_DIR SAMPLES.npz OUT.json FAKES.csv [HOW_MANY] [PART OF_PARTS] [LOUDNESS]
 SAMPLES.npz comes from measure.py. PART OF_PARTS splits the work, for example "0 4" to "3 4"; "add" puts the parts together:
        python false_alarm_test.py add OUT.json FAKES.csv PART0.csv PART1.csv ...
+LOUDNESS (a second run, not the main one) moves every fake nearer or farther until its signal-to-noise ratio is this number.
 """
 import csv, json, sys
-from wave_wall import F, Recording, Wall, pairs_like          # before numpy: it limits numpy to one core, which is much faster here
+from wave_wall import F, SECONDS, Recording, Wall, pairs_like          # before numpy: it limits numpy to one core, which is much faster here
 import numpy as np
 
 EVENT, GPS, LOWEST = "GW241110_124123", 1415277701.6666, {"H": 20, "L": 30}
@@ -38,7 +39,7 @@ def total(real, rows):
             "chance of a false alarm this strong, one merger": round((k["edge"] + 1) / (n + 1), 5)}
 
 
-def main(raw, samples, out, table, n=1000, part=0, parts=1):
+def main(raw, samples, out, table, n=1000, part=0, parts=1, loudness=None):
     from cogwheel import waveform
     from measure import LVK
     n, part, parts = int(n), int(part), int(parts)
@@ -61,7 +62,10 @@ def main(raw, samples, out, table, n=1000, part=0, parts=1):
         i = pick[k]
         h = np.zeros((len(rec.dets), len(F)), complex)
         h[:, on] = make.get_strain_at_detectors(F[on], {**{x: float(s[x][i]) for x in names}, "t_geocenter": 0.0})
-        a = wall.answer(wall.fit(rec.cut(GPS + when) + rec.add(h)))
+        hidden = rec.add(h)
+        if loudness:
+            hidden *= float(loudness) / np.sqrt(4 / SECONDS * np.sum(np.abs(hidden) ** 2))
+        a = wall.answer(wall.fit(rec.cut(GPS + when) + hidden))
         rows.append(row(when, s["chi_eff"][i], s["q"][i], a))
         if len(rows) % 50 == 0:
             print(len(rows), sum(r["edge"] >= real["edge"] for r in rows), flush=True)
