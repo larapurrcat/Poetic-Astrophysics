@@ -1,0 +1,68 @@
+# The rules for the faint signals, written down before we listened
+
+Same idea as in [RULES.md](RULES.md): first the rules, then the look. Changes go below the last line, with a date and a
+reason.
+
+**Written on 27 December 2026.** `chi_eff` is the effective spin: above zero, two black holes spin with their orbit; below
+zero, against it. *Clearly backwards* means below -0.1.
+
+## Who they are
+LVK's search lists for 2024 and 2025 hold 82 signals that are more likely two black holes than noise (LVK's own estimate,
+50% or more) and whose spins nobody at LVK has published. If LVK's estimates are right, about 57 of them are real mergers and
+25 are noise. The list is `code/faint/signals.csv`, made by `code/faint/pick.py`.
+
+One of them is no gamble at all. GW240406_062847 is a certain merger, loud in three searches. LVK gave no masses or spins
+for it because the calibration notes of that engineering run were missing. We measure it like the others and say so.
+
+## What we had already seen
+- For all 82: time, loudness, and the masses and spins of the search's best template (a rough guess).
+- For one published faint merger, GW240426_031451, a time test of our method: ours -0.05 (-0.34 to +0.14), LVK's -0.05 (-0.33 to
+  +0.19).
+- A faster method (`code/wave_wall.py`) on three known mergers. It failed on the heavy one, GW241225_082815, because it leaves
+  out the wobble of the orbit. So we measure all of them the careful way.
+- Williams and Williams, "Lurkers at the Threshold" ([arXiv 2611.16985](https://arxiv.org/abs/2611.16985)), measured 29 signals
+  like these from an earlier season. One leans backwards (GW230823_142524: -0.41, 93% below zero). It is not in our list.
+
+## How we measure
+`code/measure.py`, the same as for the seven, on 1,024 seconds of raw recording around each signal (less if a detector was off)
+and with 100 instead of 500 live points. That is a quick but complete measurement.
+
+## Four checks
+**1. Known answers.** 29 faint mergers with published spins (loudness below 10), measured the same way. In at least 26 of 29
+our middle value has to land in the inner half of LVK's 90% range. If not, we find out why before we look at the 82.
+
+**2. Hidden fakes.** 50 fake mergers with chi_eff from -0.6 to +0.4, with the weights and the loudness of our signals and hidden
+in their recordings (`code/faint/plant.py`). The 90% range has to contain the truth in at least 40 of 50, each answer weighed
+with the assumptions the fakes were drawn from. They also tell us how often an ordinary pair looks backwards to us, and
+how many backwards ones we miss.
+
+**3. Noise.** 40 signals from the same lists that are almost surely noise (LVK's estimate below 5%), each the closest match in
+weight and loudness to one of ours. How many of them look like backwards mergers?
+
+**4. The count.** From 2 and 3 we work out how many of the 82 would look backwards if not one of them were. We show that number
+next to the number we find.
+
+## Who is a suspect
+The same cut that picked the seven: odds of more than 10 to 1 for below zero, and better than even for clearly backwards.
+Every suspect gets the full treatment: 500 live points, the second recipe for the wobble, each detector alone, four bands of
+notes muted one at a time, and the glitch check.
+
+**Is it real at all?** LVK's estimate was made without looking at the spin, and noise likes to look strange. So for every
+suspect we work it out again: LVK's odds, times the share of real mergers that would become suspects (check 2, with LVK's
+crowd), divided by the share of noise signals that do (check 3; if none does, we count half a signal).
+
+## The words we will use
+- **New rebel candidate:** real with at least 90% after that correction, clearly backwards with at least 90% in the full
+  measurement, and no detector and no band of notes turns it around (below 50%).
+- **Lead:** still a suspect after the full measurement, and more likely real than not.
+- Everything else: not enough to say.
+
+We publish the whole table, whatever is in it.
+
+## What else we do with them
+**The bet.** LVK has two crowd models that disagree about backwards pairs between 20 and 45 suns. For every signal in that range
+we ask which model expected it more, counting it as a merger only as much as LVK does. The result goes on the scoreboard, whichever
+side it helps.
+
+---
+## Changes after this point
