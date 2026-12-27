@@ -1,0 +1,17 @@
+{
+ "M": 1.487369182722147,
+ "M_range_over_population_draws": [
+  1.2135534904792615,
+  1.4798230703289752
+ ],
+ "gap_part": 2.1954100271802304,
+ "loudness_part": 0.6774903841686984,
+ "lens_gap_days_5_50_95": [
+  0.0363944019252395,
+  2.0824562662377155,
+  27.541721852108818
+ ],
+ "share_of_lens_pairs_with_second_copy_louder": 0.40375016055078966,
+ "share_of_lens_pairs_with_second_copy_3x_louder": 0.07108252617924064,
+ "events_with_similar_mass": 59
+}

@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-27
+New entries:
+- BH-107: A Sun-like star with a dark partner of about 8 Suns, weighed with photographs going back to 1897 (https://skydex.org/gaia-dr4-5601383548728752128-black-hole-candidate). Rung 3 Survived kill tests.
+- BH-108: A giant star, a hidden hot star and maybe a black hole: Gaia DR4 277802646532785920 (https://skydex.org/gaia-dr4-277802646532785920). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-109: AT 2022czy flares a second time just as its X-rays go out, plus three new flare suspects (https://skydex.org/stars-probably-torn-apart-by-black-holes). Rung 2 Candidate.
+- BH-110: A year-long lensing event of 2019 in Cygnus that may be a lone black hole (Gaia DR4 2059530178157564928) (https://zenodo.org/records/25667987). Rung 2 Candidate.
+- BH-111: Can the rhythm of a quasar predict its future? A test sealed in advance says no (https://doi.org/10.5281/zenodo.25487736). Method test.
+- BH-112: Ansky's X-ray hiccups: do two giant black holes set the beat? (https://arxiv.org/abs/2612.16799). Theory / model. Missed in earlier sweeps.
+- BH-113: 1,555 X-ray suspects for feeding giant black holes in Euclid's first big data release (https://zenodo.org/records/25654869). Rung 2 Candidate.
+- BH-114: 65 little red dots hold still: no big flicker in repeat Webb images (https://skydex.org/jwst-little-red-dots-variability-limit). Method test.
+
+Ladder moves: none. Closest calls:
+- BH-107 enters at rung 3, not 2: old photographs single out a heavy partner, and a second person reached the same limit with positions from different software. This follows the standard used for BH-080 and BH-095. It is not rung 4, because both teams used mostly the same glass plates and no velocity exists.
+- BH-080: the paper in BH-095 describes one of its twelve as a K dwarf in the Galactic plane, which fits this star (1 degree from the plane, computed here). The table of star numbers still could not be opened, so the rung is held.
+- BH-106: the independent author now gives a failed supernova only about 10 to 30% odds. The candidate is weaker but not withdrawn, so it stays at rung 2.
+
+Other edits:
+- BH-095: the official names Gaia BH41 to BH52 added; next_test updated.
+- BH-077: a newer version (v5) noted. BH-106: link now points to the full paper.
+- BH-032, BH-038, BH-073, BH-080, BH-083, BH-088, BH-102: next_test updated with pointers to today's entries or to BH-095.
+
+Limits today: 27 December is a Sunday and arXiv posted no new listing after Friday 25 December, so most news came from Skydex (225 findings and 73 follow-ups added since 26 December 04:30 UTC, filtered by keyword) and Zenodo. Re-checks were not a separate search for all 106 entries. arXiv limited access: only the front part of BH-095's paper could be read, not its tables. The astro-ph.GA page was a stored copy from 23 December and the end of the gr-qc page was not read. TNS and ATel were not checked directly (one web search found nothing new), so BH-022, BH-055, BH-100 and BH-101 have no new class. X was not read directly. Community entries were read as their authors' own write-ups; nothing was recomputed here beyond the sky position of BH-080.
+
+Not added: UY Vol's old outbursts on Harvard plates (a neutron star); three stars feeding hidden companions, most likely white dwarfs or similar (Ludan); 13 dust-hidden quasars in Euclid (Jordan); a fading image of the lensed quasar SDSS J1004+4112; two stars that dimmed or vanished without a black hole claim (Stasiulis); a shorter 2017 lensing event with no black hole claim (Zenodo 25662480); faint LIGO candidates and dark-companion notes whose files are locked (Zenodo 25667750, 25666975).
+
 ## 2026-12-26
 New entries:
 - BH-095: Twelve sleeping black holes on slow orbits of 4.5 to 26 years, eleven of them new (https://arxiv.org/abs/2612.41239). Rung 3 Survived kill tests.
