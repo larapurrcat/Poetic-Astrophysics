@@ -6,8 +6,8 @@ into a few dozen building blocks (singular value decomposition). Slide the block
 together, and you know how well every wave on the wall fits.
 
 Left out on purpose: wobbling orbits, higher notes, and the comparison of arrival times and phases between detectors. So
-this is a yardstick for measuring many mergers in exactly the same way (luck_test.py, oval_test.py), not a replacement
-for measure.py.
+this is a yardstick for measuring many mergers in exactly the same way (false_alarm_test.py, oval_test.py,
+one_at_a_time.py), not a replacement for measure.py.
 
     rec = Recording(RAW_DIR, "GW241110_124123", "HL", {"H": 20, "L": 30})
     wall = Wall(rec, *pairs_like(rec, dict(mchirp=11.35, q=0.5, s1z=-0.3, s2z=-0.3), loudness=10.5, rng=rng))
@@ -151,7 +151,7 @@ class Wall:
             c = h @ self.blocks.conj().T
             missing[a:a + 1000] = 1 - np.linalg.norm(c, axis=1) ** 2
             self.mix[a:a + 1000] = c * size[:, None]
-        self.rank, self.missing = rank, float(missing.max())
+        self.rank, self.lost, self.missing = rank, missing, float(missing.max())      # share of each wave the blocks cannot build
         df = 1 / SECONDS
         self.filters, self.size = [], np.zeros((len(rec.dets), n))
         for d in range(len(rec.dets)):
@@ -162,7 +162,7 @@ class Wall:
 
     def slide(self, cut, d, times, ids=slice(None)):
         """Loudness squared of every wave at every time, in one detector."""
-        z = (self.filters[d] * cut[d]) @ np.exp(2j * np.pi * F[:, None] * (MERGER_AT + times)).astype(np.complex64)
+        z = (self.filters[d] * cut[d]) @ np.exp(2j * np.pi * F[:, None] * (MERGER_AT + times))
         m = self.mix[ids]
         out = np.empty((len(m), len(times)), np.float32)
         for a in range(0, len(m), 4000):

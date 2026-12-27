@@ -58,3 +58,8 @@ one is measured.
 
 ---
 ## Changes after this point
+
+- **27 December 2026, 18:58 UTC. A new name, the same test.** The luck test is now called the *false alarm test*, and its
+  script is `code/false_alarm_test.py`. "Luck" sounded as if we were counting on it. No fake had been measured yet, apart
+  from the few that check the hiding itself: six fakes added to the raw recording before any cleaning score the same as
+  when they are added after it (their edges differ by 0.02 at most).

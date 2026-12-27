@@ -1,4 +1,4 @@
-"""The luck test: how often does an ordinary merger look as backwards as GW241110, just because of noise?
+"""The false alarm test: how often does an ordinary merger look as backwards as GW241110, just because of noise?
 
 We hide 1,000 ordinary mergers (chi_eff of zero or more) in the very recording that holds GW241110, one every four
 seconds, and measure all of them, and GW241110, with the same yardstick (wave_wall.py). They are the hardest ordinary
@@ -8,13 +8,13 @@ and we take the ones on that list that do not spin backwards. Same loudness, sam
 The score, fixed before the first fake was measured (RULES.md): how much better the best backwards wave fits than the
 best ordinary wave, in ln likelihood ("edge"). It does not depend on any starting assumption.
 
-Usage: python luck_test.py RAW_DIR SAMPLES.npz OUT.json FAKES.csv [HOW_MANY] [PART OF_PARTS]
+Usage: python false_alarm_test.py RAW_DIR SAMPLES.npz OUT.json FAKES.csv [HOW_MANY] [PART OF_PARTS]
 SAMPLES.npz comes from measure.py. PART OF_PARTS splits the work, for example "0 4" to "3 4"; "add" puts the parts together:
-       python luck_test.py add OUT.json FAKES.csv PART0.csv PART1.csv ...
+       python false_alarm_test.py add OUT.json FAKES.csv PART0.csv PART1.csv ...
 """
 import csv, json, sys
+from wave_wall import F, Recording, Wall, pairs_like          # before numpy: it limits numpy to one core, which is much faster here
 import numpy as np
-from wave_wall import F, Recording, Wall, component_masses, pairs_like
 
 EVENT, GPS, LOWEST = "GW241110_124123", 1415277701.6666, {"H": 20, "L": 30}
 FIELDS = ["seconds from GW241110", "true chi_eff", "true q", "loudness", "edge", "backwards at all", "clearly backwards", "chi_eff low", "chi_eff middle", "chi_eff high"]
@@ -35,7 +35,7 @@ def total(real, rows):
     n = len(rows)
     k = {s: sum(float(r[s]) >= real[s] for r in rows) for s in ("edge", "backwards at all", "clearly backwards")}
     return {"GW241110": real, "ordinary mergers hidden": n, "as backwards as GW241110": k,
-            "chance of such luck, one merger": round((k["edge"] + 1) / (n + 1), 5)}
+            "chance of a false alarm this strong, one merger": round((k["edge"] + 1) / (n + 1), 5)}
 
 
 def main(raw, samples, out, table, n=1000, part=0, parts=1):
@@ -44,7 +44,7 @@ def main(raw, samples, out, table, n=1000, part=0, parts=1):
     n, part, parts = int(n), int(part), int(parts)
     s = np.load(samples)
     rec = Recording(raw, EVENT, "HL", LOWEST)
-    best = int(np.argmax(s["lnl"]))
+    best = int(np.nanargmax(s["lnl"]))
     ref = dict(mchirp=float(s["mchirp"][best]), q=float(s["q"][best]), s1z=float(s["s1z"][best]), s2z=float(s["s2z"][best]))
     rng = np.random.default_rng(1110)
     wall = Wall(rec, *pairs_like(rec, ref, 10.5, rng, n=9000, width=0.16))
