@@ -82,3 +82,7 @@ one is measured.
   pairs too harshly (we saw that on fake 00), and a net that makes way for a better one now still counts. The three runs that had
   started were stopped unscored, and all 20 start again. That makes five fakes the new ruler was built on: 00, 01, 02, 07 and 10. The score
   without them will stand next to the full one.
+- **28 December 2026, 00:03 UTC. The first practice run, for the record.** The truth was inside our 90% range for 16 of 19 fakes, so the
+  first ruler passes the rule. (Fake 17 was still running. We stopped it, because it could not change the outcome.) We replace the
+  ruler anyway: two of its three misses are the two most backwards fakes, and backwards is what we are after. All scores:
+  `results/checks/practice_first_ruler.json`.
