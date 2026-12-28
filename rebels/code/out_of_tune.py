@@ -54,8 +54,9 @@ def test(raw, run, gps, mchirp, lvk, out, how_many="1500", tunings="12"):
         x = np.exp(lnl - base - (lnl - base).max()).mean(0) * times
         s = M.summary(d["chi_eff"][i], d["q"][i], x)
         return {k: s[k] for k in ("chi_eff 5, 50, 95%", "backwards at all", "clearly backwards", "independent samples")}
-    base = weigh(ours, strain)
-    res = {"samples": n, "ours": look(base[None]), "scatter of our own fits when repeated (ln)": round(float(np.std(base - d["lnl_marginalized"][i])), 3)}
+    base = d["lnl_marginalized"][i]                       # the fits our answer was made with
+    again = weigh(ours, strain)
+    res = {"samples": n, "ours": look(again[None]), "scatter of our own fits when repeated (ln)": round(float(np.std(again - base)), 3)}
     theirs = np.array([highpass_filter(f, lo) / np.sqrt(np.interp(f, *lvk["noise_" + x].T)) for x, lo in zip(dets, low)])
     res["our noise level over LVK's"] = {f"{a}-{b} Hz": {x: round(float(np.median((theirs[k] / ours[k])[(f >= a) & (f < b) & (ours[k] > 0)])), 2)
                                                           for k, x in enumerate(dets) if low[k] <= a} for a, b in zip(BANDS, BANDS[1:])}

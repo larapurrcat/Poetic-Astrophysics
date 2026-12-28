@@ -4,10 +4,10 @@
   clearly_*  it is below -0.1, so well past sideways
 
 A muted-notes run counts only if at least 100 independent samples survive the re-weighting.
-Grades use the harder question, "clearly", and the worst answer among the event's own data, the other waveforms, the
-muted-notes runs and LVK's two crowd models: strong = 90% or more, leaning = better than even, open = worse than even.
-Our own harsh crowd model is listed, not graded. We chose these limits after seeing the numbers. Our own measurements from the raw
-recordings (measure.py, RESULTS_DIR/own) came later. They are listed too, and change no grade.
+Grades use the harder question, "clearly", and the worst answer among LVK's data for the event, our own measurement from the raw
+recordings (measure.py, RESULTS_DIR/own), the other waveforms, the muted-notes runs and LVK's two crowd models: strong = 90% or
+more, leaning = better than even, open = worse than even. Our own harsh crowd model is listed, not graded. We chose these limits
+after seeing LVK's numbers. Our own measurements came later (28 December). They can only lower a grade.
 
 Usage: python scorecard.py RESULTS_DIR OUT.csv
 """
@@ -38,10 +38,10 @@ def main(res, out):
                         f"{ask}_muted_min": min(m), f"{ask}_muted_max": max(m),
                         f"{ask}_lvk_ChiEffMixture": lvk[0], f"{ask}_lvk_GTwoU": lvk[1],
                         f"{ask}_harsh_crowd": middle, f"{ask}_harsh_crowd_lo90": low, f"{ask}_harsh_crowd_hi90": high})
-            worst = min([own] + w + m + lvk)
-            again = os.path.join(res, "own", ev + ".json")
+            worst, again = min([own] + w + m + lvk), os.path.join(res, "own", ev + ".json")
             if os.path.exists(again):
-                row[f"{ask}_our_measurement"] = pc(json.load(open(again))["backwards " + key if key == "at all" else key + " backwards"])
+                ours = row[f"{ask}_our_measurement"] = pc(json.load(open(again))["backwards " + key if key == "at all" else key + " backwards"])
+                worst = min(worst, ours)
         streams = [v for v in glitch[ev].values() if "snr" in v]
         row.update({"n_waveforms": len(models), "n_muted_runs": len(muted), "detectors_checked": len(streams),
                     "smallest_leftover_p": round(min(s["leftover p"] for s in streams), 2),

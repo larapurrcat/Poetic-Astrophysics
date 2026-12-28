@@ -1,0 +1,60 @@
+{
+ "event": "GW241225_082815",
+ "detectors": "HL",
+ "loudest sample nearby (1 = usual noise)": {
+  "H": 4.0,
+  "L": 4.5
+ },
+ "lowest note (Hz)": [
+  20.0,
+  20.0
+ ],
+ "muted": null,
+ "method": "net",
+ "chi_eff 5, 50, 95%": [
+  -0.295,
+  -0.074,
+  0.135
+ ],
+ "q 5, 50, 95%": [
+  0.547,
+  0.78,
+  0.97
+ ],
+ "backwards at all": 0.7145,
+ "clearly backwards": 0.4238,
+ "clearly backwards if q > 0.3": 0.4239,
+ "q < 0.3": 0.0006,
+ "independent samples": 1094,
+ "error of backwards at all, clearly backwards": [
+  0.012,
+  0.0151
+ ],
+ "with the simpler recipe": {
+  "chi_eff 5, 50, 95%": [
+   -0.402,
+   -0.145,
+   0.096
+  ],
+  "q 5, 50, 95%": [
+   0.508,
+   0.68,
+   0.952
+  ],
+  "backwards at all": 0.8088,
+  "clearly backwards": 0.6304,
+  "clearly backwards if q > 0.3": 0.6304,
+  "q < 0.3": 0.0,
+  "independent samples": 21,
+  "error of backwards at all, clearly backwards": [
+   0.0462,
+   0.0827
+  ]
+ },
+ "ln evidence": 141.33,
+ "best fit (ln likelihood)": 183.6,
+ "spins described at (Hz)": 20.0,
+ "waves tried": 29200,
+ "waves the recipe could not follow": 0,
+ "minutes": 23.6
+}
