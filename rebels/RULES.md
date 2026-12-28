@@ -92,3 +92,8 @@ one is measured.
 - **28 December, 01:20 UTC.** A second look at the false alarm test, also an extra. The 1,000 ordinary mergers were measured with a fast yardstick,
   because the full measurement would take weeks. So we take the ten with the largest edges and measure them with the full method
   (`--net 1000`), as we did with GW241110. How many still look as backwards as GW241110 does? The official count stays 3 of 1,000.
+- **28 December, 01:42 UTC. A bang next to fake 17.** The new method could not settle on this fake: after 30,000 tries its answer was worth 4 independent
+  samples, and we ask for 1,000. We looked at the recording and found the reason. Virgo has a bang 0.74 seconds after the moment of the fake, 150 times
+  louder than its usual noise. (The first method got stuck on the same fake.) From now on `measure.py` leaves out a detector that has something more than
+  20 times louder than its usual noise within 2 seconds of the merger, and says so in the result. Fake 17 is measured again without Virgo. We wrote this down before we saw
+  the new answer. The rule changes nothing for the other 19 fakes or for GW241110: the loudest thing next to them is 12 times the usual noise.

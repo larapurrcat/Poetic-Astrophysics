@@ -33,6 +33,7 @@ RECIPE = "SimInspiralWaveformParamsInsertPhenomXPrecVersion"
 LVK, SIMPLE = ((RECIPE, 320),), ((RECIPE, 102),)
 HOPELESS = 12.0                          # samples that fit this much worse (ln likelihood) than the best get a rough answer only
 N_AGAIN = 2000                           # samples that are weighed again with the simpler recipe
+BANG, NEARBY = 20.0, 2.0                 # a detector that has a sample this many times louder than its usual noise within this many seconds is left out
 
 
 def load(raw, event, gps, dets="HLV", fmin="20,20,20", mute=None):
@@ -45,6 +46,13 @@ def load(raw, event, gps, dets="HLV", fmin="20,20,20", mute=None):
         ev.wht_filter[:, (ev.frequencies >= lo) & (ev.frequencies < hi)] = 0
         ev._set_strain(ev.strain)
     return ev, dets, low
+
+
+def quiet_ones(ev, dets):
+    """The detectors without a bang close to the merger, and the loudest sample of each (1 = the usual noise)."""
+    near = np.abs(ev.times - ev.tcoarse) < NEARBY
+    loudest = np.abs(ev.get_whitened_td(ev.strain)[:, near]).max(1)
+    return "".join(d for d, x in zip(dets, loudest) if x < BANG) or dets, {d: round(float(x), 1) for d, x in zip(dets, loudest)}
 
 
 def hide(ev, truth):
@@ -140,6 +148,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     np.random.seed(a.seed)
     ev, dets, low = load(a.raw, a.event, a.gps + a.offset, a.dets, a.fmin, a.mute)
+    quiet, loudest = quiet_ones(ev, dets)
+    if quiet != dets:
+        print("left out because of a bang:", *set(dets) - set(quiet), loudest, flush=True)
+        ev, dets, low = load(a.raw, a.event, a.gps + a.offset, quiet, a.fmin, a.mute)
     truth = json.load(open(a.inject)) if a.inject else None
     loud = hide(ev, truth) if truth else None
     post = set_up(ev, a.mchirp)
@@ -149,7 +161,7 @@ def main():
     chi, q = effective(s).to_numpy(), (s["m2"] / s["m1"]).to_numpy()
     np.savez_compressed(out / "samples.npz", weights=w, weights_simple=simple, chi_eff=chi, q=q,
                         **{k: s[k].to_numpy() for k in s.columns if k != "weights" and s[k].dtype.kind in "fiu"})
-    res = {"event": a.event, "detectors": dets, "lowest note (Hz)": low, "muted": a.mute, **({"method": "net"} if a.net else {"method": "nautilus", "live points": a.live}),
+    res = {"event": a.event, "detectors": dets, "loudest sample nearby (1 = usual noise)": loudest, "lowest note (Hz)": low, "muted": a.mute, **({"method": "net"} if a.net else {"method": "nautilus", "live points": a.live}),
            **summary(chi, q, w), "with the simpler recipe": summary(chi, q, simple),
            "ln evidence": round(evidence, 2), "best fit (ln likelihood)": round(float(s["lnl"].max()), 1),
            "waves tried": tried, "waves the recipe could not follow": gave_up, "minutes": round((time.time() - t0) / 60, 1)}
