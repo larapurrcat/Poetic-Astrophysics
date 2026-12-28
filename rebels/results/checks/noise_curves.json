@@ -1,18 +1,19 @@
 {
  "what": "Our samples weighed again with LVK's noise curves (code/out_of_tune.py). 'ours' is the same subset of samples with our own noise curve, so it can differ a little from results/own. For GW241110 also with random mistunings as large as LVK allows.",
  "GW230723_101834": {
-  "samples": 1500,
+  "samples": 3000,
   "ours": {
    "chi_eff 5, 50, 95%": [
-    -0.385,
-    -0.165,
-    0.049
+    -0.338,
+    -0.132,
+    0.325
    ],
-   "backwards at all": 0.9316,
-   "clearly backwards": 0.7392,
-   "independent samples": 660
+   "backwards at all": 0.7605,
+   "clearly backwards": 0.5922,
+   "independent samples": 575,
+   "chirp mass above 15.95 suns": 0.0808
   },
-  "scatter of our own fits when repeated (ln)": 0.518,
+  "scatter of our own fits when repeated (ln)": 0.488,
   "our noise level over LVK's": {
    "20-30 Hz": {
     "H": 1.11,
@@ -41,13 +42,14 @@
   },
   "with LVK's noise curves": {
    "chi_eff 5, 50, 95%": [
-    -0.351,
-    -0.166,
-    0.038
+    -0.333,
+    -0.141,
+    0.183
    ],
-   "backwards at all": 0.9352,
-   "clearly backwards": 0.7393,
-   "independent samples": 721
+   "backwards at all": 0.8124,
+   "clearly backwards": 0.6285,
+   "independent samples": 927,
+   "chirp mass above 15.95 suns": 0.0446
   }
  },
  "GW240920_073424": {

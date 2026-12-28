@@ -7,9 +7,9 @@ loudness and 1 degree in phase. We take equal-weight samples of our own answer a
     uncertainty of the tuning included.
 
 Usage: python out_of_tune.py fetch URL LVK.npz                       URL: LVK's combined_PEDataRelease file of the event (Zenodo)
-       python out_of_tune.py test RAW_DIR RUN_DIR GPS CHIRP_MASS LVK.npz OUT.json [HOW_MANY [TUNINGS]]
+       python out_of_tune.py test RAW_DIR RUN_DIR GPS CHIRP_MASS LVK.npz OUT.json [HOW_MANY [TUNINGS [ISLAND]]]
 RUN_DIR is what measure.py wrote (the same detectors and lowest notes are used). HOW_MANY samples (1500), TUNINGS mistunings (12, or 0 for the noise
-curves alone).
+curves alone). With ISLAND (suns, as heard on Earth) we also say how much of the answer lies above that chirp mass.
 """
 import json, os, pathlib, sys
 
@@ -26,7 +26,7 @@ def fetch(url, out):
     print({k: v.shape for k, v in got.items()})
 
 
-def test(raw, run, gps, mchirp, lvk, out, how_many="1500", tunings="12"):
+def test(raw, run, gps, mchirp, lvk, out, how_many="1500", tunings="12", island=None):
     import measure as M                                   # before numpy: it limits numpy to one core
     import numpy as np, pandas as pd
     from cogwheel.data import highpass_filter
@@ -53,7 +53,8 @@ def test(raw, run, gps, mchirp, lvk, out, how_many="1500", tunings="12"):
         """lnl: one row per version of the recording. Each row counts by how well it explains the recording."""
         x = np.exp(lnl - base - (lnl - base).max()).mean(0) * times
         s = M.summary(d["chi_eff"][i], d["q"][i], x)
-        return {k: s[k] for k in ("chi_eff 5, 50, 95%", "backwards at all", "clearly backwards", "independent samples")}
+        there = {f"chirp mass above {island} suns": round(float(x[d["mchirp"][i] > float(island)].sum() / x.sum()), 4)} if island else {}
+        return {**{k: s[k] for k in ("chi_eff 5, 50, 95%", "backwards at all", "clearly backwards", "independent samples")}, **there}
     base = d["lnl_marginalized"][i]                       # the fits our answer was made with
     again = weigh(ours, strain)
     res = {"samples": n, "ours": look(again[None]), "scatter of our own fits when repeated (ln)": round(float(np.std(again - base)), 3)}

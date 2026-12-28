@@ -1,0 +1,288 @@
+{
+ "GW230723_101834": {
+  "first": {
+   "chi_eff 5, 50, 95%": [
+    -0.411,
+    -0.167,
+    0.038
+   ],
+   "backwards at all": 0.9359,
+   "clearly backwards": 0.7425,
+   "independent samples": 714,
+   "detectors": "HL",
+   "lowest note (Hz)": [
+    20.0,
+    20.0
+   ]
+  },
+  "second": {
+   "chi_eff 5, 50, 95%": [
+    -0.364,
+    -0.115,
+    0.323
+   ],
+   "backwards at all": 0.7008,
+   "clearly backwards": 0.5485,
+   "independent samples": 108,
+   "detectors": "HL",
+   "lowest note (Hz)": [
+    20.0,
+    20.0
+   ]
+  },
+  "bells": {
+   "chi_eff 5, 50, 95%": [
+    -0.333,
+    -0.131,
+    0.328
+   ],
+   "backwards at all": 0.7547,
+   "clearly backwards": 0.5869,
+   "independent samples": 464,
+   "detectors": "HL",
+   "lowest note (Hz)": [
+    20.0,
+    20.0
+   ]
+  },
+  "middle moved by": 0.036,
+  "clearly backwards moved by": -0.156,
+  "which one counts": "bells"
+ },
+ "GW240920_073424": {
+  "first": {
+   "chi_eff 5, 50, 95%": [
+    -0.278,
+    -0.138,
+    0.049
+   ],
+   "backwards at all": 0.8951,
+   "clearly backwards": 0.646,
+   "independent samples": 969,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  "second": {
+   "chi_eff 5, 50, 95%": [
+    -0.281,
+    -0.129,
+    0.389
+   ],
+   "backwards at all": 0.8308,
+   "clearly backwards": 0.588,
+   "independent samples": 242,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  "bells": {
+   "chi_eff 5, 50, 95%": [
+    -0.284,
+    -0.13,
+    0.061
+   ],
+   "backwards at all": 0.8792,
+   "clearly backwards": 0.6087,
+   "independent samples": 1007,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  "middle moved by": 0.008,
+  "clearly backwards moved by": -0.037,
+  "which one counts": "first"
+ },
+ "GW241110_124123": {
+  "first": {
+   "chi_eff 5, 50, 95%": [
+    -0.509,
+    -0.32,
+    -0.071
+   ],
+   "backwards at all": 0.9888,
+   "clearly backwards": 0.9301,
+   "independent samples": 3113,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    30.0,
+    20.0
+   ]
+  },
+  "second": {
+   "chi_eff 5, 50, 95%": [
+    -0.512,
+    -0.327,
+    -0.079
+   ],
+   "backwards at all": 0.9858,
+   "clearly backwards": 0.94,
+   "independent samples": 1008,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    30.0,
+    20.0
+   ]
+  },
+  "middle moved by": -0.007,
+  "clearly backwards moved by": 0.01,
+  "which one counts": "first"
+ },
+ "GW241127_061008": {
+  "first": {
+   "chi_eff 5, 50, 95%": [
+    -0.355,
+    -0.194,
+    -0.071
+   ],
+   "backwards at all": 0.9936,
+   "clearly backwards": 0.8916,
+   "independent samples": 421,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    30.0,
+    20.0
+   ]
+  },
+  "second": {
+   "chi_eff 5, 50, 95%": [
+    -0.338,
+    -0.179,
+    -0.056
+   ],
+   "backwards at all": 0.9942,
+   "clearly backwards": 0.8577,
+   "independent samples": 886,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    30.0,
+    20.0
+   ]
+  },
+  "middle moved by": 0.015,
+  "clearly backwards moved by": -0.034,
+  "which one counts": "first"
+ },
+ "GW241225_082815": {
+  "first": {
+   "chi_eff 5, 50, 95%": [
+    -0.319,
+    -0.097,
+    0.119
+   ],
+   "backwards at all": 0.7678,
+   "clearly backwards": 0.4826,
+   "independent samples": 792,
+   "detectors": "HL",
+   "lowest note (Hz)": [
+    20.0,
+    20.0
+   ]
+  },
+  "second": {
+   "chi_eff 5, 50, 95%": [
+    -0.347,
+    -0.104,
+    0.105
+   ],
+   "backwards at all": 0.7936,
+   "clearly backwards": 0.51,
+   "independent samples": 1012,
+   "detectors": "HL",
+   "lowest note (Hz)": [
+    20.0,
+    20.0
+   ]
+  },
+  "middle moved by": -0.007,
+  "clearly backwards moved by": 0.027,
+  "which one counts": "first"
+ },
+ "GW250813_021200": {
+  "first": {
+   "chi_eff 5, 50, 95%": [
+    -0.341,
+    -0.188,
+    -0.049
+   ],
+   "backwards at all": 0.9901,
+   "clearly backwards": 0.8432,
+   "independent samples": 951,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  "second": {
+   "chi_eff 5, 50, 95%": [
+    -0.344,
+    -0.19,
+    -0.049
+   ],
+   "backwards at all": 0.9908,
+   "clearly backwards": 0.8692,
+   "independent samples": 1040,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  "middle moved by": -0.002,
+  "clearly backwards moved by": 0.026,
+  "which one counts": "first"
+ },
+ "GW250818_020858": {
+  "first": {
+   "chi_eff 5, 50, 95%": [
+    -0.354,
+    -0.184,
+    -0.005
+   ],
+   "backwards at all": 0.958,
+   "clearly backwards": 0.774,
+   "independent samples": 1134,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  "second": {
+   "chi_eff 5, 50, 95%": [
+    -0.354,
+    -0.19,
+    0.009
+   ],
+   "backwards at all": 0.9318,
+   "clearly backwards": 0.7473,
+   "independent samples": 322,
+   "detectors": "HLV",
+   "lowest note (Hz)": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  "middle moved by": -0.006,
+  "clearly backwards moved by": -0.027,
+  "which one counts": "first"
+ }
+}

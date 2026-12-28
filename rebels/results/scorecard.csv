@@ -1,7 +1,7 @@
 event,m1_suns,m2_suns,at_all_own_data,at_all_waveforms_min,at_all_waveforms_max,at_all_muted_min,at_all_muted_max,at_all_lvk_ChiEffMixture,at_all_lvk_GTwoU,at_all_harsh_crowd,at_all_harsh_crowd_lo90,at_all_harsh_crowd_hi90,at_all_our_measurement,clearly_own_data,clearly_waveforms_min,clearly_waveforms_max,clearly_muted_min,clearly_muted_max,clearly_lvk_ChiEffMixture,clearly_lvk_GTwoU,clearly_harsh_crowd,clearly_harsh_crowd_lo90,clearly_harsh_crowd_hi90,clearly_our_measurement,n_waveforms,n_muted_runs,detectors_checked,smallest_leftover_p,largest_chi2,worst_clearly,grade
 GW241110_124123,16,8,99.5,98.8,99.5,97.9,97.9,98.6,98.6,94.9,79.0,98.4,98.9,96.1,93.5,96.2,91.1,91.1,93.7,92.2,91.5,76.2,94.9,93.0,3,1,3,0.9,1.21,91.1,strong
 GW241225_082815,59,36,96.1,89.2,96.1,95.3,95.7,96.1,95.0,80.6,42.6,93.2,76.8,83.9,65.2,83.9,81.3,85.6,86.8,83.0,70.2,37.1,81.2,48.3,4,2,2,0.56,1.61,48.3,open
-GW230723_101834,17,11,94.6,92.8,94.6,90.2,91.5,87.8,88.4,64.9,28.3,85.4,93.6,77.9,72.1,77.9,69.3,70.9,65.2,64.6,53.3,23.2,70.1,74.2,3,3,2,0.23,1.47,64.6,leaning
+GW230723_101834,17,11,94.6,92.8,94.6,90.2,91.5,87.8,88.4,64.9,28.3,85.4,75.5,77.9,72.1,77.9,69.3,70.9,65.2,64.6,53.3,23.2,70.1,58.7,3,3,2,0.23,1.47,58.7,leaning
 GW241127_061008,58,26,93.4,88.8,99.7,98.4,98.4,94.4,92.6,67.3,26.4,87.9,99.4,64.5,59.9,92.2,80.6,80.6,71.4,68.0,46.1,18.0,60.1,89.2,4,1,3,0.11,1.47,59.9,leaning
 GW250818_020858,19,9,93.0,92.0,94.4,83.6,92.1,81.5,84.7,57.1,21.9,80.8,95.8,72.4,70.2,77.1,50.7,71.2,51.4,52.2,44.4,17.0,62.8,77.4,4,3,3,0.05,1.29,50.7,leaning
 GW250813_021200,34,29,99.1,98.5,99.5,96.5,99.0,90.5,97.2,29.1,3.1,64.9,99.0,82.6,80.2,90.3,72.7,86.4,20.7,49.6,24.1,2.6,53.7,84.3,5,3,3,0.1,1.32,20.7,open
