@@ -61,3 +61,6 @@ to learn what a bigger search would take.
   the shifted noise of the other one, up to 108 times. Our four days should hold two or three mergers, so the loudest one could hide the others. **What changes:** the loudest candidate is judged with everything left in.
   If it counts as a find, the second around it is taken out of the chance pairs, and then the next one is judged. PyCBC, one of LVK's searches, does the same. The list of candidates itself does not change: on the test recording it is
   the same to the last digit.
+- **28 December 2026, 13:37 UTC. The search has run, and our list is empty.** 115 recordings, 3.93 days of listening with both detectors, and 425 days of shifted time to learn what noise can do. No find and no maybe. The loudest candidate reaches a
+  clean loudness of 8.03 (21 June 2025, 02:40:17 UTC), and noise alone makes one like it every two and a half days. The 50 loudest candidates are in `results/search/our_list.csv`, as they came out. We save this list before we open any of LVK's. The
+  200 hidden mergers are being searched for right now.
