@@ -1,4 +1,4 @@
-"""Figure: the one suspect among the half-heard signals next to a real merger that is just as heavy and just as faint.
+"""Figure: GW240408, the half-heard signal that nearly fooled us, next to a real merger that is just as heavy and just as faint.
 Usage: python plot_lookalike.py OUT.png RAW_DIR=EVENT=GPS=RUN_DIR RAW_DIR=EVENT=GPS=RUN_DIR      (the real merger first)
 With OUT.json in place of OUT.png it saves the curves, which skydex/images/witness.html draws for the Skydex entry.
 RUN_DIR is the folder measure.py wrote. Each panel is one detector: the recording with every note divided by its usual loudness, cut
@@ -18,7 +18,7 @@ NOTES = butter(4, [20, 300], "bandpass", fs=F.G.FS, output="sos")
 
 curves = []
 fig, axes = plt.subplots(2, 2, figsize=(9.2, 5.2), dpi=200, sharex=True, sharey=True)
-for row, (job, what) in enumerate(zip(sys.argv[2:4], ("A real merger", "The lookalike"))):
+for row, (job, what) in enumerate(zip(sys.argv[2:4], ("A real merger", "Nearly fooled us"))):
     raw, event, gps, run = job.split("=")
     p, folder = F.fit(run, float(gps)), os.path.join(raw, event)
     F.G.best_sample, F.G.template = (lambda *_: p), F.template

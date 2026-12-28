@@ -8,7 +8,7 @@
 |---|---|
 | Download LVK's samples and settings (Zenodo) and the raw strain (gwosc.org) | `list_zenodo_files.py`, `fetch_samples.py`, `pe_config.py`, `fetch_strain.py` |
 | Give each of the 297 mergers its chance to spin backwards, and pick the seven | `census.py` |
-| Measure a merger's spins ourselves from raw strain | `measure.py`, `rounds.py`, `distances.py` (LVK's assumption about distance), `quick_table.py` (speed only), `split_waves.c` (LVK's exact waves in half the time), `pool.py` (joins runs) |
+| Measure a merger's spins ourselves from raw strain | `measure.py`, `rounds.py`, `distances.py` (LVK's assumption about distance), `quick_table.py` (speed only), `split_waves.c` (LVK's exact waves in half the time), `pool.py` (joins runs), `second_look.py` (two measurements of the same merger: which one counts?) |
 | Check the measuring program itself | `shortcut_check.py` (its quick calculation against the slow, exact one), `two_stories.py` (a puzzle with a known answer for `rounds.py`), `reference_flip.py` and `reference_note.py` (two traps with heavy pairs) |
 | Practice run: 20 fakes with known spins | `practice.py`, `fair.py` |
 | False alarm test: 1,000 ordinary mergers in the same recording | `false_alarm_test.py`, `wave_wall.py` |
@@ -22,7 +22,11 @@
 
 **Good to know**
 
-- `RULES.md` and `FAINT_RULES.md` were written and pushed before the tests ran. Every later change is dated there, with the reason. Five matter most. Our first way of measuring (nautilus with quick settings) gave answers that were too narrow, and `rounds.py` replaced it. We first described the spins of heavy pairs at a moment when they have all but merged. We let the universe stand still where LVK lets it expand, which pushed far mergers a little forwards. We once threw away the detector that heard a merger best. And the one wave that our program compares everything with turned over for some heavy pairs, which made the only suspect among the half-heard signals look more backwards than it is. The practice run caught the first, the mergers with published answers the next three, and comparing the quick calculation with the slow, exact one the last (`shortcut_check.py`).
+- `RULES.md` and `FAINT_RULES.md` were written and pushed before the tests ran. Every later change is dated there, with the reason. These faults of our own mattered most:
+  - Our first way of measuring (nautilus with quick settings) gave answers that were too narrow. `rounds.py` replaced it. The practice run caught it.
+  - We described the spins of heavy pairs at a moment when they have all but merged, we let the universe stand still where LVK lets it expand, and once we threw away the detector that heard a merger best. The mergers with published answers caught all three.
+  - The one wave that our program compares everything with turned over for some heavy pairs. The first version of `rounds.py` could miss a part of the answer for short, heavy signals. And our window for the moment of the merger was too narrow for the heaviest. Because of these three, two of the half-heard signals (GW240408 and GW240527) looked like rebels at first, and they are none. None of the three touches the seven. Repeating a close call and comparing the quick calculation with the slow, exact one (`shortcut_check.py`) caught them.
+- `rounds.py` is the second version of our sampler. Heavy half-heard signals come from it. The practice run, the attacks on GW241110 and the light half-heard signals come from the first, which is in the history of the repository. The seven were measured with both (`second_look.py`).
 - The grades (strong, leaning, open) were chosen after we had seen the numbers. `scorecard.py` says how they work.
 - LVK's starting assumptions expect small spins and pull every answer towards zero. We use the same ones. The practice fakes are therefore scored with the spins they were really drawn from (`fair.py`).
 - The larger arrays and the full history are in the repository linked from the entry.

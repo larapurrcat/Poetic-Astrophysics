@@ -1,6 +1,6 @@
 {
  "fakes": 50,
- "truth inside the 90% range": 43,
+ "truth inside the 90% range": 45,
  "rule": "at least 40 of 50",
  "suspects among fakes with chi_eff of 0 or more": [
   0,
@@ -22,19 +22,19 @@
    "true m1": 120.2,
    "loudness": 7.72,
    "chi_eff": [
-    -0.302,
-    0.079,
-    0.496
+    -0.365,
+    0.023,
+    0.478
    ],
-   "backwards": 0.3681,
-   "clearly": 0.2158,
+   "backwards": 0.4504,
+   "clearly": 0.2669,
    "suspect": false,
    "fair": [
-    -0.464,
-    -0.037,
-    0.356
+    -0.609,
+    -0.194,
+    0.278
    ],
-   "share below the truth": 0.0
+   "share below the truth": 0.081
   },
   {
    "fake": "01",
@@ -274,19 +274,19 @@
    "true m1": 55.4,
    "loudness": 7.68,
    "chi_eff": [
-    -0.498,
-    -0.013,
-    0.408
+    -0.52,
+    -0.017,
+    0.463
    ],
-   "backwards": 0.5263,
-   "clearly": 0.337,
+   "backwards": 0.548,
+   "clearly": 0.3404,
    "suspect": false,
    "fair": [
-    -0.541,
-    -0.392,
-    0.192
+    -0.487,
+    -0.353,
+    0.342
    ],
-   "share below the truth": 0.652
+   "share below the truth": 0.273
   },
   {
    "fake": "13",
@@ -589,19 +589,19 @@
    "true m1": 39.7,
    "loudness": 8.44,
    "chi_eff": [
-    -0.406,
-    0.06,
-    0.532
+    -0.391,
+    0.045,
+    0.509
    ],
-   "backwards": 0.3601,
-   "clearly": 0.2505,
+   "backwards": 0.4158,
+   "clearly": 0.3038,
    "suspect": false,
    "fair": [
-    -0.544,
-    -0.215,
-    0.37
+    -0.548,
+    -0.294,
+    0.385
    ],
-   "share below the truth": 0.613
+   "share below the truth": 0.629
   },
   {
    "fake": "28",
@@ -947,18 +947,18 @@
    "loudness": 7.78,
    "chi_eff": [
     -0.094,
-    0.078,
-    0.584
+    0.23,
+    0.537
    ],
-   "backwards": 0.3337,
-   "clearly": 0.0416,
+   "backwards": 0.1343,
+   "clearly": 0.0429,
    "suspect": false,
    "fair": [
-    -0.437,
-    -0.011,
-    0.294
+    -0.506,
+    0.139,
+    0.392
    ],
-   "share below the truth": 0.951
+   "share below the truth": 0.752
   },
   {
    "fake": "45",

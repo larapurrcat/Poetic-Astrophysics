@@ -31,7 +31,7 @@ async function draw() {
   text(40, 96, "Two witnesses", 68, {class: "group"});
   line(610, 66, 662, 66, RECORDED); text(678, 80, "what the detector recorded", 40);
   line(1130, 66, 1182, 66, MERGER); text(1198, 80, "the best-fitting merger", 40);
-  const rows = [["a real merger", "known_merger"], ["the lookalike", "suspect"]];
+  const rows = [["a real merger", "known_merger"], ["nearly fooled us", "lookalike"]];
   rows.forEach(([name, kind], r) => {
     const top = [150, 530][r], zero = [350, 800][r];
     line(40, top - 14, 1560, top - 14, {stroke: "#5a5a5a", "stroke-width": 2});
@@ -46,8 +46,9 @@ async function draw() {
     const event = curves[2 * r].event, factor = tests[kind][event]["the case gets stronger by a factor of"], up = factor > 1;
     text(MIDDLE, top + 38, event.slice(0, 8), 46, MID); text(MIDDLE, top + 82, name, 40, {...MID, ...SOFT});
     text(MIDDLE, zero - 58 + 20 * r, "the case for a merger gets", 36, {...MID, ...SOFT});
-    text(MIDDLE, zero + 34 + 20 * r, up ? Math.round(factor / 1e6) + " million" : Math.round(1 / factor) + " times", 92, MID);
-    text(MIDDLE, zero + 88 + 20 * r, (up ? "times stronger" : "weaker") + " with both", 40, {...MID, ...SOFT}); text(MIDDLE, zero + 132 + 20 * r, "detectors than with one", 40, {...MID, ...SOFT});
+    const [big, ...small] = up ? [Math.round(factor / 1e6) + " million", "times stronger with both", "detectors than with one"] : ["no stronger", "with both detectors", "than with one"];
+    text(MIDDLE, zero + 34 + 20 * r, big, up ? 92 : 86, MID);
+    small.forEach((words, i) => text(MIDDLE, zero + 88 + 44 * i + 20 * r, words, 40, {...MID, ...SOFT}));
   });
   const y = 966, tenth = 0.1 / (TO - FROM) * WIDE;
   line(40, y - 12, 40 + tenth, y - 12); text(40 + tenth + 16, y, "a tenth of a second", 36, SOFT);
