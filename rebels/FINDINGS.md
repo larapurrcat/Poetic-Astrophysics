@@ -134,6 +134,9 @@ One mass range does stand out. Between 12 and 20 suns we see three rebels where 
 possible range). It leans on GW241110: without it, two against 0.27.
 
 ## 5. The half-heard signals
+**This section is being measured again (28 December 2026, 13:00 UTC).** Our way of looking for good fits missed a part of the answer for some heavy signals. With a better one GW240408_081753 comes out 76% backwards instead of 99%, so it no longer passes our cut.
+The numbers below are the first ones. The new ones replace them when all are in, whatever they say ([rules](FAINT_RULES.md), last entry).
+
 LVK's search programs also keep lists of signals that are too weak to count as detections. 82 of those from 2024 and 2025 are, by LVK's own estimate, more likely two
 black holes than noise, and LVK has published no spins for them. We measured all 82 the same way as the seven ([rules](FAINT_RULES.md), [table](results/faint/faint.csv)).
 If LVK's estimates are right, about 57 are real mergers and 25 are noise.
