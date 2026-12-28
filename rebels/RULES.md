@@ -97,3 +97,6 @@ one is measured.
   louder than its usual noise. (The first method got stuck on the same fake.) From now on `measure.py` leaves out a detector that has something more than
   20 times louder than its usual noise within 2 seconds of the merger, and says so in the result. Fake 17 is measured again without Virgo. We wrote this down before we saw
   the new answer. The rule changes nothing for the other 19 fakes or for GW241110: the loudest thing next to them is 12 times the usual noise.
+- **28 December, 02:06 UTC. The second practice run, for the record: 18 of 20.** The rule was 16. Without the five fakes that we built the method on it is
+  15 of 15. The two misses are fake 00, the one at the very edge (true chi_eff -0.56, our range ends at -0.55), and fake 07. Of the four fakes that spin
+  most backwards, the first method caught two and this one catches three. All scores: `results/checks/practice_second_ruler.json`. So our own measurements count.
