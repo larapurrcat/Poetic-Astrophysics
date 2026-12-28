@@ -1,0 +1,340 @@
+{
+ "what": "Our samples weighed again with LVK's noise curves (code/out_of_tune.py). 'ours' is the same subset of samples with our own noise curve, so it can differ a little from results/own. For GW241110 also with random mistunings as large as LVK allows.",
+ "GW230723_101834": {
+  "samples": 1500,
+  "ours": {
+   "chi_eff 5, 50, 95%": [
+    -0.373,
+    -0.162,
+    -0.001
+   ],
+   "backwards at all": 0.9502,
+   "clearly backwards": 0.7392,
+   "independent samples": 914
+  },
+  "scatter of our own fits when repeated (ln)": 0.496,
+  "our noise level over LVK's": {
+   "20-30 Hz": {
+    "H": 1.11,
+    "L": 0.89
+   },
+   "30-40 Hz": {
+    "H": 0.96,
+    "L": 0.96
+   },
+   "40-60 Hz": {
+    "H": 0.96,
+    "L": 0.95
+   },
+   "60-100 Hz": {
+    "H": 0.96,
+    "L": 1.0
+   },
+   "100-200 Hz": {
+    "H": 1.02,
+    "L": 1.01
+   },
+   "200-400 Hz": {
+    "H": 1.01,
+    "L": 1.0
+   }
+  },
+  "with LVK's noise curves": {
+   "chi_eff 5, 50, 95%": [
+    -0.335,
+    -0.159,
+    0.023
+   ],
+   "backwards at all": 0.9398,
+   "clearly backwards": 0.7258,
+   "independent samples": 813
+  }
+ },
+ "GW240920_073424": {
+  "samples": 1500,
+  "ours": {
+   "chi_eff 5, 50, 95%": [
+    -0.283,
+    -0.138,
+    0.049
+   ],
+   "backwards at all": 0.8976,
+   "clearly backwards": 0.6489,
+   "independent samples": 788
+  },
+  "scatter of our own fits when repeated (ln)": 0.137,
+  "our noise level over LVK's": {
+   "20-30 Hz": {
+    "H": 0.97,
+    "L": 0.85,
+    "V": 1.16
+   },
+   "30-40 Hz": {
+    "H": 0.93,
+    "L": 0.94,
+    "V": 0.84
+   },
+   "40-60 Hz": {
+    "H": 1.04,
+    "L": 0.96,
+    "V": 0.96
+   },
+   "60-100 Hz": {
+    "H": 1.07,
+    "L": 0.96,
+    "V": 0.95
+   },
+   "100-200 Hz": {
+    "H": 0.97,
+    "L": 0.96,
+    "V": 0.94
+   },
+   "200-400 Hz": {
+    "H": 0.98,
+    "L": 0.99,
+    "V": 0.96
+   }
+  },
+  "with LVK's noise curves": {
+   "chi_eff 5, 50, 95%": [
+    -0.269,
+    -0.102,
+    0.109
+   ],
+   "backwards at all": 0.7766,
+   "clearly backwards": 0.5062,
+   "independent samples": 210
+  }
+ },
+ "GW241110_124123": {
+  "samples": 1500,
+  "ours": {
+   "chi_eff 5, 50, 95%": [
+    -0.509,
+    -0.328,
+    -0.083
+   ],
+   "backwards at all": 0.99,
+   "clearly backwards": 0.9391,
+   "independent samples": 1299
+  },
+  "scatter of our own fits when repeated (ln)": 0.119,
+  "our noise level over LVK's": {
+   "20-30 Hz": {
+    "H": 1.01,
+    "V": 0.92
+   },
+   "30-40 Hz": {
+    "H": 1.0,
+    "L": 1.01,
+    "V": 0.95
+   },
+   "40-60 Hz": {
+    "H": 0.98,
+    "L": 0.98,
+    "V": 0.86
+   },
+   "60-100 Hz": {
+    "H": 1.0,
+    "L": 1.0,
+    "V": 0.98
+   },
+   "100-200 Hz": {
+    "H": 0.98,
+    "L": 1.0,
+    "V": 1.0
+   },
+   "200-400 Hz": {
+    "H": 0.98,
+    "L": 1.01,
+    "V": 0.96
+   }
+  },
+  "with LVK's noise curves": {
+   "chi_eff 5, 50, 95%": [
+    -0.498,
+    -0.323,
+    -0.084
+   ],
+   "backwards at all": 0.9902,
+   "clearly backwards": 0.9429,
+   "independent samples": 944
+  },
+  "with the tuning uncertainty": {
+   "chi_eff 5, 50, 95%": [
+    -0.509,
+    -0.328,
+    -0.083
+   ],
+   "backwards at all": 0.9904,
+   "clearly backwards": 0.9402,
+   "independent samples": 1293
+  },
+  "range of the single mistunings, backwards at all": [
+   0.9898,
+   0.991
+  ]
+ },
+ "GW241225_082815": {
+  "samples": 1500,
+  "ours": {
+   "chi_eff 5, 50, 95%": [
+    -0.3,
+    -0.076,
+    0.129
+   ],
+   "backwards at all": 0.734,
+   "clearly backwards": 0.4261,
+   "independent samples": 709
+  },
+  "scatter of our own fits when repeated (ln)": 0.169,
+  "our noise level over LVK's": {
+   "20-30 Hz": {
+    "H": 0.65,
+    "L": 0.94
+   },
+   "30-40 Hz": {
+    "H": 0.66,
+    "L": 0.85
+   },
+   "40-60 Hz": {
+    "H": 0.93,
+    "L": 0.89
+   },
+   "60-100 Hz": {
+    "H": 0.9,
+    "L": 0.94
+   },
+   "100-200 Hz": {
+    "H": 0.99,
+    "L": 1.04
+   },
+   "200-400 Hz": {
+    "H": 0.99,
+    "L": 1.0
+   }
+  },
+  "with LVK's noise curves": {
+   "chi_eff 5, 50, 95%": [
+    -0.343,
+    -0.136,
+    0.066
+   ],
+   "backwards at all": 0.8688,
+   "clearly backwards": 0.6188,
+   "independent samples": 480
+  }
+ },
+ "GW250813_021200": {
+  "samples": 1500,
+  "ours": {
+   "chi_eff 5, 50, 95%": [
+    -0.338,
+    -0.187,
+    -0.049
+   ],
+   "backwards at all": 0.9893,
+   "clearly backwards": 0.8363,
+   "independent samples": 784
+  },
+  "scatter of our own fits when repeated (ln)": 0.131,
+  "our noise level over LVK's": {
+   "20-30 Hz": {
+    "H": 1.01,
+    "L": 0.99,
+    "V": 1.04
+   },
+   "30-40 Hz": {
+    "H": 0.81,
+    "L": 0.9,
+    "V": 0.87
+   },
+   "40-60 Hz": {
+    "H": 0.92,
+    "L": 0.97,
+    "V": 0.97
+   },
+   "60-100 Hz": {
+    "H": 1.01,
+    "L": 0.97,
+    "V": 0.98
+   },
+   "100-200 Hz": {
+    "H": 1.0,
+    "L": 0.96,
+    "V": 1.06
+   },
+   "200-400 Hz": {
+    "H": 0.98,
+    "L": 1.01,
+    "V": 1.01
+   }
+  },
+  "with LVK's noise curves": {
+   "chi_eff 5, 50, 95%": [
+    -0.33,
+    -0.181,
+    -0.048
+   ],
+   "backwards at all": 0.9888,
+   "clearly backwards": 0.8224,
+   "independent samples": 442
+  }
+ },
+ "GW250818_020858": {
+  "samples": 1500,
+  "ours": {
+   "chi_eff 5, 50, 95%": [
+    -0.346,
+    -0.181,
+    -0.004
+   ],
+   "backwards at all": 0.9548,
+   "clearly backwards": 0.769,
+   "independent samples": 859
+  },
+  "scatter of our own fits when repeated (ln)": 0.105,
+  "our noise level over LVK's": {
+   "20-30 Hz": {
+    "H": 0.85,
+    "L": 1.09,
+    "V": 1.13
+   },
+   "30-40 Hz": {
+    "H": 0.93,
+    "L": 1.02,
+    "V": 0.84
+   },
+   "40-60 Hz": {
+    "H": 0.98,
+    "L": 1.0,
+    "V": 0.95
+   },
+   "60-100 Hz": {
+    "H": 0.95,
+    "L": 0.97,
+    "V": 0.97
+   },
+   "100-200 Hz": {
+    "H": 0.97,
+    "L": 0.98,
+    "V": 1.0
+   },
+   "200-400 Hz": {
+    "H": 1.0,
+    "L": 0.98,
+    "V": 1.0
+   }
+  },
+  "with LVK's noise curves": {
+   "chi_eff 5, 50, 95%": [
+    -0.356,
+    -0.176,
+    0.002
+   ],
+   "backwards at all": 0.9409,
+   "clearly backwards": 0.7442,
+   "independent samples": 705
+  }
+ }
+}
