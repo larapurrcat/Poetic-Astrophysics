@@ -82,3 +82,11 @@ side it helps.
 - **28 December 2026, 02:26 UTC. Heavy pairs are described at 20 Hz.** Our program described the spins of heavy pairs at a moment when they have all but merged
   (the whole story is in [RULES.md](RULES.md), 02:26 UTC). From now on every pair above a chirp mass of 16 suns is described at 20 Hz, as LVK does. The 50 fakes are drawn
   again with that note before any of them is measured, and five of the 29 known mergers are measured again. None of the 82 had been measured.
+- **28 December 2026, 04:04 UTC. Recordings that break off soon after a merger.** Of the first 19 known mergers, 18 landed where they should. One was far off: GW240507_041632, with
+  chi_eff +0.33 (-0.08 to +0.70) where LVK says 0.00 (-0.25 to +0.19). The reason was a rule of our own. `recordings.py` left a detector out if it had less than 33 s
+  of recording after the merger, and Livingston, the detector that heard this one best, went off 19.6 s after it. So we had measured without our best ear. A merger is
+  over in less than a second, so 33 s was far too strict. **What changes:** 17 s are enough from now on, and 9 s with a shorter noise filter (`measure.py --filter 16`).
+  **Whom it concerns:** GW240507_041632, which is measured again with all three detectors, and one of the 82, GW240908_174149 (Livingston went off 13.8 s after it), which
+  had not been measured. In a third case, the known merger GW250319_062536, Hanford went off 1.5 s after the merger. That is too close for us: we measure it
+  without Hanford and count it as it comes out. We went looking because an answer differed from LVK's, so whatever GW240507_041632 says now is what counts. The
+  first answer stays on record in `results/checks/first_try_without_livingston.json`.

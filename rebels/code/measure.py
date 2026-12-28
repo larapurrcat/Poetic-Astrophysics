@@ -11,7 +11,7 @@ with a second, simpler recipe (102), to see whether the answer depends on the ch
 Practice run (--inject): hides a computed wave with a known answer in the same recording, OFFSET seconds away from the
 real event, and measures that instead. The program is not told the answer.
 
-Usage: python measure.py RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR [--fmin H,L,V] [--dets HLV] [--mute LOW,HIGH] [--live N]
+Usage: python measure.py RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR [--fmin H,L,V] [--dets HLV] [--mute LOW,HIGH] [--filter 16] [--live N]
                          [--strict] [--net ENOUGH [--most N]] [--inject TRUTH.json --offset SECONDS] [--seed N]
 --net uses our second method (rounds.py) in place of nautilus and stops when the answer is worth ENOUGH independent samples.
 RAW_DIR/EVENT holds H_EVENT.hdf5, L_EVENT.hdf5 and, if Virgo was on, V_EVENT.hdf5 (cogwheel's data.download_timeseries).
@@ -50,11 +50,11 @@ def one_note_lower(f, par, approximant, modes, lal_dic=None):
 waveform.APPROXIMANTS["IMRPhenomXPHM"] = waveform.APPROXIMANTS["IMRPhenomXPHM"]._replace(hplus_hcross_by_mode_func=one_note_lower)
 
 
-def load(raw, event, gps, dets="HLV", fmin="20,20,20", mute=None):
+def load(raw, event, gps, dets="HLV", fmin="20,20,20", mute=None, whiten=32):
     files = [f for f in sorted(pathlib.Path(raw, event).glob(f"?_{event}.hdf5")) if f.name[0] in dets]
     dets = "".join(f.name[0] for f in files)
     low = [dict(zip("HLV", map(float, fmin.split(","))))[d] for d in dets]
-    ev = data.EventData.from_timeseries(files, event, dets, gps, t_before=16, t_after=16, fmin=low, fmax=1024.0)
+    ev = data.EventData.from_timeseries(files, event, dets, gps, t_before=32 - whiten / 2, t_after=32 - whiten / 2, wht_filter_duration=whiten, fmin=low, fmax=1024.0)
     if mute:
         lo, hi = map(float, mute.split(","))
         ev.wht_filter[:, (ev.frequencies >= lo) & (ev.frequencies < hi)] = 0
@@ -157,17 +157,18 @@ def main():
         a.add_argument(name, type=float if name in ("gps", "mchirp") else str)
     a.add_argument("--fmin", default="20,20,20"); a.add_argument("--dets", default="HLV"); a.add_argument("--mute")
     a.add_argument("--live", type=int, default=500); a.add_argument("--strict", action="store_true")
+    a.add_argument("--filter", type=int, default=32)      # seconds. If a detector goes off soon after the merger, its recording is faded out over half of this
     a.add_argument("--net", type=int, default=0); a.add_argument("--most", type=int, default=30000)
     a.add_argument("--inject"); a.add_argument("--offset", type=float, default=0.0); a.add_argument("--seed", type=int, default=1)
     a = a.parse_args()
     out, t0 = pathlib.Path(a.out), time.time()
     out.mkdir(parents=True, exist_ok=True)
     np.random.seed(a.seed)
-    ev, dets, low = load(a.raw, a.event, a.gps + a.offset, a.dets, a.fmin, a.mute)
+    ev, dets, low = load(a.raw, a.event, a.gps + a.offset, a.dets, a.fmin, a.mute, a.filter)
     quiet, loudest = quiet_ones(ev, dets)
     if quiet != dets:
         print("left out because of a bang:", *set(dets) - set(quiet), loudest, flush=True)
-        ev, dets, low = load(a.raw, a.event, a.gps + a.offset, quiet, a.fmin, a.mute)
+        ev, dets, low = load(a.raw, a.event, a.gps + a.offset, quiet, a.fmin, a.mute, a.filter)
     truth = json.load(open(a.inject)) if a.inject else None
     loud = hide(ev, truth) if truth else None
     post = set_up(ev, a.mchirp)

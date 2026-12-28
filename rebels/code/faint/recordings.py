@@ -11,7 +11,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 import gwpy.timeseries, h5py, numpy as np, requests
 
 HALF, RATE, FILE, BLOCK = 512, 4096, 4096, 2**16
-AROUND, SHORTEST = 33, 120                                 # seconds we need on both sides of the signal, and in all
+BEFORE, AFTER, SHORTEST = 33, 9, 120                       # seconds we need before and after the merger, and in all. Below 17 s after it, measure.py needs --filter 16
 URL = "https://gwosc.org/archive/data/{run}_4KHZ_R1/{folder}/{site}-{det}_GWOSC_{run}_4KHZ_R1-{start}-4096.hdf5"
 
 
@@ -94,7 +94,7 @@ def fetch(job):
         return f"{name} {det}: {e!r}"[:200]
     now, bad = int((gps - start) * RATE), np.flatnonzero(~np.isfinite(x))
     a, b = bad[bad <= now].max(initial=-1) + 1, bad[bad >= now].min(initial=len(x))
-    if min(now - a, b - now) < AROUND * RATE or b - a < SHORTEST * RATE:
+    if now - a < BEFORE * RATE or b - now < AFTER * RATE or b - a < SHORTEST * RATE:
         open(path + ".off", "w").close()
         return f"{name} {det}: off"
     gwpy.timeseries.TimeSeries(x[a:b], t0=start + a / RATE, sample_rate=RATE, name=det).write(path + ".tmp.hdf5", format="hdf5", path="strain", overwrite=True)
