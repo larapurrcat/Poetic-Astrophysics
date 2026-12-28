@@ -112,7 +112,13 @@ side it helps.
   Those are exactly LVK's waves, and they take half the time.
   **Whom it concerns:** the 12 known mergers above 140 suns and the four such fakes among the 18 measured so far. All 16 are measured again and count as they come out. The old answers stay on record in
   `results/checks/heavy_old_waves.json`. None of the 82 has been measured.
-- **28 December 2026, 06:16 UTC. The 50 fakes: passed.** 43 of 50 (the rule was at least 40, and a perfect method gets 45 on average). One repair in the score: fake 43 has a single sample at +0.97, far outside the
+- **28 December 2026, 06:14 UTC. The 50 fakes: passed.** 43 of 50 (the rule was at least 40, and a perfect method gets 45 on average). One repair in the score: fake 43 has a single sample at +0.97, far outside the
   range the fakes come from, and there `code/fair.py` divided by zero. Samples outside that range now count zero, as they always should have. Without the repair it is 42 of 50, so the rule is met either way.
   Two of the seven misses are the first and the last fake, which sit at the very edge of the range and can never count.
   Of the 15 fakes below -0.3 only two became suspects, of the 20 at 0 or above none did. So a suspect among the 82 means something, and no suspect means little.
+- **28 December 2026, 07:24 UTC. Two signals made our program stop with an error, both because of Virgo.** By now 48 of the 82 are measured. These two are not, so we have not seen their spins.
+  *GW240407_061416:* Virgo's recording is full of bangs, one every 10 to 60 seconds and up to 60 times louder than usual. They spoil its noise curve: near the merger Virgo has only a fifth of the energy that the curve claims.
+  **What changes:** a detector is also left out if even its loudest band near the merger has less than half the usual energy. In all other recordings, 276 detectors so far, the lowest value is 0.8, so this concerns only one more
+  measurement: fake 11, which sits in the same recording. It was measured with Virgo (0.00, -0.26 to +0.28, truth -0.38) and is measured again without.
+  *GW241106_110932:* by our rule from 04:25 Virgo starts at 60 Hz here, above a rumble. But this pair is so heavy (about 280 suns as seen on Earth) that it ends near 60 Hz. Virgo hears nothing of it, and the program divides by zero.
+  So it is measured with Hanford and Livingston.

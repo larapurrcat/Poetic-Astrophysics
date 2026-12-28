@@ -41,6 +41,7 @@ HOPELESS = 12.0                          # samples that fit this much worse (ln 
 N_AGAIN = 2000                           # samples that are weighed again with the simpler recipe
 NEARBY, BANG, RUMBLE = 2.0, 20.0, 3.0    # within 2 s of the merger: a sample 20 times louder than the usual noise is a bang, a band of notes with 3 times the usual energy
 BANDS = ((20, 30), (30, 40), (40, 60), (60, 120), (120, 300))    # (Hz) is a rumble. A detector with a bang, or a rumble above 60 Hz, is left out. Otherwise it starts above the rumble
+SPOILED = 0.5                               # if even the loudest band near the merger has less than half the usual energy, storms elsewhere have spoiled the noise curve: left out
 LISTENER = ctypes.CDLL(None) if hasattr(ctypes.CDLL(None), "listen_start") else None    # split_waves.c, optional: all overtones from one call
 HEAVY, LOW_NOTE = 16.0, 20.0             # above this chirp mass (suns) the spins are described at the moment the pair sings this note (Hz), as LVK does
 
@@ -107,7 +108,7 @@ def quiet_ones(ev, dets, low):
     for d, lo, loud, e in zip(dets, low, loudest, np.abs(np.fft.rfft(x * window)) ** 2 / (window ** 2).sum()):
         energies[d] = {b: round(float(e[(f > max(a, lo + 1)) & (f < b)].mean()), 1) for a, b in BANDS if b > lo + 1}
         floor = max([lo] + [float(b) for b, level in energies[d].items() if level > RUMBLE])
-        if loud < BANG and floor <= 60:
+        if loud < BANG and floor <= 60 and max(energies[d].values()) > SPOILED:
             use[d] = floor
     return use or dict(zip(dets, low)), {d: round(float(v), 1) for d, v in zip(dets, loudest)}, {d: max(v.values()) for d, v in energies.items()}
 
@@ -210,7 +211,7 @@ def main():
     ev, dets, low = load(a.raw, a.event, a.gps + a.offset, a.dets, a.fmin, a.mute, a.filter)
     use, loudest, rumble = quiet_ones(ev, dets, low)
     if use != dict(zip(dets, low)):
-        print("detectors we use, from which note:", use, "because of a bang or a rumble:", loudest, rumble, flush=True)
+        print("detectors we use, from which note:", use, "because of a bang, a rumble or a spoiled noise curve:", loudest, rumble, flush=True)
         ev, dets, low = load(a.raw, a.event, a.gps + a.offset, "".join(use), ",".join(str(use.get(d, 20)) for d in "HLV"), a.mute, a.filter)
     truth = json.load(open(a.inject)) if a.inject else None
     loud = hide(ev, truth) if truth else None
