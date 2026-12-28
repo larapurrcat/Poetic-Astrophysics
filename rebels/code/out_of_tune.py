@@ -1,4 +1,4 @@
-"""Two more attacks on GW241110: somebody else's noise curve, and detectors that are slightly out of tune.
+"""Two more attacks on our own answers: somebody else's noise curve, and detectors that are slightly out of tune.
 
 LVK publishes the noise curves it used, and how far off the tuning (calibration) of each detector may have been: about 1% in
 loudness and 1 degree in phase. We take equal-weight samples of our own answer and weigh them again
@@ -7,12 +7,14 @@ loudness and 1 degree in phase. We take equal-weight samples of our own answer a
     uncertainty of the tuning included.
 
 Usage: python out_of_tune.py fetch URL LVK.npz                       URL: LVK's combined_PEDataRelease file of the event (Zenodo)
-       python out_of_tune.py test RAW_DIR RUN_DIR GPS CHIRP_MASS LVK.npz OUT.json [HOW_MANY]
-RUN_DIR is what measure.py wrote (the same detectors and lowest notes are used).
+       python out_of_tune.py test RAW_DIR RUN_DIR GPS CHIRP_MASS LVK.npz OUT.json [HOW_MANY [TUNINGS]]
+RUN_DIR is what measure.py wrote (the same detectors and lowest notes are used). HOW_MANY samples (1500), TUNINGS mistunings (12, or 0 for the noise
+curves alone).
 """
 import json, os, pathlib, sys
 
-TUNINGS, KNOTS = 12, 10                                  # made-up mistunings; points where each curve is free to move
+KNOTS = 10                                               # points where each made-up tuning curve is free to move
+BANDS = (20, 30, 40, 60, 100, 200, 400)                  # where we compare the two noise curves (Hz)
 
 
 def fetch(url, out):
@@ -24,7 +26,7 @@ def fetch(url, out):
     print({k: v.shape for k, v in got.items()})
 
 
-def test(raw, run, gps, mchirp, lvk, out, how_many="1500"):
+def test(raw, run, gps, mchirp, lvk, out, how_many="1500", tunings="12"):
     import measure as M                                   # before numpy: it limits numpy to one core
     import numpy as np, pandas as pd
     from cogwheel.data import highpass_filter
@@ -55,12 +57,12 @@ def test(raw, run, gps, mchirp, lvk, out, how_many="1500"):
     base = weigh(ours, strain)
     res = {"samples": n, "ours": look(base[None]), "scatter of our own fits when repeated (ln)": round(float(np.std(base - d["lnl_marginalized"][i])), 3)}
     theirs = np.array([highpass_filter(f, lo) / np.sqrt(np.interp(f, *lvk["noise_" + x].T)) for x, lo in zip(dets, low)])
-    band = (f > 40) & (f < 300)
-    res["our noise level over LVK's, 40-300 Hz"] = {x: round(float(np.median(theirs[k][band] / ours[k][band])), 3) for k, x in enumerate(dets)}
+    res["our noise level over LVK's"] = {f"{a}-{b} Hz": {x: round(float(np.median((theirs[k] / ours[k])[(f >= a) & (f < b) & (ours[k] > 0)])), 2)
+                                                          for k, x in enumerate(dets) if low[k] <= a} for a, b in zip(BANDS, BANDS[1:])}
     res["with LVK's noise curves"] = look(weigh(theirs, strain)[None])
     print(json.dumps(res, indent=1), flush=True)
     rows = []
-    for _ in range(TUNINGS):
+    for _ in range(int(tunings)):
         c = []
         for x, lo in zip(dets, low):
             t = lvk["tuning_" + x]                         # frequency; middle, -1 sigma and +1 sigma of loudness and phase
@@ -72,10 +74,11 @@ def test(raw, run, gps, mchirp, lvk, out, how_many="1500"):
         c = np.array(c)
         rows.append(weigh(ours * np.abs(c), strain / c))   # the recording and its noise, put back in tune
         print(len(rows), look(rows[-1][None]), flush=True)
-    res["with the tuning uncertainty"] = look(np.array(rows))
-    res["range of the single mistunings, backwards at all"] = [float(f([look(r[None])["backwards at all"] for r in rows])) for f in (min, max)]
+    if rows:
+        res["with the tuning uncertainty"] = look(np.array(rows))
+        res["range of the single mistunings, backwards at all"] = [float(f([look(r[None])["backwards at all"] for r in rows])) for f in (min, max)]
+        print(json.dumps(res, indent=1))
     json.dump(res, open(out, "w"), indent=1)
-    print(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":

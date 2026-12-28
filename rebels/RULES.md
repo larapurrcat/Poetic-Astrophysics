@@ -100,7 +100,7 @@ one is measured.
 - **28 December, 02:06 UTC. The second practice run, for the record: 18 of 20.** The rule was 16. Without the five fakes that we built the method on it is
   15 of 15. The two misses are fake 00, the one at the very edge (true chi_eff -0.56, our range ends at -0.55), and fake 07. Of the four fakes that spin
   most backwards, the first method caught two and this one catches three. All scores: `results/checks/practice_second_ruler.json`. So our own measurements count.
-- **28 December, 02:26 UTC. A fault in how we described heavy pairs.** GW241225, one of the other six, came out at -0.01 to +0.02 with only 45% backwards. LVK says
+- **28 December, 02:26 UTC. A fault in how we described heavy pairs.** GW241225, one of the other six, came out at +0.01 (-0.18 to +0.15), only 45% backwards. LVK says
   -0.17 to -0.23 and 89 to 96%. Looking for the reason, we found a fault of our own, and it shows without any recording. Spins wobble, so a program has to say at
   which moment it describes them. Ours (cogwheel) takes the average note of the signal, 75 Hz for this pair. But a pair this heavy has all but merged by then:
   LVK's recipe can follow it only up to about 64 Hz, and only up to 40 to 55 Hz if it spins backwards. Past that point it makes a slightly different wave (test

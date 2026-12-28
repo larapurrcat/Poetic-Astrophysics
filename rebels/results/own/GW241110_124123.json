@@ -7,42 +7,50 @@
   20.0
  ],
  "muted": null,
- "live points": 500,
+ "method": "net",
  "chi_eff 5, 50, 95%": [
-  -0.512,
-  -0.325,
-  -0.078
+  -0.51,
+  -0.322,
+  -0.072
  ],
  "q 5, 50, 95%": [
-  0.302,
-  0.515,
-  0.866
+  0.301,
+  0.509,
+  0.887
  ],
- "backwards at all": 0.9851,
- "clearly backwards": 0.9341,
- "clearly backwards if q > 0.3": 0.9706,
- "q < 0.3": 0.0484,
- "independent samples": 4001,
+ "backwards at all": 0.9884,
+ "clearly backwards": 0.9304,
+ "clearly backwards if q > 0.3": 0.9686,
+ "q < 0.3": 0.0491,
+ "independent samples": 3426,
+ "error of backwards at all, clearly backwards": [
+  0.0021,
+  0.0065
+ ],
  "with the simpler recipe": {
   "chi_eff 5, 50, 95%": [
-   -0.524,
-   -0.382,
-   -0.086
+   -0.545,
+   -0.372,
+   -0.053
   ],
   "q 5, 50, 95%": [
-   0.298,
-   0.58,
-   0.934
+   0.289,
+   0.575,
+   0.94
   ],
-  "backwards at all": 0.9847,
-  "clearly backwards": 0.9431,
-  "clearly backwards if q > 0.3": 0.9832,
-  "q < 0.3": 0.052,
-  "independent samples": 532
+  "backwards at all": 0.9683,
+  "clearly backwards": 0.9355,
+  "clearly backwards if q > 0.3": 0.9887,
+  "q < 0.3": 0.0659,
+  "independent samples": 652,
+  "error of backwards at all, clearly backwards": [
+   0.0168,
+   0.0172
+  ]
  },
- "ln evidence": 9.75,
- "best fit (ln likelihood)": 57.9,
- "waves tried": 100800,
- "waves the recipe could not follow": 0,
- "minutes": 8.3
+ "ln evidence": 15.66,
+ "best fit (ln likelihood)": 57.7,
+ "waves tried": 60700,
+ "waves the recipe could not follow": 1,
+ "minutes": 61.1
 }
