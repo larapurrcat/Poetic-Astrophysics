@@ -1,8 +1,9 @@
 """Figure: the one suspect among the half-heard signals next to a real merger that is just as heavy and just as faint.
 Usage: python plot_impostor.py OUT.png RAW_DIR=EVENT=GPS=RUN_DIR RAW_DIR=EVENT=GPS=RUN_DIR      (the real merger first)
+With OUT.json in place of OUT.png it saves the curves, which skydex/images/witness.html draws for the Skydex entry.
 RUN_DIR is the folder measure.py wrote. Each panel is one detector: the recording with every note divided by its usual loudness, cut
 to the notes a heavy pair makes (20 to 300 Hz), and on top what the best-fitting merger would have done there."""
-import os, sys
+import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "faint"))
 import glitch as F
 import numpy as np
@@ -15,6 +16,7 @@ TEXT, TEXT2, GRID, GRAY, BLUE = "#191919", "#666666", "#e6e6e6", "#8c8c8c", "#25
 NAMES = {"H1": "Hanford", "L1": "Livingston"}
 NOTES = butter(4, [20, 300], "bandpass", fs=F.G.FS, output="sos")
 
+curves = []
 fig, axes = plt.subplots(2, 2, figsize=(9.2, 5.2), dpi=200, sharex=True, sharey=True)
 for row, (job, what) in enumerate(zip(sys.argv[2:4], ("A real merger", "The suspect"))):
     raw, event, gps, run = job.split("=")
@@ -26,6 +28,9 @@ for row, (job, what) in enumerate(zip(sys.argv[2:4], ("A real merger", "The susp
         near, quiet = np.abs(a["t"]) < 0.5, (np.abs(a["t"]) > 0.5) & (np.abs(a["t"]) < 7)
         data, model = (sosfiltfilt(NOTES, a[k].astype(float)) for k in ("data", "model"))
         data, model = data[near] / data[quiet].std(), model[near] / data[quiet].std()
+        t = a["t"][near]
+        curves.append({"event": event, "detector": NAMES[det], "loudness": round(float(s["snr"]), 1), "seconds": np.round(t[::4], 5).tolist(),
+                       "recorded": np.round(data[::4], 2).tolist(), "merger": np.round(model[::4], 2).tolist()})
         ax.axhline(0, color=GRID, lw=1, zorder=0)
         ax.plot(a["t"][near], data, color=GRAY, lw=0.9, label="what the detector recorded")
         ax.plot(a["t"][near], model, color=BLUE, lw=1.6, label="what the best-fitting merger would do")
@@ -46,4 +51,7 @@ for ax in axes[:, 0]:
     ax.set_ylabel("Swing (1 = usual noise)", color=TEXT, fontsize=10)
 fig.tight_layout(rect=(0, 0, 1, 0.94))
 fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="upper left", ncols=2, frameon=False, fontsize=9.5, labelcolor=TEXT, bbox_to_anchor=(0.05, 1))
-fig.savefig(sys.argv[1])
+if sys.argv[1].endswith(".json"):
+    json.dump(curves, open(sys.argv[1], "w"))
+else:
+    fig.savefig(sys.argv[1])
