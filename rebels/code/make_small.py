@@ -47,13 +47,14 @@ def make(results, final_run, folder, mixture_file=os.environ.get("MIXTURE", "Chi
     load = lambda name: json.load(open(os.path.join(checks, name)))
     catalogue(results, mixture_file, folder)
     d = np.load(os.path.join(final_run, "samples.npz"))
-    pick = np.random.default_rng(1).choice(len(d["weights"]), 4000, p=d["weights"] / d["weights"].sum())
-    write(folder, "gw241110.csv", [{"chi_eff": "%.4f" % d["chi_eff"][i], "q": "%.3f" % d["q"][i]} for i in pick])
+    edge = np.round(np.linspace(-1, 1, 201), 2)
+    share = np.histogram(d["chi_eff"], edge, weights=d["weights"] / d["weights"].sum())[0]
+    write(folder, "gw241110.csv", [{"chi_eff from": a, "chi_eff up to": b, "share": "%.6f" % s} for a, b, s in zip(edge[:-1], edge[1:], share)])
     rows = [{"who": "GW241110", "true chi_eff": "", "edge": "%.4f" % load("false_alarm_test.json")["GW241110"]["edge"]}]
     rows += [{"who": "hidden", "true chi_eff": r["true chi_eff"], "edge": r["edge"]} for r in csv.DictReader(open(os.path.join(checks, "false_alarm_fakes.csv")))]
     write(folder, "false_alarms.csv", rows)
     rows = []
-    for method, name in (("first", "practice_first_ruler.json"), ("second", "practice.json")):
+    for method, name in (("first", "practice_first_ruler.json"), ("second", "practice_second_ruler.json")):
         rows += [{"method": method, "fake": r["fake"], "used to build the second method": "yes" if r["fake"] in BUILT_ON else "no", "true": r["true chi_eff"],
                   "low": r["low"], "middle": r["middle"], "high": r["high"]} for r in load(name)["each fake"]]
     write(folder, "practice.csv", rows)

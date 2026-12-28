@@ -86,3 +86,6 @@ one is measured.
   first ruler passes the rule. (Fake 17 was still running. We stopped it, because it could not change the outcome.) We replace the
   ruler anyway: two of its three misses are the two most backwards fakes, and backwards is what we are after. All scores:
   `results/checks/practice_first_ruler.json`.
+- **28 December, 00:36 UTC.** Two extra tests for GW241110, thought of after we knew its answer (`code/out_of_tune.py`): weigh our samples again with
+  LVK's own noise curves, and with small random errors in the tuning of the detectors, as large as LVK says they may be. No pass or fail here.
+  We report how far the answer moves.

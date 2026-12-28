@@ -7,7 +7,7 @@ What is in FOLDER, and which of our scripts made it:
   catalogue.csv     297 published mergers: masses, and how likely each spin value is given the recording (census.py)
   prior.csv         the spins LVK's analysis starts from, for each mass ratio (census.py)
   crowd.csv         LVK's own crowd of mergers, as our detectors would hear it (census.py, pdet_chi.py)
-  gw241110.csv      4,000 samples of our own measurement of GW241110 (measure.py)
+  gw241110.csv      our own measurement of GW241110: how much of the answer lies in each slice of spin (measure.py)
   false_alarms.csv  GW241110 and 1,000 ordinary mergers hidden in the same recording (false_alarm_test.py)
   practice.csv      20 fake mergers with known spins, measured with our first and our second method (practice.py)
   known.csv         29 faint mergers with published spins, measured by us (faint/judge.py)
@@ -30,6 +30,10 @@ def numbers(rows, key):
     return np.array([float(r[key]) for r in rows])
 
 
+def whole(percent):
+    return int(percent + 0.5)
+
+
 def cut(back, clearly):
     """What puts a merger on our list: more than 10 to 1 for a spin below zero, and better than even for below -0.1."""
     return (back > 10 / 11) & (clearly > 0.5)
@@ -43,9 +47,11 @@ def seven(folder):
 
 
 def rebel(folder):
-    chi = numbers(read(folder, "gw241110.csv"), "chi_eff")
-    print("GW241110, our measurement: chi_eff %.2f (%.2f to %.2f)," % tuple(np.percentile(chi, [50, 5, 95])),
-          f"backwards {np.mean(chi < 0):.1%}, clearly backwards {np.mean(chi < -0.1):.1%}")
+    rows = read(folder, "gw241110.csv")
+    edge, share = numbers(rows, "chi_eff up to"), numbers(rows, "share")
+    below = np.cumsum(share) / share.sum()
+    print("GW241110, our measurement: chi_eff %.2f (%.2f to %.2f)," % tuple(np.interp([0.5, 0.05, 0.95], below, edge)),
+          f"backwards {np.interp(0, edge, below):.1%}, clearly backwards {np.interp(-0.1, edge, below):.1%}")
 
 
 def practice(folder):
@@ -54,7 +60,8 @@ def practice(folder):
         r = [x for x in rows if x["method"] == method]
         inside = (numbers(r, "low") < numbers(r, "true")) & (numbers(r, "true") < numbers(r, "high"))
         fresh = np.array([x["used to build the second method"] == "no" for x in r])
-        print(f"Practice, {method} method: the true spin is inside our 90% range for {inside.sum()} of {len(r)} fakes ({inside[fresh].sum()} of {fresh.sum()} without the five we built the second method on)")
+        print(f"Practice, {method} method: the true spin is inside our 90% range for {inside.sum()} of {len(r)} fakes" +
+              (f" ({inside[fresh].sum()} of {fresh.sum()} without the five we used to build this method)" if method == "second" else ""))
 
 
 def false_alarms(folder):
@@ -100,7 +107,7 @@ def faint(folder):
     for kind, words in (("signal", "half-heard signals"), ("noise", "noise signals"), ("fake", "fakes")):
         r = [x for x in rows if x["kind"] == kind]
         listed = cut(numbers(r, "backwards"), numbers(r, "clearly"))
-        print(f"{listed.sum()} of {len(r)} {words} make our list", "" if kind != "signal" else ": " + ", ".join(x["name"][:8] for x, s in zip(r, listed) if s))
+        print(f"{listed.sum()} of {len(r)} {words} make our list" + (": " + ", ".join(x["name"][:8] for x, s in zip(r, listed) if s) if kind == "signal" and listed.any() else ""))
         if kind == "fake":
             inside = (numbers(r, "fair low") < numbers(r, "true")) & (numbers(r, "true") < numbers(r, "fair high"))
             print(f"Their true spin is inside our 90% range for {inside.sum()} of {len(r)}")
@@ -111,8 +118,8 @@ def scorecard(folder):
     for r in read(folder, "scorecard.csv"):
         f = {k: float(v) for k, v in r.items() if k.startswith("clearly") and v}
         tests = [f["clearly_" + k] for k in ("waveforms_min", "waveforms_max", "muted_min", "muted_max")]
-        print(f"  {r['event'][:8]} ({r['m1_suns']} + {r['m2_suns']} suns)".ljust(28), f"{f['clearly_own_data']:.0f} | {f['clearly_our_measurement']:.0f} | {min(tests):.0f}-{max(tests):.0f} |",
-              f"{f['clearly_lvk_ChiEffMixture']:.0f}, {f['clearly_lvk_GTwoU']:.0f} | {r['grade']}")
+        print(f"  {r['event'][:8]} ({r['m1_suns']} + {r['m2_suns']} suns)".ljust(28), f"{whole(f['clearly_own_data'])} | {whole(f['clearly_our_measurement'])} | {whole(min(tests))}-{whole(max(tests))} |",
+              f"{whole(f['clearly_lvk_ChiEffMixture'])}, {whole(f['clearly_lvk_GTwoU'])} | {r['grade']}")
 
 
 def bet(folder):

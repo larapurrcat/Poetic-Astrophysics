@@ -1,4 +1,4 @@
-# GW250813: portrait of a rebel (26 Dec 2026)
+# GW250813: portrait of a suspect (26 Dec 2026, section 4 updated 28 Dec)
 
 Detected 13 Aug 2025, 02:12 UTC, by LIGO Hanford (SNR 17.4), LIGO Livingston (11.8) and Virgo (5.0);
 network SNR 21.6. About 660 Mpc away (z = 0.14). Two black holes of **34 (31-39)** and **29 (23-32)**
@@ -37,14 +37,14 @@ spin-free pair of these masses would make (98% probability): the backward spins 
 Its own data say 99% wrong-way. The next question is how common backwards pairs are among mergers like it, with a
 heavier black hole of 20-45 suns, because a rare claim needs stronger evidence. The answer depends on the model:
 
-| What we assume about the neighbours | Share of them clearly backwards (`chi_eff < -0.1`) | GW250813 is wrong-way with |
-|---|---|---|
-| nothing (its own data) | | **99%** |
-| LVK's ChiEffMixture model | | **90%** (84-94) |
-| LVK's GTwoU model | 12% (4-21) | **96%** (92-98) |
-| our strict model: ordinary pairs never go backwards | 1% (0.1-5) | **28%** (2-67) |
+| What we assume about the neighbours | Share of them clearly backwards (`chi_eff < -0.1`) | GW250813 is backwards | and clearly backwards |
+|---|---|---|---|
+| nothing (its own data) | | **99%** | 83% |
+| LVK's ChiEffMixture model | 2% (0.5-7) | **90%** (84-94) | 21% (8-39) |
+| LVK's GTwoU model | 12% (4-22) | **97%** (94-98) | 50% (28-67) |
+| our strict model: ordinary pairs never go backwards | 1% (0.1-5) | **29%** (3-65) | 24% (3-54) |
 
-So it is either one of several quiet dissenters or a rare noise fluke. LVK's two models lean to the first, our strict
+That is why our scorecard leaves it open: probably backwards, but perhaps only just. It is either one of several quiet dissenters or a rare noise fluke. LVK's two models lean to the first, our strict
 one to the second. More mergers in this mass range, or a deeper reanalysis of this one, can settle it.
 
 ## 5. Birth stories

@@ -1,7 +1,7 @@
 """One row per rebel, two questions, every test side by side (all numbers are chances in %).
 
   at_all_*   the effective spin is below zero (chi_eff < 0)
-  clearly_*  it is below -0.1, so more than a hair's breadth backwards
+  clearly_*  it is below -0.1, so well past sideways
 
 A muted-notes run counts only if at least 100 independent samples survive the re-weighting.
 Grades use the harder question, "clearly", and the worst answer among the event's own data, the other waveforms, the
