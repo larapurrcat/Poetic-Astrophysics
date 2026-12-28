@@ -1,0 +1,96 @@
+{
+ "why": "First measurements of heavy pairs, with the spins described at the average note of the signal. That note lies past the point where LVK's recipe can follow the pair (RULES.md, 28 December, 02:28 UTC). All seven are measured again.",
+ "each": {
+  "GW250813_021200": {
+   "spins described at (Hz)": 105.0,
+   "chi_eff 5, 50, 95%": [
+    -0.372,
+    -0.19,
+    -0.046
+   ],
+   "backwards at all": 0.9903,
+   "clearly backwards": 0.8352,
+   "independent samples": 1098,
+   "waves tried": 20700,
+   "waves the recipe could not follow": 0
+  },
+  "GW241225_082815": {
+   "spins described at (Hz)": 75.0,
+   "chi_eff 5, 50, 95%": [
+    -0.179,
+    0.014,
+    0.153
+   ],
+   "backwards at all": 0.4468,
+   "clearly backwards": 0.1603,
+   "independent samples": 1037,
+   "waves tried": 24700,
+   "waves the recipe could not follow": 2099
+  },
+  "GW240420_175625": {
+   "spins described at (Hz)": 104.0,
+   "chi_eff 5, 50, 95%": [
+    -0.258,
+    0.007,
+    0.29
+   ],
+   "backwards at all": 0.4788,
+   "clearly backwards": 0.2355,
+   "independent samples": 466,
+   "waves tried": 4700,
+   "waves the recipe could not follow": 2
+  },
+  "GW240426_031451": {
+   "spins described at (Hz)": 73.0,
+   "chi_eff 5, 50, 95%": [
+    -0.379,
+    -0.04,
+    0.171
+   ],
+   "backwards at all": 0.6041,
+   "clearly backwards": 0.3359,
+   "independent samples": 488,
+   "waves tried": 4700,
+   "waves the recipe could not follow": 217
+  },
+  "GW240505_133552": {
+   "spins described at (Hz)": 96.0,
+   "chi_eff 5, 50, 95%": [
+    -0.431,
+    -0.126,
+    0.178
+   ],
+   "backwards at all": 0.7915,
+   "clearly backwards": 0.5532,
+   "independent samples": 469,
+   "waves tried": 5700,
+   "waves the recipe could not follow": 26
+  },
+  "GW240507_041632": {
+   "spins described at (Hz)": 116.0,
+   "chi_eff 5, 50, 95%": [
+    -0.065,
+    0.342,
+    0.689
+   ],
+   "backwards at all": 0.0781,
+   "clearly backwards": 0.0374,
+   "independent samples": 421,
+   "waves tried": 13200,
+   "waves the recipe could not follow": 3
+  },
+  "GW240527_183429": {
+   "spins described at (Hz)": 75.0,
+   "chi_eff 5, 50, 95%": [
+    -0.017,
+    0.25,
+    0.593
+   ],
+   "backwards at all": 0.0657,
+   "clearly backwards": 0.0233,
+   "independent samples": 422,
+   "waves tried": 6700,
+   "waves the recipe could not follow": 1115
+  }
+ }
+}

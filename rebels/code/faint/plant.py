@@ -37,7 +37,7 @@ def draw(goal, mc, rng):
     s1, s2 = a1[i] * np.sqrt(1 - c1[i] ** 2), a2[i] * np.sqrt(1 - c2[i] ** 2)
     t = dict(m1=m1[i], m2=m1[i] * q[i], s1z=a1[i] * c1[i], s2z=a2[i] * c2[i], s1x_n=s1 * np.cos(f1), s1y_n=s1 * np.sin(f1), s2x_n=s2 * np.cos(f2),
              s2y_n=s2 * np.sin(f2), d_luminosity=1000.0, iota=np.arccos(rng.uniform(-1, 1)), phi_ref=rng.uniform(0, 2 * np.pi), psi=rng.uniform(0, np.pi),
-             ra=rng.uniform(0, 2 * np.pi), dec=np.arcsin(rng.uniform(-1, 1)), f_ref=70.0, l1=0.0, l2=0.0)
+             ra=rng.uniform(0, 2 * np.pi), dec=np.arcsin(rng.uniform(-1, 1)), f_ref=M.LOW_NOTE if mc > M.HEAVY else 70.0, l1=0.0, l2=0.0)
     return {k: float(v) for k, v in t.items()}
 
 

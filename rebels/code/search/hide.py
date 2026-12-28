@@ -48,12 +48,13 @@ def add(x, start, asd, fakes):
     """Add the fakes to a recording. X: strain per detector, ASD: noise curve per detector in steps of 1/16 Hz."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     from cogwheel import waveform
-    from measure import LVK
+    from measure import HEAVY, LOW_NOTE, LVK
     f = np.arange(0, RATE / 2 + 1 / SPAN, 1 / SPAN)
     on = (f >= 18) & (f <= 1000)
     for r in fakes:
         make = waveform.WaveformGenerator(tuple(x), r["gps"], 0.0, "IMRPhenomXPHM", lalsimulation_commands=LVK)
-        par = {**{k: r[k] for k in NAMES}, "d_luminosity": 1000.0, "f_ref": 70.0, "l1": 0.0, "l2": 0.0, "t_geocenter": 0.0}
+        heavy = (r["m1"] * r["m2"]) ** 0.6 / (r["m1"] + r["m2"]) ** 0.2 > HEAVY
+        par = {**{k: r[k] for k in NAMES}, "d_luminosity": 1000.0, "f_ref": LOW_NOTE if heavy else 70.0, "l1": 0.0, "l2": 0.0, "t_geocenter": 0.0}
         h = np.zeros((len(x), len(f)), complex)
         h[:, on] = make.get_strain_at_detectors(f[on], par)
         size = np.sqrt(4 / SPAN * sum(np.sum(np.abs(h[i, on]) ** 2 / np.interp(f[on], np.arange(len(asd[d])) / 16, asd[d]) ** 2) for i, d in enumerate(x)))

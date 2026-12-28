@@ -34,6 +34,18 @@ LVK, SIMPLE = ((RECIPE, 320),), ((RECIPE, 102),)
 HOPELESS = 12.0                          # samples that fit this much worse (ln likelihood) than the best get a rough answer only
 N_AGAIN = 2000                           # samples that are weighed again with the simpler recipe
 BANG, NEARBY = 20.0, 2.0                 # a detector that has a sample this many times louder than its usual noise within this many seconds is left out
+HEAVY, LOW_NOTE = 16.0, 20.0             # above this chirp mass (suns) the spins are described at the moment the pair sings this note (Hz), as LVK does
+
+
+def one_note_lower(f, par, approximant, modes, lal_dic=None):
+    """LVK's recipe wants its reference note to be at least twice the lowest note we ask for. If it is not, ask for one lower note and leave that out."""
+    if par["f_ref"] >= 2 * f[0]:
+        return waveform.compute_hplus_hcross_by_mode(f, par, approximant, modes, lal_dic)
+    low = waveform.compute_hplus_hcross_by_mode(np.r_[par["f_ref"] / 2, f], par, approximant, modes, lal_dic)
+    return {mode: h[:, 1:] for mode, h in low.items()}
+
+
+waveform.APPROXIMANTS["IMRPhenomXPHM"] = waveform.APPROXIMANTS["IMRPhenomXPHM"]._replace(hplus_hcross_by_mode_func=one_note_lower)
 
 
 def load(raw, event, gps, dets="HLV", fmin="20,20,20", mute=None):
@@ -65,8 +77,10 @@ def hide(ev, truth):
 
 
 def set_up(ev, mchirp):
+    # cogwheel describes the spins at the average note of the signal. A heavy pair has all but merged by then, and LVK's recipe cannot follow it there
+    note = {"f_ref": LOW_NOTE} if mchirp > HEAVY else {}
     post = posterior.Posterior.from_event(ev, mchirp, "IMRPhenomXPHM", "IntrinsicLVCPrior", prior_kwargs={"q_min": 1 / 20},
-                                          likelihood_kwargs={"dlnl_marginalized_threshold": HOPELESS})
+                                          likelihood_kwargs={"dlnl_marginalized_threshold": HOPELESS}, ref_wf_finder_kwargs=note)
     like = post.likelihood
     like.waveform_generator.lalsimulation_commands = LVK
     exact, like.gave_up = like.lnlike_and_metadata, 0
@@ -163,7 +177,7 @@ def main():
                         **{k: s[k].to_numpy() for k in s.columns if k != "weights" and s[k].dtype.kind in "fiu"})
     res = {"event": a.event, "detectors": dets, "loudest sample nearby (1 = usual noise)": loudest, "lowest note (Hz)": low, "muted": a.mute, **({"method": "net"} if a.net else {"method": "nautilus", "live points": a.live}),
            **summary(chi, q, w), "with the simpler recipe": summary(chi, q, simple),
-           "ln evidence": round(evidence, 2), "best fit (ln likelihood)": round(float(s["lnl"].max()), 1),
+           "ln evidence": round(evidence, 2), "best fit (ln likelihood)": round(float(s["lnl"].max()), 1), "spins described at (Hz)": round(float(s["f_ref"].iloc[0]), 1),
            "waves tried": tried, "waves the recipe could not follow": gave_up, "minutes": round((time.time() - t0) / 60, 1)}
     if truth:
         c = float(effective(truth))

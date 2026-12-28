@@ -100,3 +100,13 @@ one is measured.
 - **28 December, 02:06 UTC. The second practice run, for the record: 18 of 20.** The rule was 16. Without the five fakes that we built the method on it is
   15 of 15. The two misses are fake 00, the one at the very edge (true chi_eff -0.56, our range ends at -0.55), and fake 07. Of the four fakes that spin
   most backwards, the first method caught two and this one catches three. All scores: `results/checks/practice_second_ruler.json`. So our own measurements count.
+- **28 December, 02:28 UTC. A fault in how we described heavy pairs.** GW241225, one of the other six, came out at -0.01 to +0.02 with only 45% backwards. LVK says
+  -0.17 to -0.23 and 89 to 96%. Looking for the reason, we found a fault of our own, and it shows without any recording. Spins wobble, so a program has to say at
+  which moment it describes them. Ours (cogwheel) takes the average note of the signal, 75 Hz for this pair. But a pair this heavy has all but merged by then:
+  LVK's recipe can follow it only up to 43 to 60 Hz. Past that point it makes a slightly different wave (test waves agree to 99.4% instead of 99.99%), and it
+  gives up on 29% of random pairs, most of them forward spinners. The more backwards a pair spins, the earlier this happens.
+  **What changes:** above a chirp mass of 16 suns (about 37 suns in total) `measure.py` now describes the spins at 20 Hz, the note that LVK uses. Our waves then
+  match the ones LVK's program makes (40 random heavy pairs: 99.995% typical, 99.8% worst, none given up).
+  **What is measured again:** GW250813, GW241225, GW241127, GW240920 and the five heavy ones of the known mergers that were done. The first answers stay on record
+  in `results/checks/heavy_first_try.json`. **What stays:** GW241110, its 20 fakes, GW230723 and GW250818. They are light, and their note lies well inside the reach.
+  Yes, we went looking because our answer differed from LVK's. So we fix the rule here before we see the new answer: whatever comes out for these four now is what we report.
