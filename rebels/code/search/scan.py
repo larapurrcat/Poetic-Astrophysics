@@ -6,7 +6,8 @@ Nobody tells this script where to look. For every block of recordings in which H
   3. keep moments when the same wave stands out in both detectors within the time light needs to travel between them;
   4. check that each part of the wave is as loud as it should be (a chi-square test, which bangs fail);
   5. do 3 and 4 again with Livingston shifted by seconds. No real merger can line up then, so what is left shows how often
-     noise alone fakes a pair. That gives every candidate its false alarm rate.
+     noise alone fakes a pair. That gives every candidate its false alarm rate. A loud merger still meets shifted noise in the
+     other detector 108 times, so once it counts as a find, its second is taken out before the next candidate is judged.
 Loudness is a signal-to-noise ratio, "clean loudness" is the same after the penalty from step 4.
 
 Usage: python scan.py BANK.npz OUT_DIR BLOCK [BLOCK ...]     each BLOCK is H_FILE,L_FILE (4096 s from GWOSC, 4096 Hz)
@@ -30,12 +31,14 @@ N, HOP = RATE * WINDOW, WINDOW - WAVE                              # each window
 F = np.arange(0, RATE / 2 + 1 / WAVE, 1 / WAVE)                    # the notes of a 16 s wave
 GROUP, LOST = 250, 0.01                                            # waves per group; share of a wave the blocks may miss
 BIN, TRAVEL = 8, 2                                                 # samples per time bin (7.8 ms); bins of light travel time
-SINGLE, PAIR = 4.0, 7.0                                            # quietest signal we keep, in one detector and in both
+SINGLE, PAIR, CHANCE = 4.0, 7.0, 7.5                               # quietest signal we keep, in one detector, in both, and in both when shifted
 SHIFTS = np.arange(1, 109) * RATE // BIN                           # Livingston shifted by 1 to 108 s
 BANG = 60.0                                                        # flattened samples louder than this are silenced
+FIND = 0.01                                                        # false alarms per day (SEARCH_RULES.md)
 
 
 ON = (F >= LOW - 1) & (F <= TOP)
+SLIDE = np.exp(2j * np.pi * F[ON][:, None] * np.arange(-24, 25) / RATE)                            # moves a wave by up to 23 ms either way
 
 
 def load(path):
@@ -168,12 +171,9 @@ def parts(y, asd, bank, k, t, bands=12):
     if i < 0 or i + WAVE * RATE > len(y):
         return 0.0, 99.0
     s = np.fft.rfft(y[i:i + WAVE * RATE])[ON] / RATE
-    f = F[ON]
-    slide = np.arange(-24, 25) / RATE
     each = 4 / WAVE * s * u.conj()
-    turn = np.exp(2j * np.pi * f[:, None] * slide)
-    best = int(np.argmax(np.abs(each @ turn)))
-    each = each * turn[:, best]
+    best = int(np.argmax(np.abs(each @ SLIDE)))
+    each = each * SLIDE[:, best]
     z = each.sum()
     cuts = np.searchsorted(np.cumsum(np.abs(u) ** 2) * 4 / WAVE, np.arange(1, bands) / bands)
     p = np.array([c.sum() for c in np.split(each, cuts)])
@@ -219,7 +219,7 @@ def scan(bank, pair, out, fakes=None):
                 found.append(np.stack([at + (t[ok] + 0.5) * BIN / RATE, p[ok] + v[ok], k[ok] + ids.start, 0 * p[ok], p[ok]], 1))
                 for s in SHIFTS:
                     v = L[k, (t + s) % L.shape[1]]
-                    ok = (v > SINGLE ** 2) & (p + v > PAIR ** 2 + 4)
+                    ok = (v > SINGLE ** 2) & (p + v > CHANCE ** 2)
                     if ok.any():
                         tb = at + (t[ok] + 0.5) * BIN / RATE
                         chance.append(np.stack([tb, p[ok] + v[ok], k[ok] + ids.start, at + ((t[ok] + s) % L.shape[1] + 0.5) * BIN / RATE, np.full(ok.sum(), s)], 1))
@@ -242,45 +242,63 @@ def scan(bank, pair, out, fakes=None):
             for s in np.unique(chance[:, 4]):
                 c = chance[chance[:, 4] == s]
                 w, p, e = best_per_second(c[:, 0], c[:, 1], c)
-                for r in e[p > 8.0 ** 2]:
+                for r in e:
                     (rh, ch), (rl, cl) = judge("H", r[2], r[0]), judge("L", r[2], r[3])
-                    fake.append([rh, ch, rl, cl, r[2]])
+                    fake.append([rh, ch, rl, cl, r[2], first + a + r[0], first + a + r[3]])
         print(f"{first + a:.0f} + {b - a} s: {len(e)} moments, {time.time() - t0:.0f} s", flush=True)
     name = f"{int(first)}"
-    np.savez_compressed(pathlib.Path(out, name + ".npz"), real=np.array(real).reshape(-1, 6), fake=np.array(fake).reshape(-1, 5), seconds=seconds,
+    np.savez_compressed(pathlib.Path(out, name + ".npz"), real=np.array(real).reshape(-1, 6), fake=np.array(fake).reshape(-1, 7), seconds=seconds,
                         mchirp=bank.mchirp, q=bank.q, chi=bank.chi)
     print(name, f"{seconds:.0f} s searched, {len(real)} moments, {len(fake)} from shifted time,", "; ".join(info), f"{time.time() - t0:.0f} s", flush=True)
 
 
 def loudest(folder):
-    """What a folder of scans holds: candidates (the loudest first, one per second), chance pairs from shifted time, seconds searched."""
-    R, B, T = [], [], 0.0
+    """What a folder of scans holds: candidates (the loudest first, one per second), chance pairs from shifted time (clean loudness, time in
+    Hanford, time in Livingston; the quietest first), seconds searched."""
+    R, B, T = [], [np.empty((0, 3))], 0.0
     for f in sorted(pathlib.Path(folder).glob("[0-9]*.npz")):
         d = np.load(f)
         T += float(d["seconds"])
         for r in d["real"]:
             k = int(r[5])
             R.append((np.hypot(clean(r[1], r[2]), clean(r[3], r[4])), *r[:5], d["mchirp"][k], d["q"][k], d["chi"][k]))
-        B += [np.hypot(clean(r[0], r[1]), clean(r[2], r[3])) for r in d["fake"]]
+        B.append(np.array([(np.hypot(clean(r[0], r[1]), clean(r[2], r[3])), r[5], r[6]) for r in d["fake"]]).reshape(-1, 3))
     once = {}
     for r in sorted(R, reverse=True):
         t = int(r[1])
         if not any(abs(r[1] - once[k][1]) <= 1 for k in (t - 1, t, t + 1) if k in once):
             once[t] = r
-    return [*once.values()], np.sort(B), T
+    B = np.concatenate(B)
+    return [*once.values()], B[np.argsort(B[:, 0])], T
+
+
+def without(B, t):
+    """The chance pairs that have nothing to do with the second around a merger."""
+    return B[(np.abs(B[:, 1] - t) > 1) & (np.abs(B[:, 2] - t) > 1)]
+
+
+def noise_alone(folder):
+    """The chance pairs that are left once all finds are taken out, and the seconds searched."""
+    _, B, T = loudest(folder)
+    for x in json.load(open(pathlib.Path(folder, "candidates.json"))):
+        if x["per_day"] < FIND:
+            B = without(B, x["gps"])
+    return B, T
 
 
 def rank(out, back=None):
-    """All candidates with the rate at which noise alone makes something as loud (from the folder BACK)."""
+    """All candidates with the rate at which noise alone makes something as loud (BACK: take the noise from this folder, without its finds)."""
     R, B, T = loudest(out)
     if back:
-        _, B, T = loudest(back)
+        B, T = noise_alone(back)
     lived, rows = T * len(SHIFTS), []
     print(f"{T / 86400:.2f} days searched, {lived / 86400:.0f} days of shifted time, {len(B)} chance pairs")
     for r in R:
-        louder = len(B) - np.searchsorted(B, r[0])
+        louder = len(B) - np.searchsorted(B[:, 0], r[0])
         rows.append(dict(clean=round(float(r[0]), 2), per_day=float(f"{max(louder, 1) / lived * 86400:.3g}"), limit=bool(louder == 0), gps=round(float(r[1]), 3),
                          **{k: round(float(x), 2) for k, x in zip(("H", "H_chi2", "L", "L_chi2", "mchirp", "q", "chi"), r[2:])}))
+        if rows[-1]["per_day"] < FIND and not back:
+            B = without(B, r[1])
     json.dump(rows, open(pathlib.Path(out, "candidates.json"), "w"), indent=0)
     return rows
 
@@ -300,7 +318,7 @@ def missed(out, hidden, fakes):
         best = near[0] if near else None
         table.append(dict(gps=r["gps"], loudness=r["loudness"], chi_eff=r["chi_eff"], mchirp=r["mchirp"], heard=round(best["clean"], 2) if best else 0,
                           per_day=best["per_day"] if best else "", chi_found=best["chi"] if best else "", mchirp_found=best["mchirp"] if best else "",
-                          find=bool(best and best["per_day"] < 0.01), maybe=bool(best and best["per_day"] < 0.25)))
+                          find=bool(best and best["per_day"] < FIND), maybe=bool(best and best["per_day"] < 0.25)))
     with open(pathlib.Path(hidden, "missed.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, table[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(table)
     for name, ok in (("clearly backwards", lambda c: c < -0.1), ("the others", lambda c: c >= -0.1)):

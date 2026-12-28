@@ -3,7 +3,7 @@ Usage: python plot_search.py OUT_DIR OUT.png [COMPARISON.json]
 OUT_DIR: what search/scan.py and search/scan.py list wrote. COMPARISON.json (search/compare.py) adds the names of LVK's mergers."""
 import json, os, pathlib, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "search"))
-from scan import SHIFTS, loudest                                   # before numpy: it limits numpy to one core
+from scan import SHIFTS, loudest, noise_alone                      # before numpy: it limits numpy to one core
 import matplotlib
 matplotlib.rcdefaults()                                            # gwpy brings its own style
 matplotlib.use("Agg")
@@ -12,7 +12,7 @@ import numpy as np
 
 TEXT, TEXT2, GRID, GRAY, BLUE = "#191919", "#666666", "#e6e6e6", "#8c8c8c", "#257de0"
 FIND, MAYBE = 0.01, 0.25                                           # false alarms per day (SEARCH_RULES.md)
-_, noise, seconds = loudest(sys.argv[1])
+(noise, seconds), (_, with_finds, _) = noise_alone(sys.argv[1]), loudest(sys.argv[1])
 ours = json.load(open(pathlib.Path(sys.argv[1], "candidates.json")))
 days, lived = seconds / 86400, seconds / 86400 * len(SHIFTS)
 names = {}
@@ -23,7 +23,10 @@ if len(sys.argv) > 3:
             names[near[0]["gps"]] = r["name"][:8] + ("" if r["published merger"] else " (half-heard)")
 
 fig, ax = plt.subplots(figsize=(9.2, 4.8), dpi=200)
-x = np.sort(noise)[::-1]
+x = noise[::-1, 0]
+if len(with_finds) > len(noise):
+    y = with_finds[::-1, 0]
+    ax.step(y, (np.arange(len(y)) + 1) / lived * days, where="post", color=GRID, lw=2, label="the same with our finds left in: a loud merger also meets shifted noise")
 ax.step(x, (np.arange(len(x)) + 1) / lived * days, where="post", color=GRAY, lw=2, label=f"what noise alone makes, from {lived:.0f} days with one detector shifted in time")
 heard = [r for r in ours if r["clean"] >= 8]
 ax.scatter([r["clean"] for r in heard], np.arange(len(heard)) + 1, s=46, color=BLUE, edgecolors="white", linewidths=1.2, zorder=4, label=f"what we heard in {days:.1f} days")

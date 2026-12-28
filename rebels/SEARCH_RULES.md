@@ -56,3 +56,8 @@ to learn what a bigger search would take.
   [FAINT_RULES.md](FAINT_RULES.md) comes from those days: GW250619_203353. We had seen its name and our spin for it (+0.22, -0.23 to +0.65) before we noticed. The search does not
   know about it, and nothing in the search was changed because of it. If it turns up in our list, it does not count as heard without a hint. One of the 40
   noise signals comes from these days too. We keep its name and its result hidden until our own list is saved. We have not looked at any other signal from these days.
+- **28 December 2026, 10:30 UTC. Two repairs in how we count false alarms, before anything was searched.** We read our own program once more and found two weak spots. *The first:* chance pairs quieter than 8 were
+  not kept, so everything below 8 looked rarer than it is, and our line for a maybe sits right there (on the 68 minutes around GW241110). Now they are kept from 7.5. *The second:* a loud merger that is heard in one detector also meets
+  the shifted noise of the other one, up to 108 times. Our four days should hold two or three mergers, so the loudest one could hide the others. **What changes:** the loudest candidate is judged with everything left in.
+  If it counts as a find, the second around it is taken out of the chance pairs, and then the next one is judged. PyCBC, one of LVK's searches, does the same. The list of candidates itself does not change: on the test recording it is
+  the same to the last digit.
