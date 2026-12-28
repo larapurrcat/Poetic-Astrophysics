@@ -16,12 +16,15 @@ Models compared (Bayesian evidence, nested sampling):
   M4  a separate f in each of the 4 LVK windows (A <12, B 12-20, C 20-45, D >45)
 
 Selection effects: LVK's cumulative O1-O4c injection campaign (zenodo 22286569). Detection =
-FAR < 1/yr in any search (O3, O4) or semianalytic SNR > 10 (O1, O2), as in the population paper.
+FAR < 0.25 per year in any search (O3, O4) or semianalytic SNR of 11 or more (O1, O2), as in the GWTC-6.0
+population paper. (Until 27 December 2026 this script used 1 per year and 10, the cuts of older papers.)
 Within each mass window the detectable fraction alpha_w(Lambda) is estimated by reweighting found
 injections to a fixed fiducial mass/redshift population and to the trial spin model; the
 likelihood of the N_w events in window w is prod_i Z_i / alpha_w^N_w.
 
 Usage: python sel_fit.py chi_eff_likelihoods.npz INJECTIONS.hdf OUTDIR
+Settings (environment variables): MODELS=M4fold,M4g picks the models, FID_ALPHA=2.5 the assumed mass slope,
+WITHOUT=GW241110 leaves events out, SEED=1 the random numbers of the sampler.
 """
 import json, os, sys
 import numpy as np, h5py
@@ -31,6 +34,8 @@ import dynesty
 sys.path.insert(0, os.path.dirname(__file__))
 from census import build_pe_prior
 
+FAR_CUT, SNR_CUT = 0.25, 11.0        # per year; signal-to-noise ratio
+WITHOUT = [x for x in os.environ.get("WITHOUT", "").split(",") if x]
 WINDOWS = [(0, 12), (12, 20), (20, 45), (45, 1e9)]
 NAMES = ["A_lt12", "B_12_20", "C_20_45", "D_gt45"]
 pe_prior = build_pe_prior()          # p(chi | q) for random spins, |a| < 0.99
@@ -38,7 +43,7 @@ pe_prior = build_pe_prior()          # p(chi | q) for random spins, |a| < 0.99
 
 def load_events(path):
     d = np.load(path)
-    keep = d["m2"] > 3
+    keep = (d["m2"] > 3) & ~np.array([any(str(e).startswith(x) for x in WITHOUT) for e in d["events"]])
     X = d["grid"]
     L, m1, q = d["L"][keep], d["m1"][keep], d["q"][keep]
     rnd = np.array([pe_prior(np.full_like(X, qq), X) for qq in q])   # Random(chi | q_i) on grid
@@ -46,7 +51,7 @@ def load_events(path):
     return X, L, rnd, w, d["events"][keep]
 
 
-def load_injections(path, rng=np.random.default_rng(3)):
+def load_injections(path):
     with h5py.File(path, "r") as f:
         e = f["events"]
         ngen = f.attrs["total_generated"]
@@ -58,7 +63,7 @@ def load_injections(path, rng=np.random.default_rng(3)):
         far_cols = [c for c in names if c.endswith("_far")]
         data = {c: e[c] for c in cols + far_cols}
     far = np.min([data[c] for c in far_cols], axis=0)
-    found = (far < 1.0) | (data["semianalytic_observed_phase_maximized_snr_net"] > 10)
+    found = (far < FAR_CUT) | (data["semianalytic_observed_phase_maximized_snr_net"] >= SNR_CUT)
     m1, m2, z = data["mass1_source"][found], data["mass2_source"][found], data["redshift"][found]
     a1, a2 = data["spin1_magnitude"][found], data["spin2_magnitude"][found]
     t1, t2 = data["spin1_polar_angle"][found], data["spin2_polar_angle"][found]
@@ -73,10 +78,8 @@ def load_injections(path, rng=np.random.default_rng(3)):
     keep = (m2 > 3) & np.isfinite(lw) & (a1 < 0.99) & (a2 < 0.99)
     w = wts[keep] * np.exp(lw[keep] - lw[keep].max())
     ess = w.sum() ** 2 / (w ** 2).sum()
-    # resample to equal weights (n = 200k) so each likelihood call is fast
-    idx = rng.choice(keep.sum(), 200_000, p=w / w.sum())
-    chi_k, q_k, m1_k = chi[keep][idx], q[keep][idx], m1[keep][idx]
-    return dict(chi=chi_k, q=q_k, m1=m1_k, w=np.ones(len(idx)), ess_before=float(ess),
+    chi_k, q_k, m1_k = chi[keep], q[keep], m1[keep]
+    return dict(chi=chi_k, q=q_k, m1=m1_k, w=w / w.max(), ess_before=float(ess),
                 win=np.digitize(m1_k, [b for _, b in WINDOWS[:-1]]),
                 ref=pe_prior(q_k, chi_k), n_found=int(found.sum()), ngen=int(ngen))
 
@@ -189,12 +192,12 @@ def main():
     for model in models:
         ll = make_loglike(model, X, L, rnd, w_ev, inj)
         s = dynesty.NestedSampler(ll, prior_transform(model), NDIM[model], nlive=500, sample="rwalk",
-                                  bootstrap=0, rstate=np.random.default_rng(11))
+                                  bootstrap=0, rstate=np.random.default_rng(int(os.environ.get("SEED", "11"))))
         s.run_nested(dlogz=0.1, print_progress=False)
         r = s.results
         wt = np.exp(r.logwt - r.logz[-1])
         samp = dynesty.utils.resample_equal(r.samples, wt / wt.sum(), rstate=np.random.default_rng(2))
-        np.save(os.path.join(outdir, f"sel_{model}.npy"), samp)
+        np.save(os.path.join(outdir, f"sel_{model}{'_without_' + '_'.join(WITHOUT) if WITHOUT else ''}.npy"), samp)
         q = lambda a: np.quantile(a, [0.05, 0.5, 0.95]).round(3).tolist()
         entry = dict(logz=float(r.logz[-1]), logz_err=float(r.logzerr[-1]),
                      mu=q(samp[:, 0]), log10_sigma=q(samp[:, 1]))
@@ -211,7 +214,7 @@ def main():
     for a, b in [("M1", "M0"), ("M2", "M1"), ("M4", "M1"), ("M2", "M0")]:
         if a in res and b in res:
             res[f"lnBF_{a}_vs_{b}"] = res[a]["logz"] - res[b]["logz"]
-    tag = "_".join(models) + ("_alpha" + os.environ["FID_ALPHA"] if "FID_ALPHA" in os.environ else "")
+    tag = "_".join(models) + "".join("_" + k + v for k, v in (("alpha", os.environ.get("FID_ALPHA")), ("without_", "_".join(WITHOUT))) if v)
     json.dump(res, open(os.path.join(outdir, f"sel_fit_{tag}.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k.startswith("lnBF")}, indent=1))
 

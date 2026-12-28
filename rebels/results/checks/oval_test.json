@@ -1,0 +1,61 @@
+{
+ "pairs": 935,
+ "every orbit from 0 to 0.3": {
+  "loudness": 10.100907688881184,
+  "chi_eff": [
+   -0.6106608832528186,
+   -0.35677225481967395,
+   -0.1406955413614724
+  ],
+  "backwards at all": 0.9907819250620526,
+  "clearly backwards": 0.9630071432494838,
+  "edge": 4.948053560133481,
+  "best chi_eff": -0.6106608832528186,
+  "best q": 0.8945523695736658,
+  "samples": 87.40925219687368
+ },
+ "eccentricity 0 to 0.05": {
+  "weight": 0.3064965528843526,
+  "backwards at all": 0.9818200771618886,
+  "clearly backwards": 0.9288154201954948,
+  "best fit": 49.65248026066667,
+  "best backwards": 49.65248026066667,
+  "best ordinary": 46.06611450951604
+ },
+ "eccentricity 0 to 0.1": {
+  "weight": 0.6538094331239606,
+  "backwards at all": 0.9888712678658982,
+  "clearly backwards": 0.954125163409106,
+  "best fit": 50.449553275670134,
+  "best backwards": 50.449553275670134,
+  "best ordinary": 46.06611450951604
+ },
+ "eccentricity 0.1 to 0.2": {
+  "weight": 0.3395665556342868,
+  "backwards at all": 0.9943370378035583,
+  "clearly backwards": 0.9795568028796061,
+  "best fit": 51.01416806964952,
+  "best backwards": 51.01416806964952,
+  "best ordinary": 45.520889391659765
+ },
+ "eccentricity 0.2 to 0.3": {
+  "weight": 0.006624011241752703,
+  "backwards at all": 0.9971237485061828,
+  "clearly backwards": 0.9912998619806932,
+  "best fit": 47.28063367022321,
+  "best backwards": 47.28063367022321,
+  "best ordinary": 40.44817629783939
+ },
+ "eccentricity at 20 Hz, 50% and 90% below": [
+  0.06747712739775685,
+  0.1528882997130409
+ ],
+ "best ordinary oval wave": {
+  "ln likelihood": 46.06611450951604,
+  "eccentricity": 0.02898983352676757,
+  "chi_eff": 0.04250779353496046,
+  "q": 0.259392237266954,
+  "mchirp": 11.388691148620802
+ },
+ "best backwards, nearly round": 49.51779049929898
+}
