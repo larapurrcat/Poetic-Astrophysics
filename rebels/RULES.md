@@ -144,3 +144,10 @@ one is measured.
 - **28 December 2026, 09:03 UTC. A shortcut that breaks for some heavy pairs.** For a few of the half-heard signals our quick likelihood was wrong, because the reference wave that everything is compared with flipped over
   halfway (the full story is in [FAINT_RULES.md](FAINT_RULES.md), same date). We checked every run in this file against the exact likelihood: GW241110, the other six, the runs with one detector and the 20 practice fakes are off by
   0.05 at most, which changes nothing. From now on the reference is made in a way that cannot flip.
+- **28 December 2026, 13:00 UTC. A better net, and a second measurement of the seven.** `code/rounds.py` has a second version, because the first one could miss a part of the answer for heavy, faint signals (the full story is in
+  [FAINT_RULES.md](FAINT_RULES.md), same time). Our seven are louder and most of them are lighter, so we don't expect much to change. We check it anyway: all seven are measured once more with the new version and new random numbers
+  (`--net 1000 --most 40000`). The two answers share nothing but the recording.
+  *The rule:* if the middle value moves by no more than 0.03 and "clearly backwards" by no more than 5 percentage points, the first answer stays, because its method is the one that passed the practice run. If either moves further, the
+  second answer counts, and the grade follows it. We show both in any case.
+  *What we know as we write this:* GW241110, tried while we were building the new version, comes out at -0.33 (-0.51 to -0.08), 98.4% backwards and 93.1% clearly. The first answer was -0.32 (-0.51 to -0.07), 98.9% and 93.0%.
+  None of the other six has been measured with it.

@@ -6,9 +6,12 @@ the samples, so nothing has to be measured again. The weights from before stay i
 
 Usage: python distances.py RUN_DIR [RUN_DIR ...]
 RUN_DIR holds samples.npz and result.json (from measure.py or pool.py). Folders that are weighed already are skipped, and so are unfinished ones.
-measure.py calls expanding() itself since 28 December 2026, 04:15 UTC (see RULES.md).
+measure.py did it itself from 28 December 2026, 04:15 UTC (see RULES.md). Since the second version of rounds.py it starts from LVK's universe right away,
+and standing_still() goes the other way.
 """
 import json, os, pathlib, sys
+
+FARTHEST = 15_000                                        # Mpc, as far as cogwheel looks
 
 
 def expanding(w, distance):
@@ -16,6 +19,22 @@ def expanding(w, distance):
     from cogwheel.cosmology import comoving_to_luminosity_diff_vt_ratio
     w = w * comoving_to_luminosity_diff_vt_ratio(distance)
     return w / w.sum()
+
+
+def standing_still(w, lnl, h_h, distance):
+    """The way back: weights W for LVK's universe, turned into weights for one that stands still. A sample knows how its fit changes when the pair moves closer or
+    further away, so each one is judged over all distances, not only by the one it was drawn with. That is the same on average, with less noise."""
+    import numpy as np
+    from cogwheel.cosmology import comoving_to_luminosity_diff_vt_ratio
+    now, r = np.sqrt(h_h), np.linspace(0.02, 60, 3000)                                          # r: loudness
+    best, reach, rarer = lnl / now + now / 2, now * distance, np.empty(len(now))                  # the loudness at which each wave fits best; loudness times distance
+    grid = np.linspace(1, FARTHEST, 15000)
+    ratio = comoving_to_luminosity_diff_vt_ratio(grid)
+    for i in range(0, len(now), 1000):
+        b, c = best[i:i + 1000, None], reach[i:i + 1000, None]
+        flat = np.exp(-0.5 * (r - b) ** 2) * r ** -4.0 * (r > c / FARTHEST)                    # even in volume, seen as loudness
+        rarer[i:i + 1000] = (flat * np.interp(c / r, grid, ratio)).sum(1) / flat.sum(1)
+    return w / rarer / (w / rarer).sum()
 
 
 def again(folder):

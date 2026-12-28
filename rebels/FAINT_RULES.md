@@ -158,3 +158,21 @@ side it helps.
 - **28 December 2026, 10:16 UTC. Two witnesses means two.** In the numbers above, "all detectors" included Virgo for five of the six known mergers and for GW241110. Now both sides use Hanford and Livingston only, measured again
   without Virgo. The six known mergers gain factors of 19,000 to 300 million, GW241110 1.2 million, and GW240408 stays at 0.3 (Virgo was not on). These are the numbers we quote. GW241110 without Virgo comes out at -0.33
   (-0.51 to -0.10), 98.9% backwards, so Virgo does not carry that answer either.
+- **28 December 2026, 13:00 UTC. Our net missed a part of some heavy signals. Everything in this file is measured again with a better one.** GW240411_074140, our close call, came out 69% backwards, from 180 independent samples. Each closer look gave
+  less. So we looked at the single tries that count most, and found three weak spots in `code/rounds.py`.
+  *Two stories.* A short, heavy chirp can be told in two ways that fit almost equally well: two similar holes that spin backwards, seen from above, or an unequal pair whose orbit wobbles, seen from the side. The first story is wide and easy to hit.
+  The second is a narrow corner, and our net rarely landed there. So some heavy signals came out too backwards, and nothing in the output gave it away.
+  *A bad hint.* Before each full comparison we make a quick sketch that suggests a chirp mass. For light pairs it is right to a hair. For heavy, faint ones it is hardly better than a guess, but it chose the masses we tried and the binaries we
+  skipped. *A tight range.* cogwheel's range of chirp masses is made for loud signals. For about ten of our 172 recordings the answer ran into its edge.
+  **What changes.** *Scouts:* before the net is thrown, a hundred binaries wander through all possibilities, first in a warm world where a bad fit hardly matters, then step by step in a colder one, until they sit in every corner that fits. They only
+  teach the net where to look. What counts are throws of a frozen net, as before. *Masses* are chosen in three ways, and the net learns which one to trust. *The range* is wider at both ends. *A net that rests on a few lucky throws* (worth less than
+  2% of its tries, or more than a tenth of the answer in a single one) makes way for a new one, at most twice. LVK's distances are in from the start instead of being added at the end. We built it on a puzzle with two such stories whose answer we
+  know (`code/two_stories.py`). The final version finds both every time (35 of 35 tries). A draft whose scouts started in the cold world managed that in only 5 of 12.
+  **What is measured again:** the 50 fakes, the 82 signals and the 40 noise signals, all with the same settings and new random numbers (`--net 200 --most 14000`). The new answers replace the old ones, whatever they say. The old ones stay on record
+  in `results/faint/first_version/`. A signal with fewer than 100 independent samples still gets a longer run, as before.
+  *The second witness* is measured again too. Its question compares two runs, so from now on the evidence always counts chirp masses from 5 to 200 suns, whatever range a run has tried.
+  **Two exams come first.** The ten heaviest of the known mergers, where the old net was weakest: our middle value has to be in the inner half of LVK's range for at least 9 of them. And the 50 fakes: at least 40 inside our range, the old rule. If
+  the new net fails one of them, we stop and say so.
+  **What we know as we write this.** While we were building it we measured a few signals with drafts of the new net. GW240408_081753, the one suspect, is 76 to 80% backwards instead of 95 to 99%, so it will no longer pass our cut. GW240411_074140 is
+  a coin flip (55 and 56% in two runs that agree). GW241110, our strongest, stays where it was: -0.33 (-0.51 to -0.08), 98% backwards. The known merger GW241125_010116 (+0.12 instead of +0.10) and fake 27 (+0.05 instead of +0.01, truth -0.04) did
+  not move much. The noise signal GW240629_074801 is clearly backwards with both nets, though on few samples (98 and 99.9%), so pure noise can make a suspect. Nothing else has been measured with it.

@@ -38,7 +38,7 @@ GW241110, GW241225, GW230723, GW241127, GW250818, GW250813, GW240920.*
 | Download | `list_zenodo_files.py`, `fetch_samples.py`, `fetch_all_waveforms.py`, `fetch_strain.py` |
 | Wrong-way chance of every merger | `census.py`, `waveform_check.py` |
 | **Measure a merger's spins ourselves from the raw recordings** | `measure.py`, `rounds.py`, `distances.py` (LVK's assumption about distance), `quick_table.py` (speed), `split_waves.c` (LVK's exact waves in half the time), `pool.py` (joins runs) |
-| **Check the measuring program itself** | `shortcut_check.py` (its quick calculation against the slow, exact one), `reference_flip.py` and `reference_note.py` (two traps with heavy pairs) |
+| **Check the measuring program itself** | `shortcut_check.py` (its quick calculation against the slow, exact one), `two_stories.py` (a puzzle with a known answer for `rounds.py`), `reference_flip.py` and `reference_note.py` (two traps with heavy pairs) |
 | Practice runs with hidden fakes | `practice.py`, `fair.py` |
 | Attacks on GW241110: ordinary mergers in the same recording, one detector or band of notes at a time, oval orbits | `wave_wall.py`, `false_alarm_test.py`, `one_at_a_time.py`, `oval_test.py` |
 | Whose noise curve, detectors out of tune, how loud the background was | `out_of_tune.py`, `noise_near.py` |

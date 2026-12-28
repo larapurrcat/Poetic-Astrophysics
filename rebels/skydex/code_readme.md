@@ -9,7 +9,7 @@
 | Download LVK's samples and settings (Zenodo) and the raw strain (gwosc.org) | `list_zenodo_files.py`, `fetch_samples.py`, `pe_config.py`, `fetch_strain.py` |
 | Give each of the 297 mergers its chance to spin backwards, and pick the seven | `census.py` |
 | Measure a merger's spins ourselves from raw strain | `measure.py`, `rounds.py`, `distances.py` (LVK's assumption about distance), `quick_table.py` (speed only), `split_waves.c` (LVK's exact waves in half the time), `pool.py` (joins runs) |
-| Check the measuring program itself | `shortcut_check.py` (its quick calculation against the slow, exact one), `reference_flip.py` and `reference_note.py` (two traps with heavy pairs) |
+| Check the measuring program itself | `shortcut_check.py` (its quick calculation against the slow, exact one), `two_stories.py` (a puzzle with a known answer for `rounds.py`), `reference_flip.py` and `reference_note.py` (two traps with heavy pairs) |
 | Practice run: 20 fakes with known spins | `practice.py`, `fair.py` |
 | False alarm test: 1,000 ordinary mergers in the same recording | `false_alarm_test.py`, `wave_wall.py` |
 | One detector and one band of notes at a time, and oval orbits | `one_at_a_time.py`, `oval_test.py` |

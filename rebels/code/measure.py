@@ -13,8 +13,9 @@ Practice run (--inject): hides a computed wave with a known answer in the same r
 real event, and measures that instead. The program is not told the answer.
 
 Usage: python measure.py RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR [--fmin H,L,V] [--dets HLV] [--mute LOW,HIGH] [--filter 16] [--live N]
-                         [--strict] [--net ENOUGH [--most N]] [--inject TRUTH.json --offset SECONDS] [--seed N]
---net uses our second method (rounds.py) in place of nautilus and stops when the answer is worth ENOUGH independent samples.
+                         [--strict] [--net ENOUGH [--most N]] [--as-told] [--inject TRUTH.json --offset SECONDS] [--seed N]
+--net uses our second method (rounds.py) in place of nautilus and stops when the answer is worth ENOUGH independent samples, or after N tries.
+--as-told takes every detector you name, even if there is a bang or a rumble close to the merger.
 RAW_DIR/EVENT holds H_EVENT.hdf5, L_EVENT.hdf5 and, if Virgo was on, V_EVENT.hdf5 (cogwheel's data.download_timeseries).
 CHIRP_MASS (suns, as seen on Earth) only tells the search where to start. Needs: pip install cogwheel-pe.
 Twice as fast, and with exactly LVK's waves for very heavy pairs, if split_waves.c is compiled and loaded first (two commands, in that file).
@@ -33,7 +34,7 @@ import pandas as pd
 from cogwheel import data, posterior, sampling, utils, waveform
 from cogwheel.likelihood import MarginalizedExtrinsicLikelihood
 import quick_table
-from distances import expanding
+from distances import standing_still
 
 quick_table.install()                    # reads cogwheel's distance table faster, with the same answers
 RECIPE = "SimInspiralWaveformParamsInsertPhenomXPrecVersion"
@@ -140,7 +141,8 @@ def set_up(ev, mchirp):
     # cogwheel describes the spins at the average note of the signal. A heavy pair has all but merged by then, and LVK's recipe cannot follow it there
     note = {"f_ref": LOW_NOTE} if mchirp > HEAVY else {}
     post = posterior.Posterior.from_event(ev, mchirp, "IMRPhenomXPHM", "IntrinsicLVCPrior", likelihood_class=SteadyReference, prior_kwargs={"q_min": 1 / 20},
-                                          likelihood_kwargs={"dlnl_marginalized_threshold": HOPELESS}, ref_wf_finder_kwargs=note)
+                                          likelihood_kwargs={"dlnl_marginalized_threshold": HOPELESS, "coherent_score": {"lookup_table": {"d_luminosity_prior_name": "comoving"}}},
+                                          ref_wf_finder_kwargs=note)
     like = post.likelihood
     like.waveform_generator.lalsimulation_commands = LVK
     exact, like.gave_up = like.lnlike_and_metadata, 0
@@ -217,6 +219,7 @@ def main():
     a.add_argument("--live", type=int, default=500); a.add_argument("--strict", action="store_true")
     a.add_argument("--filter", type=int, default=32)      # seconds. If a detector goes off soon after the merger, its recording is faded out over half of this
     a.add_argument("--net", type=int, default=0); a.add_argument("--most", type=int, default=30000)
+    a.add_argument("--as-told", action="store_true")      # skip the check for bangs and rumbles. GW241127 is so loud that it sets it off itself
     a.add_argument("--inject"); a.add_argument("--offset", type=float, default=0.0); a.add_argument("--seed", type=int, default=1)
     a = a.parse_args()
     out, t0 = pathlib.Path(a.out), time.time()
@@ -224,7 +227,7 @@ def main():
     np.random.seed(a.seed)
     ev, dets, low = load(a.raw, a.event, a.gps + a.offset, a.dets, a.fmin, a.mute, a.filter)
     use, loudest, rumble = quiet_ones(ev, dets, low)
-    if use != dict(zip(dets, low)):
+    if use != dict(zip(dets, low)) and not a.as_told:
         print("detectors we use, from which note:", use, "because of a bang, a rumble or a spoiled noise curve:", loudest, rumble, flush=True)
         ev, dets, low = load(a.raw, a.event, a.gps + a.offset, "".join(use), ",".join(str(use.get(d, 20)) for d in "HLV"), a.mute, a.filter)
     truth = json.load(open(a.inject)) if a.inject else None
@@ -233,8 +236,8 @@ def main():
     s, w, tried, evidence = cast_net(post, ev, low, a) if a.net else follow_nose(post, out, a)
     gave_up = post.likelihood.gave_up
     simple = simple_weights(post, s, w, np.random.default_rng(a.seed))
-    chi, q, far = effective(s).to_numpy(), (s["m2"] / s["m1"]).to_numpy(), s["d_luminosity"].to_numpy()
-    flat, w, simple = w, expanding(w, far), expanding(simple, far)
+    chi, q = effective(s).to_numpy(), (s["m2"] / s["m1"]).to_numpy()
+    flat = standing_still(w, *(s[k].to_numpy() for k in ("lnl", "h_h", "d_luminosity")))
     np.savez_compressed(out / "samples.npz", weights=w, weights_simple=simple, weights_flat=flat, chi_eff=chi, q=q,
                         **{k: s[k].to_numpy() for k in s.columns if k != "weights" and s[k].dtype.kind in "fiu"})
     res = {"event": a.event, "detectors": dets, "loudest sample nearby (1 = usual noise)": loudest, "energy in the noisiest band nearby (1 = usual)": rumble, "lowest note (Hz)": low, "muted": a.mute, **({"method": "net"} if a.net else {"method": "nautilus", "live points": a.live}),
