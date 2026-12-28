@@ -89,3 +89,6 @@ one is measured.
 - **28 December, 00:36 UTC.** Two extra tests for GW241110, thought of after we knew its answer (`code/out_of_tune.py`): weigh our samples again with
   LVK's own noise curves, and with small random errors in the tuning of the detectors, as large as LVK says they may be. No pass or fail here.
   We report how far the answer moves.
+- **28 December, 01:20 UTC.** A second look at the false alarm test, also an extra. The 1,000 ordinary mergers were measured with a fast yardstick,
+  because the full measurement would take weeks. So we take the ten with the largest edges and measure them with the full method
+  (`--net 1000`), as we did with GW241110. How many still look as backwards as GW241110 does? The official count stays 3 of 1,000.

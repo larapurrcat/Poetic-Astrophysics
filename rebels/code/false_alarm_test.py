@@ -12,8 +12,11 @@ Usage: python false_alarm_test.py RAW_DIR SAMPLES.npz OUT.json FAKES.csv [HOW_MA
 SAMPLES.npz comes from measure.py. PART OF_PARTS splits the work, for example "0 4" to "3 4"; "add" puts the parts together:
        python false_alarm_test.py add OUT.json FAKES.csv PART0.csv PART1.csv ...
 LOUDNESS (a second run, not the main one) moves every fake nearer or farther until its signal-to-noise ratio is this number.
+       python false_alarm_test.py again FAKES.csv SAMPLES.npz OUT_DIR [HOW_MANY]
+writes the fakes with the largest edges down for measure.py, to measure them the slow way too: OUT_DIR/*.json for --inject, and one
+line with chirp mass and offset for each.
 """
-import csv, json, sys
+import csv, json, os, sys
 from wave_wall import F, SECONDS, Recording, Wall, pairs_like          # before numpy: it limits numpy to one core, which is much faster here
 import numpy as np
 
@@ -92,5 +95,17 @@ def add(out, table, *parts):
     print(json.dumps(total(real, rows), indent=1))
 
 
+def again(table, samples, out, n="10"):
+    s = np.load(samples)
+    rows = sorted(csv.DictReader(open(table)), key=lambda r: -float(r["edge"]))[:int(n)]
+    for k, r in enumerate(rows):
+        i = int(np.argmin(abs(s["chi_eff"] - float(r["true chi_eff"])) + abs(s["q"] - float(r["true q"]))))
+        when = float(r["seconds from GW241110"])
+        truth = {x: float(s[x][i]) for x in ["m1", "m2", "s1z", "s2z", "s1x_n", "s1y_n", "s2x_n", "s2y_n", "d_luminosity", "iota", "phi_ref", "psi", "ra", "dec", "f_ref", "l1", "l2"]}
+        truth["ra"] = (truth["ra"] + 2 * np.pi * when / 86164.0905) % (2 * np.pi)       # the sky turns between GW241110 and the fake
+        json.dump(truth, open(os.path.join(out, f"{k:02d}.json"), "w"), indent=1)
+        print(f"{k:02d}", round(float(s["mchirp"][i]), 1), when)
+
+
 if __name__ == "__main__":
-    add(*sys.argv[2:]) if sys.argv[1] == "add" else main(*sys.argv[1:])
+    {"add": add, "again": again}[sys.argv[1]](*sys.argv[2:]) if sys.argv[1] in ("add", "again") else main(*sys.argv[1:])
