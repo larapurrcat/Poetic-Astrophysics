@@ -38,11 +38,12 @@ def fair_weights(d, chi, mchirp, loudness, q_min=0.3, pool=None, each_ln=False):
     EACH_LN: chirp masses drawn evenly in ln instead of evenly."""
     q, mc, x = d["q"], d["mchirp"], d["chi_eff"]
     pool = pool or random_chi(q_min)
-    w = d["weights_flat" if "weights_flat" in d else "weights"] / (mc * q ** -1.2 * (1 + q) ** 0.4) / np.interp(x, *pool)
+    inside = (q > q_min) * (x > chi[0]) * (x < chi[1]) * (mc > mchirp[0]) * (mc < mchirp[1])     # where the fakes come from. Nothing else counts
+    w = d["weights_flat" if "weights_flat" in d else "weights"] / (mc * q ** -1.2 * (1 + q) ** 0.4) / np.where(inside, np.interp(x, *pool), 1)
     w = w * all_distances(d, loudness if callable(loudness) else lambda rho: (rho > loudness[0]) & (rho < loudness[1]))
     if each_ln:
         w = w / mc
-    w = w * (q > q_min) * (x > chi[0]) * (x < chi[1]) * (mc > mchirp[0]) * (mc < mchirp[1])
+    w = w * inside
     return w / w.sum()
 
 
