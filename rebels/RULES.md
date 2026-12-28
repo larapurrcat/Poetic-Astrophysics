@@ -124,3 +124,12 @@ one is measured.
 - **28 December, 03:50 UTC. For the record.** The three runs of GW241127 agree (99.6, 98.4 and 99.6% backwards) and together are worth 438 independent samples: chi_eff -0.19
   (-0.35 to -0.07), 99.3% backwards, 89% clearly. The noise-curve test is done for all seven (`results/checks/noise_curves.json`). With LVK's noise curves our program comes within
   0.03 of LVK's middle value for every one of them, also for the two where we differ with our own.
+- **28 December, 04:15 UTC. We did not assume the same distances as LVK.** 23 of the first 26 mergers with a published answer (the test in [FAINT_RULES.md](FAINT_RULES.md)) came out a little
+  further forwards than LVK has them, by 0.045 on average. That is small, but it is too regular to be luck. The reason: we say that we start from the same assumptions as LVK, and for
+  the distance that was not true. Our program (cogwheel) takes a universe that stands still, where mergers simply grow in number with the volume. LVK lets the universe expand, which
+  makes far mergers rarer. We checked that in LVK's own settings files. It matters because the same loudness can come from a lighter pair nearby or a heavier one far away, and
+  on paper heavier goes along with more forward spin. Weighed with LVK's assumption, the 26 differ by 0.017 on average.
+  **What changes:** every answer of `measure.py` is weighed with LVK's distances from now on, and so are the answers we already have (`code/distances.py`). This is arithmetic on
+  the samples, nothing is measured again, and the old weights stay in the files. The score of our practice runs does not change, because it always used the assumptions the fakes were drawn from.
+  **What we know as we write this:** the effect on the 26, nothing else. We have not looked at the seven. The far ones can only come out a little more backwards, which is the direction we
+  would like, so we will show both numbers for every one of them.
