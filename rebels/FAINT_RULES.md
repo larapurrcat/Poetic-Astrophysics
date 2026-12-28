@@ -106,3 +106,9 @@ side it helps.
   Four of the 40 noise signals. We looked at the noise only. No spin of the 82 or of the noise signals has been measured.
 - **28 December 2026, 04:41 UTC. How the 50 fakes are scored.** Two repairs in the score, found on the first seven fakes. The list of loudnesses that the fakes copy stopped at 20, but one of our signals has 23, so one fake
   (the loud one) could not be scored at all. And the score now judges each sample over all distances (`code/fair.py`, see [RULES.md](RULES.md), 04:41 UTC). The fakes, the measurements and the rule (at least 40 of 50) stay the same.
+- **28 December 2026, 05:08 UTC. One overtone of very heavy pairs.** We asked LAL, the program that computes the waves, for the overtones in four separate calls, which is what cogwheel does. While making that faster we
+  compared the four calls with a single call for everything, which is how LVK does it. Up to about 140 suns (both holes together, as seen on Earth) the two agree to a millionth. Above that, the overtone with m = 1 came
+  out wrong when we asked for it on its own. The wave as a whole was then off by about 1%, in single cases by up to 24%. From now on all overtones come out of one call, with `code/split_waves.c` listening in.
+  Those are exactly LVK's waves, and they take half the time.
+  **Whom it concerns:** the 12 known mergers above 140 suns and the four such fakes among the 18 measured so far. All 16 are measured again and count as they come out. The old answers stay on record in
+  `results/checks/heavy_old_waves.json`. None of the 82 has been measured.

@@ -17,10 +17,11 @@ Usage: python measure.py RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR [--fmin H,L,V] [--
 --net uses our second method (rounds.py) in place of nautilus and stops when the answer is worth ENOUGH independent samples.
 RAW_DIR/EVENT holds H_EVENT.hdf5, L_EVENT.hdf5 and, if Virgo was on, V_EVENT.hdf5 (cogwheel's data.download_timeseries).
 CHIRP_MASS (suns, as seen on Earth) only tells the search where to start. Needs: pip install cogwheel-pe.
+Twice as fast, and with exactly LVK's waves for very heavy pairs, if split_waves.c is compiled and loaded first (two commands, in that file).
 Writes OUT_DIR/samples.npz (weights: our answer, weights_simple: with the simpler recipe, weights_flat: in a universe that stands still) and
 OUT_DIR/result.json.
 """
-import argparse, json, logging, os, pathlib, time, warnings
+import argparse, ctypes, json, logging, os, pathlib, time, warnings
 os.environ.setdefault("LAL_DEBUG_LEVEL", "0")
 os.environ.setdefault("HDF5_USE_FILE_LOCKING", "FALSE")
 for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -40,19 +41,47 @@ HOPELESS = 12.0                          # samples that fit this much worse (ln 
 N_AGAIN = 2000                           # samples that are weighed again with the simpler recipe
 NEARBY, BANG, RUMBLE = 2.0, 20.0, 3.0    # within 2 s of the merger: a sample 20 times louder than the usual noise is a bang, a band of notes with 3 times the usual energy
 BANDS = ((20, 30), (30, 40), (40, 60), (60, 120), (120, 300))    # (Hz) is a rumble. A detector with a bang, or a rumble above 60 Hz, is left out. Otherwise it starts above the rumble
+LISTENER = ctypes.CDLL(None) if hasattr(ctypes.CDLL(None), "listen_start") else None    # split_waves.c, optional: all overtones from one call
 HEAVY, LOW_NOTE = 16.0, 20.0             # above this chirp mass (suns) the spins are described at the moment the pair sings this note (Hz), as LVK does
 
 
+def one_call(f, par, approximant, modes, lal_dic):
+    """All overtones from a single call, if split_waves.c is listening. LAL turns the finished sum by one last angle, so the parts are turned the same way."""
+    notes, names = np.zeros((8, 2, len(f)), complex), (ctypes.c_int * 8)()
+    LISTENER.listen_start(ctypes.c_void_p(notes.ctypes.data), ctypes.c_size_t(len(f)))
+    try:
+        total = waveform.compute_hplus_hcross(f, par, approximant, modes, lal_dic)
+    finally:
+        n = LISTENER.listen_stop(names)
+    if sorted(names[:n]) != sorted(10 * l + m for l, m in modes):
+        return None
+    (p, c), size = notes[n - 1], (np.abs(notes[n - 1]) ** 2).sum()
+    cos, sin = np.vdot(p, total[0]) + np.vdot(c, total[1]), np.vdot(c, total[0]) - np.vdot(p, total[1])
+    cos, sin = cos.real / size, sin.real / size
+    return {(name // 10, name % 10): np.array([cos * p + sin * c, cos * c - sin * p]) for name, (p, c) in zip(names, np.diff(notes[:n], axis=0, prepend=0))}
+
+
+def four_calls(f, par, approximant, modes, lal_dic):
+    """Overtones with the same m are only ever added up, so we ask for them together. On its own the overtone with m = 1 comes out wrong for very heavy pairs (LAL then
+    follows the wobble for too short a time), so we ask for it together with the highest one, and take that off again."""
+    def ask(*some):
+        return waveform.compute_hplus_hcross(f, par, approximant, [mode for mode in modes if mode[1] in some], lal_dic)
+    top = max(m for _, m in modes)
+    by_m = {top: ask(top)}
+    out = {}
+    for l, m in modes:
+        if m not in by_m:
+            by_m[m] = ask(1, top) - by_m[top] if m == 1 else ask(m)
+        out[l, m] = np.zeros_like(by_m[m]) if any(done == m for _, done in out) else by_m[m]
+    return out
+
+
 def one_note_lower(f, par, approximant, modes, lal_dic=None):
-    """LVK's recipe wants its reference note to be at least twice the lowest note we ask for. If it is not, ask for one lower note and leave that out.
-    Overtones with the same m are only ever added up, so we ask for them together: the same wave with less work."""
-    low, out = par["f_ref"] < 2 * f[0], {}
-    ask = np.r_[par["f_ref"] / 2, f] if low else f
-    for m in dict.fromkeys(m for _, m in modes):
-        first, *others = [mode for mode in modes if mode[1] == m]
-        out[first] = waveform.compute_hplus_hcross(ask, par, approximant, [first, *others], lal_dic)[:, int(low):]
-        out.update({mode: np.zeros_like(out[first]) for mode in others})
-    return {mode: out[mode] for mode in modes}
+    """LVK's recipe wants its reference note to be at least twice the lowest note we ask for. If it is not, ask for one lower note and leave that out."""
+    low = par["f_ref"] < 2 * f[0]
+    f = np.r_[par["f_ref"] / 2, f] if low else f
+    out = LISTENER and one_call(f, par, approximant, modes, lal_dic) or four_calls(f, par, approximant, modes, lal_dic)
+    return {mode: out[mode][:, int(low):] for mode in modes}
 
 
 waveform.APPROXIMANTS["IMRPhenomXPHM"] = waveform.APPROXIMANTS["IMRPhenomXPHM"]._replace(hplus_hcross_by_mode_func=one_note_lower)

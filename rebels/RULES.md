@@ -138,3 +138,6 @@ one is measured.
   answer had shrunk to a single sample. Now each sample is judged over all distances, which is a sum we can simply do. The average answer is the same, the noise is much smaller.
   **What it changes here:** our second method still has 18 of 20, with the same two misses. Our first method drops from 16 of 19 to **15 of 19**: it misses the three fakes that spin most backwards.
   So with a better score it would not even have passed. We had replaced it already.
+- **28 December, 05:08 UTC. One overtone of very heavy pairs.** Above about 140 suns our program got one overtone slightly wrong (the story is in [FAINT_RULES.md](FAINT_RULES.md), 05:08 UTC). None of our seven is
+  that heavy: the heaviest, GW241225, has 132 suns as seen on Earth. We checked 40 samples of each of the seven. Their waves differ from LVK's by about a millionth, so nothing here is measured again. Neither are the
+  practice runs, which have GW241110's 28 suns.
