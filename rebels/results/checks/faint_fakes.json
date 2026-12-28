@@ -232,19 +232,19 @@
    "true m1": 37.3,
    "loudness": 7.31,
    "chi_eff": [
-    -0.555,
-    -0.004,
-    0.318
+    -0.459,
+    0.001,
+    0.32
    ],
-   "backwards": 0.5182,
-   "clearly": 0.2476,
+   "backwards": 0.4992,
+   "clearly": 0.281,
    "suspect": false,
    "fair": [
-    -0.601,
-    -0.555,
-    -0.104
+    -0.609,
+    -0.549,
+    -0.089
    ],
-   "share below the truth": 0.813
+   "share below the truth": 0.786
   },
   {
    "fake": "11",
@@ -274,19 +274,19 @@
    "true m1": 55.4,
    "loudness": 7.68,
    "chi_eff": [
-    -0.623,
-    -0.001,
-    0.412
+    -0.376,
+    0.019,
+    0.487
    ],
-   "backwards": 0.5012,
-   "clearly": 0.3448,
+   "backwards": 0.4645,
+   "clearly": 0.2808,
    "suspect": false,
    "fair": [
-    -0.553,
-    -0.254,
-    0.24
+    -0.61,
+    -0.336,
+    0.22
    ],
-   "share below the truth": 0.384
+   "share below the truth": 0.473
   },
   {
    "fake": "13",
@@ -335,21 +335,21 @@
    "recording": "GW250815_155141",
    "true chi_eff": -0.294,
    "true m1": 61.2,
-   "loudness": 8.12,
+   "loudness": 8.14,
    "chi_eff": [
-    -0.338,
-    0.059,
-    0.384
+    -0.329,
+    0.054,
+    0.378
    ],
-   "backwards": 0.3621,
-   "clearly": 0.2159,
+   "backwards": 0.387,
+   "clearly": 0.2251,
    "suspect": false,
    "fair": [
-    -0.553,
-    0.021,
-    0.365
+    -0.506,
+    -0.032,
+    0.362
    ],
-   "share below the truth": 0.209
+   "share below the truth": 0.283
   },
   {
    "fake": "16",
@@ -358,19 +358,19 @@
    "true m1": 77.5,
    "loudness": 10.43,
    "chi_eff": [
-    -0.36,
-    -0.042,
-    0.211
+    -0.417,
+    -0.064,
+    0.202
    ],
-   "backwards": 0.6171,
-   "clearly": 0.3661,
+   "backwards": 0.6482,
+   "clearly": 0.4191,
    "suspect": false,
    "fair": [
-    -0.542,
-    -0.2,
-    0.198
+    -0.507,
+    -0.327,
+    0.15
    ],
-   "share below the truth": 0.373
+   "share below the truth": 0.572
   },
   {
    "fake": "17",
@@ -463,19 +463,19 @@
    "true m1": 120.1,
    "loudness": 9.03,
    "chi_eff": [
-    -0.281,
-    0.068,
-    0.404
+    -0.283,
+    0.031,
+    0.34
    ],
-   "backwards": 0.3681,
-   "clearly": 0.1836,
+   "backwards": 0.4413,
+   "clearly": 0.2365,
    "suspect": false,
    "fair": [
-    -0.557,
-    -0.026,
-    0.348
+    -0.505,
+    -0.027,
+    0.336
    ],
-   "share below the truth": 0.364
+   "share below the truth": 0.32
   },
   {
    "fake": "22",
@@ -925,19 +925,19 @@
    "true m1": 109.6,
    "loudness": 8.43,
    "chi_eff": [
-    -0.354,
-    0.047,
-    0.452
+    -0.319,
+    0.043,
+    0.461
    ],
-   "backwards": 0.4252,
-   "clearly": 0.2158,
+   "backwards": 0.4283,
+   "clearly": 0.2313,
    "suspect": false,
    "fair": [
-    -0.462,
-    -0.046,
-    0.34
+    -0.334,
+    0.014,
+    0.326
    ],
-   "share below the truth": 0.905
+   "share below the truth": 0.931
   },
   {
    "fake": "44",

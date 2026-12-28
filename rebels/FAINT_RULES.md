@@ -143,3 +143,6 @@ side it helps.
 - **28 December 2026, 09:13 UTC. The noise signals get the same second chance.** Five of the 40 noise signals are measured so far. One of them, GW240629_074801, passes the cut (98% backwards, 98% clearly), but its answer
   rests on only three independent samples. **What changes:** the rule from 08:31 now holds for the noise signals too. Every one with fewer than 100 independent samples gets a longer run, whatever it says, and
   the table joins both runs. Noise is judged exactly like the 82, or the comparison would not be fair.
+- **28 December 2026, 09:23 UTC. The repeats, first half.** The six fakes are measured again with the repaired reference (the error of the shortcut is now 0.015 or less). The score stays the same: 43 of 50, with the same seven misses,
+  and the same three suspects among them. GW240408_081753 is measured again too, and it stays a suspect: -0.44 (-0.59 to -0.22), 99% backwards and 99% clearly, from 34 independent samples. So it gets the full treatment, and four
+  more of the 82 are still running.
