@@ -159,6 +159,10 @@ def suspects(runs, glitches, out):
                      "how badly the bands of notes agree with the fit (1 = fine)": {d: round(s["chisq"], 2) for d, s in dets.items()}}
         if {"H1", "L1"} <= set(heard):
             res[name]["share of real mergers this lopsided"] = round(lopsided(*sorted((heard["H1"], heard["L1"]), reverse=True)), 4)
+        proof = {t: a["ln evidence"] for t, a in tests.items() if t == "full" or t.startswith("only_")}
+        res[name]["ln evidence"] = proof
+        if len(proof) == 3:                                                          # the louder detector alone against the same merger in both
+            res[name]["odds that the quieter detector heard the same merger, not just noise"] = float(f"{np.exp(proof['full'] - max(v for t, v in proof.items() if t != 'full')):.2g}")
     json.dump(res, open(out, "w"), indent=1)
     print(json.dumps(res, indent=1))
 

@@ -146,3 +146,9 @@ side it helps.
 - **28 December 2026, 09:23 UTC. The repeats, first half.** The six fakes are measured again with the repaired reference (the error of the shortcut is now 0.015 or less). The score stays the same: 43 of 50, with the same seven misses,
   and the same three suspects among them. GW240408_081753 is measured again too, and it stays a suspect: -0.44 (-0.59 to -0.22), 99% backwards and 99% clearly, from 34 independent samples. So it gets the full treatment, and four
   more of the 82 are still running.
+- **28 December 2026, 09:39 UTC. A second witness.** All five repeats are in. Of the four others none is a suspect (GW240411_074140 is now 69% backwards), so GW240408_081753 stands alone. The first two answers of its full treatment
+  are in as well: Hanford alone says 99% backwards, Livingston alone 49%. That gave us an idea for one more test, so we thought of it *after* seeing those two numbers, and it cannot change the words we agreed on above.
+  **The question:** does the second detector make the case for a merger stronger? Our program works out how much better a merger explains the recording than plain noise does (the evidence). We compare the evidence of all detectors
+  together with that of the better LIGO detector alone. For GW241110 the others make the case two million times stronger. A bang in one detector should gain nothing.
+  **What a real merger does, and what noise does:** we measure the six known faint mergers closest in weight to GW240408 (chirp mass, our own measurement, both LIGO detectors on) with each LIGO detector alone:
+  GW250711_032725, GW240824_205609, GW240618_071627, GW241125_010116, GW240527_183429 and GW241229_155844. And once all 40 noise signals are measured, the six of them that are closest in weight, picked the same way.
