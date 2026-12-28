@@ -189,7 +189,28 @@ Half-heard signals have been searched before us. Haden Wasserbaech ([@spartanhad
 Williams and Williams ([2611.16985](https://arxiv.org/abs/2611.16985)) measured 29 signals like these from an earlier season.
 
 ## 6. Our own search, without LVK's lists
-The rules are written ([SEARCH_RULES.md](SEARCH_RULES.md)), and the lot fell on four days of June 2025. The search itself has not run yet (28 December 2026).
+Everything above starts from a list that LVK made. So we also took raw recordings that nobody had chosen, and listened to all of them ourselves before we opened any list ([rules](SEARCH_RULES.md), `code/search/`).
+A lottery picked the days: 13 to 21 June 2025, 115 recordings, 3.93 days with both LIGO detectors on. Our search gives backwards pairs as much room as ordinary ones. We do not tell it that they are rare.
+
+![What noise makes, what we heard in four days, and how loud our seven are for the same search](figures/our_search.png)
+
+**A silent week.** We heard nothing that noise could not make: no find, no maybe. We saved that empty list first and then opened LVK's. It is empty too. LVK has not published a single merger from those days, and none of its half-heard signals
+that we listened to is more likely real than noise. Two or three mergers would have been normal. The lottery gave us one of the quiet stretches, which happen about one time in ten.
+
+**What is an empty list worth?** We had hidden 200 fake mergers in ten of the recordings. Above a loudness of 10 our search heard 98 of 110, and backwards pairs are about as easy to find as ordinary ones:
+
+| Loudness | Backwards (chi_eff below -0.1) | The others |
+|---|---|---|
+| 7 to 8.5 | 4 of 14 | 3 of 18 |
+| 8.5 to 10 | 17 of 28 | 11 of 30 |
+| 10 to 12 | 29 of 33 | 20 of 22 |
+| 12 to 14 | 28 of 33 | 21 of 22 |
+
+**Would it hear a real rebel?** A silent week cannot tell, so we added one more test. The same search, unchanged, listened to the 68 minutes around each of our seven, without a hint. It hears all seven, each as the loudest thing in its recording.
+Five are finds. GW241110 and GW230723, the two that sound quietest to it, are maybes: for a search as simple as ours, noise makes something this loud once in 15 days and once in 5 days. We knew where the seven are, so this is no discovery.
+It shows that a program written from scratch, which has never seen a list, points at the same moments.
+
+**What would a bigger search take?** These four days kept one processor core busy for five hours. All 221 days of O4b and O4c with both detectors on would keep a computer like ours (four cores) busy for about three days.
 
 ## 7. Where rebels live (published by others first)
 How spins change with mass is **not our discovery**. LVK's population papers ([2605.27226](https://arxiv.org/abs/2605.27226),
@@ -262,6 +283,10 @@ Our measurements disagreed with known answers more than once. Each time the faul
   signal that had made our list: GW240408_081753 went from -0.57 and 100% clearly backwards to -0.44 and 99%, and in the longer run from 100% to 87%. What gave it away was the best fit, which was far better in the quick calculation than in the slow, exact one. The reference is now made with a recipe that cannot turn over.
   We then checked every measurement we had made against the exact calculation (`code/shortcut_check.py`). GW241110, the other six, the practice run and the 29 known mergers were never affected. Five of the 82
   half-heard signals and six of the 50 fakes were, and all eleven were measured again. The old answers are in `results/checks/flipped_reference.json`.
+- **Our net missed a corner.** A short, heavy chirp can be told in two ways that fit almost equally well: two similar holes that spin backwards, seen from above, or an unequal pair whose orbit wobbles,
+  seen from the side. It is like a shadow on the wall that two quite different things could cast. The second story often fits a little better, but it hides in a narrow corner, and our net rarely landed there. So some heavy
+  signals came out too backwards, and nothing in the output gave it away. One close call did: GW240411_074140 looked weaker each time we checked, 69% backwards at first and 55% in the end. Now a hundred scouts explore every
+  corner before the net is thrown (`code/rounds.py`). We tested that on a puzzle whose answer we know (`code/two_stories.py`), then measured all the half-heard signals, the fakes and the noise again, and the seven as well.
 
 ## 11. What changed since the first version
 - **"Firm" is gone.** GW241110 is the strongest candidate, not a firm detection of a backwards pair.

@@ -69,3 +69,6 @@ to learn what a bigger search would take.
   one time in ten. So the two empty lists agree, but they cannot show that our search hears real mergers.
   **One more test, added now that we know this.** The same search, unchanged, runs over the recordings of our seven, 68 minutes each. Does it hear them without a hint? The false alarm rates come from the 425 days of shifted time above.
   We know where the seven are, so this only shows what the search can hear. It is no discovery. *What we know as we write this:* the first version of the search put GW241110 first in its 68 minutes. The other six have not been searched.
+- **28 December 2026, 13:47 UTC. Both tests are done.** *The 200 hidden mergers* (`results/search/hidden_mergers.csv`): above a loudness of 10 we hear 98 of 110 (finds and maybes together), below it 35 of 90. Backwards pairs: 78 of 108, the others: 55 of 92.
+  *The recordings of the seven* (`results/search/the_seven.json`): the search hears all seven, each as the loudest candidate in its 68 minutes, and nothing else there passes our lines. Five are finds, GW241110 (one false alarm in 15 days) and
+  GW230723 (one in 5 days) are maybes. There is no find to measure, so this file is complete.

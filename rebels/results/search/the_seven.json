@@ -1,0 +1,93 @@
+[
+ {
+  "name": "GW230723_101834",
+  "clean_loudness": 8.13,
+  "false_alarms_per_day": 0.198,
+  "quieter_than_this": false,
+  "hanford": 7.61,
+  "livingston": 5.4,
+  "chirp_mass": 13.41,
+  "mass_ratio": 0.33,
+  "chi_eff": -0.2,
+  "place_in_its_recording": 1,
+  "kind": "maybe"
+ },
+ {
+  "name": "GW240920_073424",
+  "clean_loudness": 10.64,
+  "false_alarms_per_day": 0.00236,
+  "quieter_than_this": true,
+  "hanford": 9.44,
+  "livingston": 7.83,
+  "chirp_mass": 21.15,
+  "mass_ratio": 0.73,
+  "chi_eff": 0.05,
+  "place_in_its_recording": 1,
+  "kind": "find"
+ },
+ {
+  "name": "GW241110_124123",
+  "clean_loudness": 8.34,
+  "false_alarms_per_day": 0.0683,
+  "quieter_than_this": false,
+  "hanford": 6.9,
+  "livingston": 6.5,
+  "chirp_mass": 11.4,
+  "mass_ratio": 0.6,
+  "chi_eff": -0.34,
+  "place_in_its_recording": 1,
+  "kind": "maybe"
+ },
+ {
+  "name": "GW241127_061008",
+  "clean_loudness": 28.71,
+  "false_alarms_per_day": 0.00236,
+  "quieter_than_this": true,
+  "hanford": 24.8,
+  "livingston": 18.07,
+  "chirp_mass": 31.39,
+  "mass_ratio": 0.38,
+  "chi_eff": -0.61,
+  "place_in_its_recording": 1,
+  "kind": "find"
+ },
+ {
+  "name": "GW241225_082815",
+  "clean_loudness": 14.89,
+  "false_alarms_per_day": 0.00236,
+  "quieter_than_this": true,
+  "hanford": 10.6,
+  "livingston": 14.58,
+  "chirp_mass": 46.01,
+  "mass_ratio": 0.45,
+  "chi_eff": -0.27,
+  "place_in_its_recording": 1,
+  "kind": "find"
+ },
+ {
+  "name": "GW250813_021200",
+  "clean_loudness": 17.28,
+  "false_alarms_per_day": 0.00236,
+  "quieter_than_this": true,
+  "hanford": 16.71,
+  "livingston": 11.7,
+  "chirp_mass": 20.98,
+  "mass_ratio": 0.32,
+  "chi_eff": -0.81,
+  "place_in_its_recording": 1,
+  "kind": "find"
+ },
+ {
+  "name": "GW250818_020858",
+  "clean_loudness": 10.44,
+  "false_alarms_per_day": 0.00236,
+  "quieter_than_this": true,
+  "hanford": 9.5,
+  "livingston": 5.18,
+  "chirp_mass": 13.81,
+  "mass_ratio": 0.4,
+  "chi_eff": -0.13,
+  "place_in_its_recording": 1,
+  "kind": "find"
+ }
+]
