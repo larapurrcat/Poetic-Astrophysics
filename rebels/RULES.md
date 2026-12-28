@@ -110,3 +110,9 @@ one is measured.
   **What is measured again:** GW250813, GW241225, GW241127, GW240920 and the five heavy ones of the known mergers that were done. The first answers stay on record
   in `results/checks/heavy_first_try.json`. **What stays:** GW241110, its 20 fakes, GW230723 and GW250818. They are light, and their note lies well inside the reach.
   Yes, we went looking because our answer differed from LVK's. So we fix the rule here before we see the new answer: whatever comes out for these four now is what we report.
+- **28 December, 03:05 UTC. Two things we decided after seeing GW241225's new answer.** It came out at 71% backwards, where LVK's data say 92% with the same
+  waveform. We keep our number (rule 5). (1) The test with LVK's noise curves was planned for GW241110 only. We now do it for all seven, to see where such a gap can
+  come from. It is a diagnosis: it changes no answer. (2) Our own measurement now counts in the grades, like every other test, and it can only lower a grade.
+  GW241225 goes from leaning to open because of it. When we wrote this, GW241127 and GW240920 were still running.
+  And a fault in `code/out_of_tune.py`, found the same night: it compared LVK's curves with a fresh, slightly noisy copy of our own fits instead of the fits the
+  answer was made with. For one event (GW230723) a single wave then outweighed all the others. All these tests are run again with the corrected script.
