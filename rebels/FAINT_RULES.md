@@ -90,3 +90,9 @@ side it helps.
   had not been measured. In a third case, the known merger GW250319_062536, Hanford went off 1.5 s after the merger. That is too close for us: we measure it
   without Hanford and count it as it comes out. We went looking because an answer differed from LVK's, so whatever GW240507_041632 says now is what counts. The
   first answer stays on record in `results/checks/first_try_without_livingston.json`.
+- **28 December 2026, 04:13 UTC. A detector that is restless.** The known merger GW250702_133200 could not be measured at all: our program stopped with an error. Hanford had a
+  storm four seconds after the merger, 480 times louder than its usual noise. Our rule about bangs looks only two seconds around the merger, so Hanford stayed in, although its
+  noise there was already 2.5 times the usual. **What changes:** a detector is also left out if its noise within two seconds of the merger is more than 1.25 times
+  the usual. We chose that number after looking at the noise, not at any spin: everywhere else in our lists it is between 0.95 and 1.1 times the usual, except where the old
+  rule already applies. So GW250702_133200 is measured with Livingston alone and counts as it comes out.
+  Also new, speed only: overtones that are added up anyway are now computed together (the waves agree to 15 digits).

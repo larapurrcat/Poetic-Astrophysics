@@ -35,16 +35,20 @@ RECIPE = "SimInspiralWaveformParamsInsertPhenomXPrecVersion"
 LVK, SIMPLE = ((RECIPE, 320),), ((RECIPE, 102),)
 HOPELESS = 12.0                          # samples that fit this much worse (ln likelihood) than the best get a rough answer only
 N_AGAIN = 2000                           # samples that are weighed again with the simpler recipe
-BANG, NEARBY = 20.0, 2.0                 # a detector that has a sample this many times louder than its usual noise within this many seconds is left out
+BANG, RESTLESS, NEARBY = 20.0, 1.25, 2.0 # a detector is left out if within 2 s of the merger one sample is 20 times louder than its usual noise, or all of them are 1.25 times louder
 HEAVY, LOW_NOTE = 16.0, 20.0             # above this chirp mass (suns) the spins are described at the moment the pair sings this note (Hz), as LVK does
 
 
 def one_note_lower(f, par, approximant, modes, lal_dic=None):
-    """LVK's recipe wants its reference note to be at least twice the lowest note we ask for. If it is not, ask for one lower note and leave that out."""
-    if par["f_ref"] >= 2 * f[0]:
-        return waveform.compute_hplus_hcross_by_mode(f, par, approximant, modes, lal_dic)
-    low = waveform.compute_hplus_hcross_by_mode(np.r_[par["f_ref"] / 2, f], par, approximant, modes, lal_dic)
-    return {mode: h[:, 1:] for mode, h in low.items()}
+    """LVK's recipe wants its reference note to be at least twice the lowest note we ask for. If it is not, ask for one lower note and leave that out.
+    Overtones with the same m are only ever added up, so we ask for them together: the same wave with less work."""
+    low, out = par["f_ref"] < 2 * f[0], {}
+    ask = np.r_[par["f_ref"] / 2, f] if low else f
+    for m in dict.fromkeys(m for _, m in modes):
+        first, *others = [mode for mode in modes if mode[1] == m]
+        out[first] = waveform.compute_hplus_hcross(ask, par, approximant, [first, *others], lal_dic)[:, int(low):]
+        out.update({mode: np.zeros_like(out[first]) for mode in others})
+    return {mode: out[mode] for mode in modes}
 
 
 waveform.APPROXIMANTS["IMRPhenomXPHM"] = waveform.APPROXIMANTS["IMRPhenomXPHM"]._replace(hplus_hcross_by_mode_func=one_note_lower)
@@ -63,10 +67,11 @@ def load(raw, event, gps, dets="HLV", fmin="20,20,20", mute=None, whiten=32):
 
 
 def quiet_ones(ev, dets):
-    """The detectors without a bang close to the merger, and the loudest sample of each (1 = the usual noise)."""
-    near = np.abs(ev.times - ev.tcoarse) < NEARBY
-    loudest = np.abs(ev.get_whitened_td(ev.strain)[:, near]).max(1)
-    return "".join(d for d, x in zip(dets, loudest) if x < BANG) or dets, {d: round(float(x), 1) for d, x in zip(dets, loudest)}
+    """The detectors that are neither banging nor restless close to the merger, the loudest sample of each and its noise there (1 = the usual noise)."""
+    x = ev.get_whitened_td(ev.strain)[:, np.abs(ev.times - ev.tcoarse) < NEARBY]
+    loudest, noise = np.abs(x).max(1), x.std(1)
+    return ("".join(d for d, a, b in zip(dets, loudest, noise) if a < BANG and b < RESTLESS) or dets,
+            *({d: round(float(v), n) for d, v in zip(dets, y)} for y, n in ((loudest, 1), (noise, 2))))
 
 
 def hide(ev, truth):
@@ -165,9 +170,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     np.random.seed(a.seed)
     ev, dets, low = load(a.raw, a.event, a.gps + a.offset, a.dets, a.fmin, a.mute, a.filter)
-    quiet, loudest = quiet_ones(ev, dets)
+    quiet, loudest, noise = quiet_ones(ev, dets)
     if quiet != dets:
-        print("left out because of a bang:", *set(dets) - set(quiet), loudest, flush=True)
+        print("left out because of a bang or a restless stretch:", *set(dets) - set(quiet), loudest, noise, flush=True)
         ev, dets, low = load(a.raw, a.event, a.gps + a.offset, quiet, a.fmin, a.mute, a.filter)
     truth = json.load(open(a.inject)) if a.inject else None
     loud = hide(ev, truth) if truth else None
@@ -178,7 +183,7 @@ def main():
     chi, q = effective(s).to_numpy(), (s["m2"] / s["m1"]).to_numpy()
     np.savez_compressed(out / "samples.npz", weights=w, weights_simple=simple, chi_eff=chi, q=q,
                         **{k: s[k].to_numpy() for k in s.columns if k != "weights" and s[k].dtype.kind in "fiu"})
-    res = {"event": a.event, "detectors": dets, "loudest sample nearby (1 = usual noise)": loudest, "lowest note (Hz)": low, "muted": a.mute, **({"method": "net"} if a.net else {"method": "nautilus", "live points": a.live}),
+    res = {"event": a.event, "detectors": dets, "loudest sample nearby (1 = usual noise)": loudest, "noise nearby": noise, "lowest note (Hz)": low, "muted": a.mute, **({"method": "net"} if a.net else {"method": "nautilus", "live points": a.live}),
            **summary(chi, q, w), "with the simpler recipe": summary(chi, q, simple),
            "ln evidence": round(evidence, 2), "best fit (ln likelihood)": round(float(s["lnl"].max()), 1), "spins described at (Hz)": round(float(s["f_ref"].iloc[0]), 1),
            "waves tried": tried, "waves the recipe could not follow": gave_up, "minutes": round((time.time() - t0) / 60, 1)}
