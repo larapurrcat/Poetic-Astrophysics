@@ -43,6 +43,7 @@ NEARBY, BANG, RUMBLE = 2.0, 20.0, 3.0    # within 2 s of the merger: a sample 20
 BANDS = ((20, 30), (30, 40), (40, 60), (60, 120), (120, 300))    # (Hz) is a rumble. A detector with a bang, or a rumble above 60 Hz, is left out. Otherwise it starts above the rumble
 SPOILED = 0.5                               # if even the loudest band near the merger has less than half the usual energy, storms elsewhere have spoiled the noise curve: left out
 LISTENER = ctypes.CDLL(None) if hasattr(ctypes.CDLL(None), "listen_start") else None    # split_waves.c, optional: all overtones from one call
+AS_HEAVY = 5.0                           # chirp masses run up to this many times the search's guess. Heavier pairs barely make a sound we can hear, so nothing would rule them out
 HEAVY, LOW_NOTE = 16.0, 20.0             # above this chirp mass (suns) the spins are described at the moment the pair sings this note (Hz), as LVK does
 
 
@@ -169,7 +170,7 @@ def cast_net(post, ev, low, a):
     from rounds import Net
     noise = 1 / np.sqrt(np.maximum((ev.wht_filter ** 2).sum(0), 1e-60))     # one noise curve for all detectors together
     loud = np.sqrt(2 * max(post.likelihood._max_lnl_marginalized + 12, 20))
-    net = Net(post, lambda f: np.interp(f, ev.frequencies, noise), min(low), loud, np.random.default_rng(a.seed))
+    net = Net(post, lambda f: np.interp(f, ev.frequencies, noise), min(low), loud, np.random.default_rng(a.seed), AS_HEAVY * a.mchirp)
     x, w, keep, found, evidence, tried = net.run(a.net, a.most, lambda text: print(text, flush=True))
     s = pd.DataFrame(found)
     s["mchirp"], s["lnl_marginalized"] = np.exp(x["lnm"][keep]), x["lnl"][keep]

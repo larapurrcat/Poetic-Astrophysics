@@ -54,11 +54,12 @@ def twin_mass(best, loud, noise, low, span, chi_eff, q):
 
 
 class Net:
-    def __init__(self, post, noise, low, loud, rng):
+    def __init__(self, post, noise, low, loud, rng, heaviest=np.inf):
         self.like, self.rng = post.likelihood, rng
         for p in post.prior.subpriors:
             if "mchirp" in getattr(p, "range_dic", {}):
-                self.span, self.least = p.range_dic["mchirp"], p.range_dic["lnq"][0]
+                (lo, hi), self.least = p.range_dic["mchirp"], p.range_dic["lnq"][0]
+        self.span = lo, min(hi, heaviest)                              # chirp masses (suns, as seen on Earth)
         # a pool of binaries from LVK's assumptions, sorted into boxes
         g = np.linspace(self.least, 0, 4000)
         p = np.cosh(g / 2) ** 0.4                                      # every pair of masses equally likely

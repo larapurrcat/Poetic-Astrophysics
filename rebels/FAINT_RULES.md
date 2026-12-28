@@ -116,9 +116,14 @@ side it helps.
   range the fakes come from, and there `code/fair.py` divided by zero. Samples outside that range now count zero, as they always should have. Without the repair it is 42 of 50, so the rule is met either way.
   Two of the seven misses are the first and the last fake, which sit at the very edge of the range and can never count.
   Of the 15 fakes below -0.3 only two became suspects, of the 20 at 0 or above none did. So a suspect among the 82 means something, and no suspect means little.
-- **28 December 2026, 07:24 UTC. Two signals made our program stop with an error, both because of Virgo.** By now 48 of the 82 are measured. These two are not, so we have not seen their spins.
+- **28 December 2026, 07:20 UTC. Two signals made our program stop with an error, both because of Virgo.** By now 48 of the 82 are measured. These two are not, so we have not seen their spins.
   *GW240407_061416:* Virgo's recording is full of bangs, one every 10 to 60 seconds and up to 60 times louder than usual. They spoil its noise curve: near the merger Virgo has only a fifth of the energy that the curve claims.
   **What changes:** a detector is also left out if even its loudest band near the merger has less than half the usual energy. In all other recordings, 276 detectors so far, the lowest value is 0.8, so this concerns only one more
   measurement: fake 11, which sits in the same recording. It was measured with Virgo (0.00, -0.26 to +0.28, truth -0.38) and is measured again without.
   *GW241106_110932:* by our rule from 04:25 Virgo starts at 60 Hz here, above a rumble. But this pair is so heavy (about 280 suns as seen on Earth) that it ends near 60 Hz. Virgo hears nothing of it, and the program divides by zero.
   So it is measured with Hanford and Livingston.
+- **28 December 2026, 07:49 UTC. How heavy can a pair be?** GW250805_134908 also stopped with an error, after 69 of the 82 were measured. cogwheel chooses for each signal which chirp masses to try. Normally that range ends at
+  2 to 5 times the search's guess. For two signals it found no end and went on to 14 times the guess: GW250805_134908 (up to 668 suns) and GW240625_073331 (up to 366 suns). Both have a bang in Hanford, so we listen without our
+  better ear. Pairs that heavy barely make a sound that our detectors can hear, so nothing rules them out, and some make no sound at all, which is where the program stopped.
+  **What changes:** the range ends at 5 times the search's guess. That touches none of the other 183 measurements so far. GW240625_073331 had been measured (-0.04, 59% backwards), and 84% of that answer sat
+  among pairs too heavy to hear. It is measured again. Neither version makes it a suspect.
