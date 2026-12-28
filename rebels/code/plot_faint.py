@@ -24,7 +24,7 @@ for i, (r, s) in enumerate(zip(rows, suspects)):
 ax.scatter([], [], s=46, color=BLUE, label="suspect: more than 10 to 1 for backwards, and probably clearly backwards")
 ax.scatter([], [], s=46, color=GRAY, label="everything else")
 ax.legend(loc="upper left", frameon=False, fontsize=9, labelcolor=TEXT, handletextpad=0.4)
-ax.set_xlim(-1, len(rows) + 0.5); ax.set_ylim(-1, 1)
+ax.set_xlim(-1, len(rows) + 0.5); ax.set_ylim(-1.06, 1)
 ax.set_xticks([])
 ax.set_xlabel(f"{len(rows)} half-heard signals, from most backwards to most forwards. Bigger dots are more likely to be real mergers", color=TEXT, fontsize=10)
 ax.set_ylabel("Effective spin (middle value and 90% range)", color=TEXT, fontsize=10)

@@ -253,19 +253,19 @@
    "true m1": 32.8,
    "loudness": 8.81,
    "chi_eff": [
-    -0.258,
-    0.004,
-    0.275
+    -0.291,
+    0.01,
+    0.25
    ],
-   "backwards": 0.4869,
-   "clearly": 0.2307,
+   "backwards": 0.4712,
+   "clearly": 0.2477,
    "suspect": false,
    "fair": [
-    -0.41,
-    -0.123,
-    0.2
+    -0.466,
+    -0.093,
+    0.235
    ],
-   "share below the truth": 0.073
+   "share below the truth": 0.147
   },
   {
    "fake": "12",
