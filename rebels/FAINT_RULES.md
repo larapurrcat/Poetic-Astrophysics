@@ -180,3 +180,6 @@ side it helps.
   difference is 0.06, and our range is 1.04 times as wide (`results/checks/faint_known_second_net.json`). Then the first of the 50 fakes stopped the program before its first throw. It is a very heavy pair (175 and 143 suns, as seen on Earth), and the wider
   mass range now reaches pairs so heavy that they are over before their notes get to 20 Hz. The program compared such a silent wave with the recording and divided zero by zero. Now silence counts as silence. This changes nothing for a
   signal where it did not happen, and where it happened there was no answer at all.
+- **28 December 2026, 14:50 UTC. The fakes get the same second chance.** 31 of the 50 fakes are measured with the new net. For three of them (09, 14 and 20, all light pairs) the answer rests on fewer than 100 independent samples. A signal or a piece of
+  noise like that gets a longer run (08:31 and 09:13 UTC), and a fake should be treated the same, or the exam would test something else. So every fake with fewer than 100 gets one too, and the table joins both runs. All three are inside our range as they
+  stand, so this can cost us points but not win any.

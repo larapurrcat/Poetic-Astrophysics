@@ -21,7 +21,7 @@ def main(out, *runs):
     out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out / "samples.npz", **joined)
     chi, q = joined["chi_eff"], joined["q"]
-    same = {k: r[0][k] for k in ("event", "detectors", "lowest note (Hz)", "method", "spins described at (Hz)")}
+    same = {k: r[0][k] for k in ("event", "detectors", "lowest note (Hz)", "method", "spins described at (Hz)", "loudness", "true chi_eff", "true q") if k in r[0]}
     worth, proof = np.array([1 / np.sum((x["weights"] / x["weights"].sum()) ** 2) for x in d]), np.array([x["ln evidence"] for x in r])
     res = {**same, "runs joined": len(runs), **summary(chi, q, joined["weights"]), "with the simpler recipe": summary(chi, q, joined["weights_simple"]),
            "ln evidence": round(float(proof.max() + np.log(worth / worth.sum() @ np.exp(proof - proof.max()))), 2),
