@@ -12,8 +12,10 @@ What is in FOLDER, and which of our scripts made it:
   practice.csv      20 fake mergers with known spins, measured with our first and our second method (practice.py)
   known.csv         29 faint mergers with published spins, measured by us (faint/judge.py)
   faint.csv         the 82 half-heard signals, 50 fakes and 40 noise signals (faint/judge.py)
-  suspects.csv      the closer look at the ones that made our list (faint/judge.py)
+  suspects.csv      the closer look at the ones that made our list, if there are any (faint/judge.py)
   witness.csv       does the second detector make the case for a merger stronger? (faint/judge.py)
+  hidden.csv        200 fake mergers hidden in the recordings that our own search listened to (search/hide.py)
+  seven.csv         the same search on the 68 minutes around each of the seven (search/compare.py)
   scorecard.csv     every test for the seven, side by side (scorecard.py)
   bet.json          what LVK's two crowd models expect from the next mergers (bet.py)
 """
@@ -116,7 +118,7 @@ def faint(folder):
         if kind == "fake":
             inside = (numbers(r, "fair low") < numbers(r, "true")) & (numbers(r, "true") < numbers(r, "fair high"))
             print(f"Their true spin is inside our 90% range for {inside.sum()} of {len(r)}")
-    rows = read(folder, "suspects.csv")
+    rows = read(folder, "suspects.csv") if os.path.exists(os.path.join(folder, "suspects.csv")) else []
     for name in dict.fromkeys(r["name"] for r in rows):
         print(f"A closer look at {name[:8]}, clearly backwards:", ", ".join(f"{r['test']} {float(r['clearly']):.0%}" for r in rows if r["name"] == name))
 
@@ -129,6 +131,16 @@ def witness(folder):
     say = lambda x: f"{x:.1f}" if x < 10 else f"{float(f'{x:.2g}'):,.0f}"
     print("Two witnesses, how many times more likely a merger is with both LIGO detectors than with the better one alone:",
           "; ".join(f"{kind.replace('_', ' ')} {', '.join(g)} {say(min(g.values()))}" + (f" to {say(max(g.values()))}" if len(g) > 1 else "") for kind, g in gain.items()))
+
+
+def own_search(folder):
+    r = read(folder, "hidden.csv")
+    loud, true, heard = numbers(r, "loudness"), numbers(r, "chi_eff"), np.array([x["find"] == "True" or x["maybe"] == "True" for x in r])
+    part = lambda who: f"{heard[who].sum()} of {who.sum()}"
+    print(f"Our own search hears {part(loud > 10)} hidden mergers above a loudness of 10 and {part(loud <= 10)} below; {part(true < -0.1)} backwards ones and {part(true >= -0.1)} others")
+    r = read(folder, "seven.csv")
+    print(f"It hears {sum(x['kind'] in ('find', 'maybe') for x in r)} of the seven without a hint, {sum(x['place_in_its_recording'] == '1' for x in r)} as the loudest thing in the recording; "
+          f"noise makes something that loud less than once in 100 days for {sum(x['kind'] == 'find' for x in r)}")
 
 
 def scorecard(folder):
@@ -153,6 +165,7 @@ def main(folder):
     lottery(folder, rows)
     faint(folder)
     witness(folder)
+    own_search(folder)
     scorecard(folder)
     bet(folder)
 

@@ -151,3 +151,6 @@ one is measured.
   second answer counts, and the grade follows it. We show both in any case.
   *What we know as we write this:* GW241110, tried while we were building the new version, comes out at -0.33 (-0.51 to -0.08), 98.4% backwards and 93.1% clearly. The first answer was -0.32 (-0.51 to -0.07), 98.9% and 93.0%.
   None of the other six has been measured with it.
+- **28 December 2026, 14:36 UTC. The second witness for all seven.** The test was made for the half-heard signals ([FAINT_RULES.md](FAINT_RULES.md), 09:37 UTC): when a real merger passes, listening to Hanford and Livingston together should make a
+  merger more likely than listening to the better one alone. So far only GW241110 has taken it. Now the other six do too, three runs each (both, Hanford alone, Livingston alone) with the second version of the net (`--net 200 --most 14000`).
+  *The rule:* if for one of them the second detector makes the case weaker (a factor below 1), we cannot call that one leaning any more. It becomes open. We expect all six to pass, because LVK's searches heard each of them in both detectors.
