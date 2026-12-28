@@ -133,8 +133,8 @@ side it helps.
   longer.
 - **28 December 2026, 09:03 UTC. Our only suspect was measured with a broken shortcut.** While taking a closer look at GW240408_081753 we compared our quick likelihood with the slow, exact one. For this signal they were up
   to 15 apart (in ln likelihood), where a hundredth is normal. *The cause:* to save time, cogwheel compares every wave with one reference wave, whose spins point exactly along the orbit or exactly against it. If they point against
-  it and outweigh it, the recipe (XPHM) flips that one wave over in the middle of the band, as if we suddenly saw the pair from behind, and every comparison is wrong at that note. The error made a few heavy signals
-  look more backwards than they are.
+  it and are about as strong as the orbit, the recipe (XPHM) flips that one wave over at the note where the balance tips, as if we suddenly saw the pair from behind, and every comparison is wrong at that note
+  (`code/reference_flip.py`). The error made a few heavy signals look more backwards than they are.
   **What changes:** the reference wave is now made with XHM, the same recipe for pairs that do not wobble. It does not flip (`SteadyReference` in `code/measure.py`). All other waves stay as they were.
   **Whom it concerns.** `code/shortcut_check.py` takes 24 samples from every finished run and works out the exact likelihood for each. The typical error is 0.004. GW241110, the other six, the 20 practice fakes and the 29 known mergers
   are all below 0.06. Twelve first measurements are above 0.1: five of the 82 (GW240408_081753, GW240411_074140, GW240625_073331, GW250105_134047, GW250810_024336), six of the 50 fakes (10, 12, 15, 16, 21, 43) and one noise

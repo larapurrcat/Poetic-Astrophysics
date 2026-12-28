@@ -92,7 +92,7 @@ waveform.APPROXIMANTS["IMRPhenomXPHM"] = waveform.APPROXIMANTS["IMRPhenomXPHM"].
 
 class SteadyReference(MarginalizedExtrinsicLikelihood):
     """To save time, cogwheel compares every wave with one reference wave, whose spins point exactly along the orbit or exactly against it. If they point against it
-    and outweigh it, XPHM flips that one wave over in the middle of the band (it looks as if it came from behind), and every comparison is wrong from that note on.
+    and are about as strong as the orbit, XPHM flips that one wave over at the note where the balance tips (reference_flip.py), and every comparison goes wrong there.
     XHM is the same recipe for pairs that do not wobble, and it does not flip. So the reference is made with XHM. The waves we compare with it stay as they are."""
     def __init__(self, event_data, waveform_generator, par_dic_0, **kwargs):
         with utils.temporarily_change_attributes(waveform_generator, approximant="IMRPhenomXHM", lalsimulation_commands=()):
