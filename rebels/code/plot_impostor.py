@@ -16,7 +16,7 @@ NAMES = {"H1": "Hanford", "L1": "Livingston"}
 NOTES = butter(4, [20, 300], "bandpass", fs=F.G.FS, output="sos")
 
 fig, axes = plt.subplots(2, 2, figsize=(9.2, 5.2), dpi=200, sharex=True, sharey=True)
-for row, (job, what) in enumerate(zip(sys.argv[2:4], ("A real merger", "The impostor"))):
+for row, (job, what) in enumerate(zip(sys.argv[2:4], ("A real merger", "The suspect"))):
     raw, event, gps, run = job.split("=")
     p, folder = F.fit(run, float(gps)), os.path.join(raw, event)
     F.G.best_sample, F.G.template = (lambda *_: p), F.template

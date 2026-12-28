@@ -6,6 +6,7 @@
   python judge.py count TABLE.csv FAKES.json NOISE_TABLE.csv MIXTURE.h5 GTWOU_DIR OUT.json
                                                       checks 3 and 4: how many suspects are luck, and how likely is each to be real?
   python judge.py suspects RUNS GLITCH.json OUT.json  the second look at each suspect (RUNS/NAME/TEST), next to what glitch.py found
+  python judge.py witness RUNS OUT.json               does the second detector make the case for a merger stronger? (RUNS/KIND/NAME/all, only_H, only_L)
   python judge.py bet BET.json RUNS TABLE.csv OUT.json
                                                       which LVK crowd model expected these signals more?
 RUNS holds one folder per signal or fake, written by measure.py.
@@ -159,12 +160,21 @@ def suspects(runs, glitches, out):
                      "how badly the bands of notes agree with the fit (1 = fine)": {d: round(s["chisq"], 2) for d, s in dets.items()}}
         if {"H1", "L1"} <= set(heard):
             res[name]["share of real mergers this lopsided"] = round(lopsided(*sorted((heard["H1"], heard["L1"]), reverse=True)), 4)
-        proof = {t: a["ln evidence"] for t, a in tests.items() if t == "full" or t.startswith("only_")}
-        res[name]["ln evidence"] = proof
-        if len(proof) == 3:                                                          # the louder detector alone against the same merger in both
-            res[name]["odds that the quieter detector heard the same merger, not just noise"] = float(f"{np.exp(proof['full'] - max(v for t, v in proof.items() if t != 'full')):.2g}")
     json.dump(res, open(out, "w"), indent=1)
     print(json.dumps(res, indent=1))
+
+
+def witness(runs, out):
+    """How much more likely is a merger than plain noise, with all detectors and with each LIGO detector alone? If the pair is real, listening to
+    all of them should beat the better one alone. A bang in one detector gains nothing."""
+    res = {}
+    for f in sorted(pathlib.Path(runs).glob("*/*/all/result.json")):
+        kind, name = f.parts[-4:-2]
+        proof = {t: json.load(open(f.parent.with_name(t) / "result.json"))["ln evidence"] for t in ("all", "only_H", "only_L")}
+        gain = proof["all"] - max(proof["only_H"], proof["only_L"])
+        res.setdefault(kind, {})[name] = {"ln evidence for a merger": proof, "gain in ln evidence": round(gain, 2), "the case gets stronger by a factor of": float(f"{np.exp(gain):.2g}")}
+        print(f"{kind:12} {name} all {proof['all']:6.2f} | Hanford {proof['only_H']:6.2f} | Livingston {proof['only_L']:6.2f} | gain {gain:+6.2f}, a factor of {np.exp(gain):.2g}")
+    json.dump(res, open(out, "w"), indent=1)
 
 
 def bet(bet_file, runs, ours, out):
@@ -190,4 +200,4 @@ def bet(bet_file, runs, ours, out):
 
 
 if __name__ == "__main__":
-    {"table": table, "known": known, "fakes": fakes, "count": count, "suspects": suspects, "bet": bet}[sys.argv[1]](*sys.argv[2:])
+    {"table": table, "known": known, "fakes": fakes, "count": count, "suspects": suspects, "witness": witness, "bet": bet}[sys.argv[1]](*sys.argv[2:])

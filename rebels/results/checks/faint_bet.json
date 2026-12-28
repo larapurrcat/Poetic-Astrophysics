@@ -1,6 +1,6 @@
 {
  "signals between 20 and 45 suns": 30,
- "odds for lvk_a over lvk_b": 1.67,
+ "odds for lvk_a over lvk_b": 1.73,
  "each": [
   {
    "name": "GW240406_062847",
@@ -155,8 +155,8 @@
   {
    "name": "GW250810_024336",
    "p_astro": 0.573,
-   "m1": 36.8,
-   "ln odds for lvk_a": -0.07
+   "m1": 40.9,
+   "ln odds for lvk_a": -0.033
   },
   {
    "name": "GW250810_091103",
