@@ -41,15 +41,17 @@ def catalogue(results, mixture_file, folder):
     write(folder, "crowd.csv", rows)
 
 
-def make(results, final_run, folder, mixture_file=os.environ.get("MIXTURE", "ChiEffMixture_VarCut1.h5")):
+def make(results, final_runs, folder, mixture_file=os.environ.get("MIXTURE", "ChiEffMixture_VarCut1.h5")):
     os.makedirs(folder, exist_ok=True)
     checks = os.path.join(results, "checks")
     load = lambda name: json.load(open(os.path.join(checks, name)))
     catalogue(results, mixture_file, folder)
-    d = np.load(os.path.join(final_run, "samples.npz"))
-    edge = np.round(np.linspace(-1, 1, 201), 2)
-    share = np.histogram(d["chi_eff"], edge, weights=d["weights"] / d["weights"].sum())[0]
-    write(folder, "gw241110.csv", [{"chi_eff from": a, "chi_eff up to": b, "share": "%.6f" % s} for a, b, s in zip(edge[:-1], edge[1:], share)])
+    edge, share = np.round(np.linspace(-1, 1, 201), 2), {}
+    for r in csv.DictReader(open(os.path.join(results, "scorecard.csv"))):
+        d = np.load(os.path.join(final_runs, r["event"], "samples.npz"))
+        share[r["event"][:8]] = np.histogram(d["chi_eff"], edge, weights=d["weights"] / d["weights"].sum())[0]
+    write(folder, "measured.csv", [{"chi_eff from": a, "chi_eff up to": b, **{e: "%.6f" % s[i] for e, s in share.items()}}
+                                   for i, (a, b) in enumerate(zip(edge[:-1], edge[1:]))])
     rows = [{"who": "GW241110", "true chi_eff": "", "edge": "%.4f" % load("false_alarm_test.json")["GW241110"]["edge"]}]
     rows += [{"who": "hidden", "true chi_eff": r["true chi_eff"], "edge": r["edge"]} for r in csv.DictReader(open(os.path.join(checks, "false_alarm_fakes.csv")))]
     write(folder, "false_alarms.csv", rows)

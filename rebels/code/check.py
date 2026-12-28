@@ -1,13 +1,13 @@
 """Every headline number, recomputed in a second from small text files. Needs numpy and nothing else, no downloads.
 
   python check.py FOLDER                                   print the numbers
-  python check.py --make RESULTS_DIR FINAL_RUN FOLDER      how FOLDER was filled (needs the full results and LVK's crowd file)
+  python check.py --make RESULTS_DIR FINAL_RUNS FOLDER     how FOLDER was filled (needs the full results and LVK's crowd file)
 
 What is in FOLDER, and which of our scripts made it:
   catalogue.csv     297 published mergers: masses, and how likely each spin value is given the recording (census.py)
   prior.csv         the spins LVK's analysis starts from, for each mass ratio (census.py)
   crowd.csv         LVK's own crowd of mergers, as our detectors would hear it (census.py, pdet_chi.py)
-  gw241110.csv      our own measurement of GW241110: how much of the answer lies in each slice of spin (measure.py)
+  measured.csv      our own measurements of the seven: how much of each answer lies in each slice of spin (measure.py)
   false_alarms.csv  GW241110 and 1,000 ordinary mergers hidden in the same recording (false_alarm_test.py)
   practice.csv      20 fake mergers with known spins, measured with our first and our second method (practice.py)
   known.csv         29 faint mergers with published spins, measured by us (faint/judge.py)
@@ -46,12 +46,15 @@ def seven(folder):
     return rows
 
 
-def rebel(folder):
-    rows = read(folder, "gw241110.csv")
-    edge, share = numbers(rows, "chi_eff up to"), numbers(rows, "share")
-    below = np.cumsum(share) / share.sum()
-    print("GW241110, our measurement: chi_eff %.2f (%.2f to %.2f)," % tuple(np.interp([0.5, 0.05, 0.95], below, edge)),
-          f"backwards {np.interp(0, edge, below):.1%}, clearly backwards {np.interp(-0.1, edge, below):.1%}")
+def measured(folder):
+    rows = read(folder, "measured.csv")
+    edge = numbers(rows, "chi_eff up to")
+    print("Our own measurements from the raw recordings:")
+    for event in [k for k in rows[0] if k.startswith("GW")]:
+        share = numbers(rows, event)
+        below = np.cumsum(share) / share.sum()
+        print(f"  {event}: chi_eff %.2f (%.2f to %.2f)," % tuple(np.interp([0.5, 0.05, 0.95], below, edge)),
+              f"backwards {np.interp(0, edge, below):.1%}, clearly backwards {np.interp(-0.1, edge, below):.1%}")
 
 
 def practice(folder):
@@ -129,7 +132,7 @@ def bet(folder):
 
 def main(folder):
     rows = seven(folder)
-    rebel(folder)
+    measured(folder)
     practice(folder)
     false_alarms(folder)
     lottery(folder, rows)
