@@ -140,3 +140,6 @@ side it helps.
   are all below 0.06. Twelve first measurements are above 0.1: five of the 82 (GW240408_081753, GW240411_074140, GW240625_073331, GW250105_134047, GW250810_024336), six of the 50 fakes (10, 12, 15, 16, 21, 43) and one noise
   signal (GW240627_111755). These twelve are measured again and count as they come out, and so does the score of the fakes. The second looks at GW240408 and GW240411 are thrown away. Who gets the full treatment is decided anew
   from the new first measurements. The old answers stay on record in `results/checks/flipped_reference.json`.
+- **28 December 2026, 09:13 UTC. The noise signals get the same second chance.** Five of the 40 noise signals are measured so far. One of them, GW240629_074801, passes the cut (98% backwards, 98% clearly), but its answer
+  rests on only three independent samples. **What changes:** the rule from 08:31 now holds for the noise signals too. Every one with fewer than 100 independent samples gets a longer run, whatever it says, and
+  the table joins both runs. Noise is judged exactly like the 82, or the comparison would not be fair.

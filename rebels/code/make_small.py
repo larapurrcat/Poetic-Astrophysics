@@ -8,9 +8,9 @@ TESTS = {"full": "all of it, longer", "only_H": "Hanford alone", "only_L": "Livi
          "mute_80": "without 80-160 Hz", "mute_160": "without the notes above 160 Hz"}
 
 
-def write(folder, name, rows):
+def write(folder, name, rows, columns=None):
     with open(os.path.join(folder, name), "w", newline="", encoding="utf8") as f:
-        w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n")
+        w = csv.DictWriter(f, columns or rows[0].keys(), lineterminator="\n")
         w.writeheader(); w.writerows(rows)
 
 
@@ -73,8 +73,8 @@ def make(results, final_runs, folder, mixture_file=os.environ.get("MIXTURE", "Ch
                  for r in csv.DictReader(open(os.path.join(results, "faint", name)))]
     rows += [row("fake", r["fake"], "", r["chi_eff"], r["backwards"], r["clearly"], r["true chi_eff"], r["fair"][0], r["fair"][2]) for r in load("faint_fakes.json")["each"]]
     write(folder, "faint.csv", rows)
-    write(folder, "suspects.csv", [{"name": name, "test": words, "chi_eff low": t["chi_eff"][0], "chi_eff": t["chi_eff"][1], "chi_eff high": t["chi_eff"][2],
-                                    "backwards": t["backwards"], "clearly": t["clearly"], "independent samples": t["independent samples"]}
-                                   for name, r in load("faint_suspects.json").items() for test, words in TESTS.items() for t in [r["tests"][test]]])
+    columns = ["name", "test", "chi_eff low", "chi_eff", "chi_eff high", "backwards", "clearly", "independent samples"]
+    write(folder, "suspects.csv", [dict(zip(columns, (name, words, *t["chi_eff"], t["backwards"], t["clearly"], t["independent samples"])))
+                                   for name, r in load("faint_suspects.json").items() for test, words in TESTS.items() for t in [r["tests"][test]]], columns)
     shutil.copy(os.path.join(results, "scorecard.csv"), folder)
     shutil.copy(os.path.join(checks, "bet.json"), folder)
