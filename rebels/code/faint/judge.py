@@ -5,6 +5,7 @@
   python judge.py fakes RUNS SIGNALS.csv OUT.json     check 2: do we find the spins we hid?
   python judge.py count TABLE.csv FAKES.json NOISE_TABLE.csv MIXTURE.h5 GTWOU_DIR OUT.json
                                                       checks 3 and 4: how many suspects are luck, and how likely is each to be real?
+  python judge.py suspects RUNS GLITCH.json OUT.json  the second look at each suspect (RUNS/NAME/TEST), next to what glitch.py found
   python judge.py bet BET.json RUNS TABLE.csv OUT.json
                                                       which LVK crowd model expected these signals more?
 RUNS holds one folder per signal or fake, written by measure.py.
@@ -126,6 +127,42 @@ def count(ours, hidden, noise, mixture_file, gtwou_dir, out):
     print(json.dumps(res, indent=1))
 
 
+def lopsided(loud, quiet, n=1_000_000):
+    """Share of real mergers, among those heard this loudly, that sound at least this much louder in one of the two LIGO detectors than in the
+    other. Random places and directions, two equally good detectors, and noise on both."""
+    import lal
+    rng = np.random.default_rng(6)
+    ra, dec, psi, tilt = rng.uniform(0, 2 * np.pi, n), np.arcsin(rng.uniform(-1, 1, n)), rng.uniform(0, np.pi, n), rng.uniform(-1, 1, n)
+    x = np.array([np.cos(psi) * np.sin(ra) - np.sin(psi) * np.cos(ra) * np.sin(dec), -np.cos(psi) * np.cos(ra) - np.sin(psi) * np.sin(ra) * np.sin(dec), np.sin(psi) * np.cos(dec)])
+    y = np.array([-np.sin(psi) * np.sin(ra) - np.cos(psi) * np.cos(ra) * np.sin(dec), np.sin(psi) * np.cos(ra) - np.cos(psi) * np.sin(ra) * np.sin(dec), np.cos(psi) * np.cos(dec)])
+    amp = []
+    for det in ("H1", "L1"):
+        D = lal.cached_detector_by_prefix[det].response
+        plus = np.einsum("in,ij,jn->n", x, D, x) - np.einsum("in,ij,jn->n", y, D, y)
+        amp.append(np.hypot(plus * (1 + tilt ** 2) / 2, 2 * np.einsum("in,ij,jn->n", x, D, y) * tilt))
+    both, reach = np.hypot(*amp), np.hypot(loud, quiet)
+    true = 5 * (1 - rng.random(n)) ** (-1 / 3)                                       # loudness of mergers spread evenly in space, from 5 up
+    seen = [np.hypot(a / both * true + rng.normal(size=n), rng.normal(size=n)) for a in amp]
+    weight = both ** 3 * (np.abs(np.hypot(*seen) - reach) < 1)                       # how far we hear each direction, and only those as loud as ours
+    return float((weight * (np.maximum(*seen) / np.minimum(*seen) >= loud / quiet)).sum() / weight.sum())
+
+
+def suspects(runs, glitches, out):
+    res = {}
+    for name, dets in json.load(open(glitches)).items():
+        tests = {f.parent.name: json.load(open(f)) for f in sorted(pathlib.Path(runs, name).glob("*/result.json"))}
+        heard = {d: s["snr"] for d, s in dets.items()}
+        res[name] = {"tests": {t: {"chi_eff": a["chi_eff 5, 50, 95%"], "backwards": a["backwards at all"], "clearly": a["clearly backwards"],
+                                   "independent samples": a["independent samples"]} for t, a in tests.items()},
+                     "loudness of the best fit": {d: round(x, 1) for d, x in heard.items()},
+                     "loudest leftover, and how often quiet stretches have one": {d: [round(s["leftover loudness"], 1), round(s["leftover p"], 3)] for d, s in dets.items()},
+                     "how badly the bands of notes agree with the fit (1 = fine)": {d: round(s["chisq"], 2) for d, s in dets.items()}}
+        if {"H1", "L1"} <= set(heard):
+            res[name]["share of real mergers this lopsided"] = round(lopsided(*sorted((heard["H1"], heard["L1"]), reverse=True)), 4)
+    json.dump(res, open(out, "w"), indent=1)
+    print(json.dumps(res, indent=1))
+
+
 def bet(bet_file, runs, ours, out):
     """Two LVK crowds, one question. A signal counts as a merger only as much as LVK believes in it."""
     import bet as B
@@ -149,4 +186,4 @@ def bet(bet_file, runs, ours, out):
 
 
 if __name__ == "__main__":
-    {"table": table, "known": known, "fakes": fakes, "count": count, "bet": bet}[sys.argv[1]](*sys.argv[2:])
+    {"table": table, "known": known, "fakes": fakes, "count": count, "suspects": suspects, "bet": bet}[sys.argv[1]](*sys.argv[2:])
