@@ -3,7 +3,8 @@
 Uses cogwheel (Roulet and others, arXiv 2207.03508 and 2404.02435), a program written outside LVK. We measure the noise
 ourselves from 4096 s of public strain around the event, compare the recording with computed waves (IMRPhenomXPHM: two
 black holes, precession, higher notes) and let nautilus map which binaries fit. Same starting assumptions as LVK: every
-mass equally likely as seen on Earth, every spin size up to 1 equally likely, spin directions and sky position random.
+mass equally likely as seen on Earth, every spin size up to 1 equally likely, spin directions and sky position random, and
+equally many mergers everywhere in an expanding universe (distances.py).
 
 The wobble of the orbit is computed with LVK's own recipe (320, SpinTaylor). At the end every sample is weighed again
 with a second, simpler recipe (102), to see whether the answer depends on the choice.
@@ -16,7 +17,8 @@ Usage: python measure.py RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR [--fmin H,L,V] [--
 --net uses our second method (rounds.py) in place of nautilus and stops when the answer is worth ENOUGH independent samples.
 RAW_DIR/EVENT holds H_EVENT.hdf5, L_EVENT.hdf5 and, if Virgo was on, V_EVENT.hdf5 (cogwheel's data.download_timeseries).
 CHIRP_MASS (suns, as seen on Earth) only tells the search where to start. Needs: pip install cogwheel-pe.
-Writes OUT_DIR/samples.npz (weights: our answer, weights_simple: with the simpler recipe) and OUT_DIR/result.json.
+Writes OUT_DIR/samples.npz (weights: our answer, weights_simple: with the simpler recipe, weights_flat: in a universe that stands still) and
+OUT_DIR/result.json.
 """
 import argparse, json, logging, os, pathlib, time, warnings
 os.environ.setdefault("LAL_DEBUG_LEVEL", "0")
@@ -29,13 +31,15 @@ import numpy as np
 import pandas as pd
 from cogwheel import data, posterior, sampling, waveform
 import quick_table
+from distances import expanding
 
 quick_table.install()                    # reads cogwheel's distance table faster, with the same answers
 RECIPE = "SimInspiralWaveformParamsInsertPhenomXPrecVersion"
 LVK, SIMPLE = ((RECIPE, 320),), ((RECIPE, 102),)
 HOPELESS = 12.0                          # samples that fit this much worse (ln likelihood) than the best get a rough answer only
 N_AGAIN = 2000                           # samples that are weighed again with the simpler recipe
-BANG, RESTLESS, NEARBY = 20.0, 1.25, 2.0 # a detector is left out if within 2 s of the merger one sample is 20 times louder than its usual noise, or all of them are 1.25 times louder
+NEARBY, BANG, RUMBLE = 2.0, 20.0, 3.0    # within 2 s of the merger: a sample 20 times louder than the usual noise is a bang, a band of notes with 3 times the usual energy
+BANDS = ((20, 30), (30, 40), (40, 60), (60, 120), (120, 300))    # (Hz) is a rumble. A detector with a bang, or a rumble above 60 Hz, is left out. Otherwise it starts above the rumble
 HEAVY, LOW_NOTE = 16.0, 20.0             # above this chirp mass (suns) the spins are described at the moment the pair sings this note (Hz), as LVK does
 
 
@@ -66,12 +70,17 @@ def load(raw, event, gps, dets="HLV", fmin="20,20,20", mute=None, whiten=32):
     return ev, dets, low
 
 
-def quiet_ones(ev, dets):
-    """The detectors that are neither banging nor restless close to the merger, the loudest sample of each and its noise there (1 = the usual noise)."""
+def quiet_ones(ev, dets, low):
+    """Which detectors to use, each from which note (Hz), the loudest sample of each close to the merger, and the energy there in each band of notes (1 = the usual noise)."""
     x = ev.get_whitened_td(ev.strain)[:, np.abs(ev.times - ev.tcoarse) < NEARBY]
-    loudest, noise = np.abs(x).max(1), x.std(1)
-    return ("".join(d for d, a, b in zip(dets, loudest, noise) if a < BANG and b < RESTLESS) or dets,
-            *({d: round(float(v), n) for d, v in zip(dets, y)} for y, n in ((loudest, 1), (noise, 2))))
+    window, f = np.hanning(x.shape[1]), np.fft.rfftfreq(x.shape[1], ev.times[1] - ev.times[0])
+    loudest, use, energies = np.abs(x).max(1), {}, {}
+    for d, lo, loud, e in zip(dets, low, loudest, np.abs(np.fft.rfft(x * window)) ** 2 / (window ** 2).sum()):
+        energies[d] = {b: round(float(e[(f > max(a, lo + 1)) & (f < b)].mean()), 1) for a, b in BANDS if b > lo + 1}
+        floor = max([lo] + [float(b) for b, level in energies[d].items() if level > RUMBLE])
+        if loud < BANG and floor <= 60:
+            use[d] = floor
+    return use or dict(zip(dets, low)), {d: round(float(v), 1) for d, v in zip(dets, loudest)}, {d: max(v.values()) for d, v in energies.items()}
 
 
 def hide(ev, truth):
@@ -170,21 +179,22 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     np.random.seed(a.seed)
     ev, dets, low = load(a.raw, a.event, a.gps + a.offset, a.dets, a.fmin, a.mute, a.filter)
-    quiet, loudest, noise = quiet_ones(ev, dets)
-    if quiet != dets:
-        print("left out because of a bang or a restless stretch:", *set(dets) - set(quiet), loudest, noise, flush=True)
-        ev, dets, low = load(a.raw, a.event, a.gps + a.offset, quiet, a.fmin, a.mute, a.filter)
+    use, loudest, rumble = quiet_ones(ev, dets, low)
+    if use != dict(zip(dets, low)):
+        print("detectors we use, from which note:", use, "because of a bang or a rumble:", loudest, rumble, flush=True)
+        ev, dets, low = load(a.raw, a.event, a.gps + a.offset, "".join(use), ",".join(str(use.get(d, 20)) for d in "HLV"), a.mute, a.filter)
     truth = json.load(open(a.inject)) if a.inject else None
     loud = hide(ev, truth) if truth else None
     post = set_up(ev, a.mchirp)
     s, w, tried, evidence = cast_net(post, ev, low, a) if a.net else follow_nose(post, out, a)
     gave_up = post.likelihood.gave_up
     simple = simple_weights(post, s, w, np.random.default_rng(a.seed))
-    chi, q = effective(s).to_numpy(), (s["m2"] / s["m1"]).to_numpy()
-    np.savez_compressed(out / "samples.npz", weights=w, weights_simple=simple, chi_eff=chi, q=q,
+    chi, q, far = effective(s).to_numpy(), (s["m2"] / s["m1"]).to_numpy(), s["d_luminosity"].to_numpy()
+    flat, w, simple = w, expanding(w, far), expanding(simple, far)
+    np.savez_compressed(out / "samples.npz", weights=w, weights_simple=simple, weights_flat=flat, chi_eff=chi, q=q,
                         **{k: s[k].to_numpy() for k in s.columns if k != "weights" and s[k].dtype.kind in "fiu"})
-    res = {"event": a.event, "detectors": dets, "loudest sample nearby (1 = usual noise)": loudest, "noise nearby": noise, "lowest note (Hz)": low, "muted": a.mute, **({"method": "net"} if a.net else {"method": "nautilus", "live points": a.live}),
-           **summary(chi, q, w), "with the simpler recipe": summary(chi, q, simple),
+    res = {"event": a.event, "detectors": dets, "loudest sample nearby (1 = usual noise)": loudest, "energy in the noisiest band nearby (1 = usual)": rumble, "lowest note (Hz)": low, "muted": a.mute, **({"method": "net"} if a.net else {"method": "nautilus", "live points": a.live}),
+           **summary(chi, q, w), "with the simpler recipe": summary(chi, q, simple), "in a universe that stands still": summary(chi, q, flat),
            "ln evidence": round(evidence, 2), "best fit (ln likelihood)": round(float(s["lnl"].max()), 1), "spins described at (Hz)": round(float(s["f_ref"].iloc[0]), 1),
            "waves tried": tried, "waves the recipe could not follow": gave_up, "minutes": round((time.time() - t0) / 60, 1)}
     if truth:

@@ -11,7 +11,7 @@ import numpy as np
 def main(out, *runs):
     d, r = [np.load(pathlib.Path(x) / "samples.npz") for x in runs], [json.load(open(pathlib.Path(x) / "result.json")) for x in runs]
     joined = {k: np.concatenate([x[k] for x in d]) for k in d[0].files if all(k in x.files for x in d)}
-    for name in ("weights", "weights_simple"):
+    for name in {"weights", "weights_simple", "weights_flat"} & joined.keys():
         w = [x[name] / x[name].sum() for x in d]
         trust = np.array([1 / np.sum(x ** 2) for x in w])
         joined[name] = np.concatenate([t * x for t, x in zip(trust / trust.sum(), w)])

@@ -3,6 +3,8 @@
 measure.py starts from LVK's assumptions, in which big spins and nearby mergers are rare. Our fakes are drawn differently:
 every chi_eff, mass ratio and loudness in a range equally likely. A fair score for a ruler has to use the same assumptions
 as the fakes, otherwise fakes with big spins come out too small even if the ruler is perfect.
+
+The sum below starts from cogwheel's universe that stands still, so it uses those weights (weights_flat, see distances.py).
 """
 import numpy as np
 
@@ -21,7 +23,7 @@ def fair_weights(d, chi, mchirp, loudness, q_min=0.3, pool=None, each_ln=False):
     EACH_LN: chirp masses drawn evenly in ln instead of evenly."""
     q, mc, x, rho = d["q"], d["mchirp"], d["chi_eff"], np.sqrt(d["h_h"])
     pool = pool or random_chi(q_min)
-    w = d["weights"] / (mc * q ** -1.2 * (1 + q) ** 0.4) / np.interp(x, *pool)
+    w = d["weights_flat" if "weights_flat" in d else "weights"] / (mc * q ** -1.2 * (1 + q) ** 0.4) / np.interp(x, *pool)
     w = w * rho / d["d_luminosity"] ** 3                                     # from even in volume to even in loudness
     if each_ln:
         w = w / mc

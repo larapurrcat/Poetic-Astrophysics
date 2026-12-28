@@ -96,3 +96,11 @@ side it helps.
   the usual. We chose that number after looking at the noise, not at any spin: everywhere else in our lists it is between 0.95 and 1.1 times the usual, except where the old
   rule already applies. So GW250702_133200 is measured with Livingston alone and counts as it comes out.
   Also new, speed only: overtones that are added up anyway are now computed together (the waves agree to 15 digits).
+- **28 December 2026, 04:25 UTC. A better rule for noisy detectors, before any of the 82 is measured.** The rule from 04:13 looks at the noise of a detector as a whole, and that misses the most common
+  trouble: a rumble in the lowest notes. When we wrote it, only a fifth of our recordings had been checked. Now all signals have been, band by band (20-30, 30-40, 40-60, 60-120 and 120-300 Hz, two
+  seconds around the merger). Nearly all sit between 0.7 and 2.5 times the usual energy. A few stick out, the worst with 440 times.
+  **The rule now:** a detector whose energy in some band is more than 3 times the usual starts above that band, or is left out if the trouble reaches above 60 Hz. The old rule about bangs
+  stays. LVK does the same by hand when it raises a detector's lowest note.
+  **Whom it concerns.** Of the 82: GW240407_214946 (Hanford from 40 Hz, Virgo out), GW240525_201644 (Hanford from 30 Hz), GW240619_212357 (Livingston from 40 Hz), GW241106_110932 (Virgo from 60 Hz),
+  GW250810_091103 (Virgo out, and only Virgo had heard it), and two with a bang in Hanford (GW240625_073331, GW250805_134908). Of the known mergers only GW250702_133200: Hanford from 60 Hz instead of not at all.
+  Four of the 40 noise signals. We looked at the noise only. No spin of the 82 or of the noise signals has been measured.
