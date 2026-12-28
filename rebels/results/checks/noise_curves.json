@@ -175,6 +175,61 @@
    0.991
   ]
  },
+ "GW241127_061008": {
+  "samples": 1500,
+  "ours": {
+   "chi_eff 5, 50, 95%": [
+    -0.356,
+    -0.192,
+    -0.067
+   ],
+   "backwards at all": 0.9935,
+   "clearly backwards": 0.8884,
+   "independent samples": 397
+  },
+  "scatter of our own fits when repeated (ln)": 0.142,
+  "our noise level over LVK's": {
+   "20-30 Hz": {
+    "H": 1.04,
+    "V": 0.75
+   },
+   "30-40 Hz": {
+    "H": 1.02,
+    "L": 1.03,
+    "V": 0.7
+   },
+   "40-60 Hz": {
+    "H": 1.04,
+    "L": 0.99,
+    "V": 0.69
+   },
+   "60-100 Hz": {
+    "H": 0.97,
+    "L": 0.96,
+    "V": 0.91
+   },
+   "100-200 Hz": {
+    "H": 1.01,
+    "L": 0.99,
+    "V": 0.95
+   },
+   "200-400 Hz": {
+    "H": 1.01,
+    "L": 0.98,
+    "V": 0.97
+   }
+  },
+  "with LVK's noise curves": {
+   "chi_eff 5, 50, 95%": [
+    -0.328,
+    -0.185,
+    -0.032
+   ],
+   "backwards at all": 0.9805,
+   "clearly backwards": 0.8367,
+   "independent samples": 182
+  }
+ },
  "GW241225_082815": {
   "samples": 1500,
   "ours": {

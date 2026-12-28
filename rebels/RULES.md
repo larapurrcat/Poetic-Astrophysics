@@ -121,3 +121,6 @@ one is measured.
   51.6% backwards, give or take 2.4. Used for every measurement that starts after this note. All seven were measured before it.
   **Two more runs for GW241127.** Its orbit wobbles so much that 40,000 tries are worth only 109 independent samples, and we aim for 1,000. We add two runs with other
   random numbers and join the three (`code/pool.py`). The first run said 99.6% backwards, 87% clearly.
+- **28 December, 03:50 UTC. For the record.** The three runs of GW241127 agree (99.6, 98.4 and 99.6% backwards) and together are worth 438 independent samples: chi_eff -0.19
+  (-0.35 to -0.07), 99.3% backwards, 89% clearly. The noise-curve test is done for all seven (`results/checks/noise_curves.json`). With LVK's noise curves our program comes within
+  0.03 of LVK's middle value for every one of them, also for the two where we differ with our own.
