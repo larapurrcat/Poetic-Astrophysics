@@ -1,5 +1,40 @@
 # Changelog
 
+## 2026-12-28
+New entries:
+- BH-115: A likely six-Sun black hole hiding just below another team's cut (Gaia DR4 4306843262838331008) (https://skydex.org/likely-six-solar-mass-black-hole). Rung 2 Candidate.
+- BH-116: Gaia17ddp: a dark lens of about 3 to 5 Suns drifted past a star in Cygnus in 2017 (https://skydex.org/microlens-mass-gaia17ddp-hendrik). Rung 2 Candidate.
+- BH-117: A faint star that swerved around something unseen in 2015 (Gaia DR4 495715027840552192) (https://skydex.org/gaia-dr4-495715027840552192-dark-companion). Rung 2 Candidate.
+- BH-118: GW241011 and GW241110: two lopsided mergers whose bigger black holes may be second-generation (https://arxiv.org/abs/2510.26931). Rung 5 Accepted. Missed in earlier sweeps.
+- BH-119: Four searches, 1,322 faint gravitational-wave whispers of 2025, and no new merger singled out (https://skydex.org/gwtc-6-weak-triggers-four-pipelines). Method test.
+- BH-120: Heavy on paper: most unlisted big Gaia orbits shrink once distance bias and noise are removed (https://zenodo.org/records/25699679). Method test.
+- BH-121: Four giant stars with partners of about 2.6 to 2.9 Suns, inside the empty gap (https://zenodo.org/records/25696414). Rung 2 Candidate.
+- BH-122: 53 flares in galaxy centres: 22 look like torn stars, but the control test failed (https://skydex.org/flares-in-galaxy-centers-2014-2020). Rung 1 Signal.
+- BH-123: AT 2024qor: a quiet galaxy that flared in light, X-rays and warm dust (https://skydex.org/at2024qor-nuclear-flare-xray-dust-echo). Rung 2 Candidate.
+- BH-124: J065257.8+564141.6: a galaxy centre that flares every three years or so, with the next one due in 2027 (https://skydex.org/repeated-outbursts-hendrik). Rung 2 Candidate.
+- BH-125: Two forgotten giant flares of 2016 in red galaxies: AT 2016aqe and J040608-251748 (https://skydex.org/at-2016aqe-luminous-nuclear-flare). Rung 2 Candidate.
+- BH-126: Ten galaxy centres with glowing iron, most of them after a flare (https://skydex.org/ten-nuclei-glowing-iron-hendrik). Rung 2 Candidate.
+- BH-127: Dún Aonghasa: the most distant quasar known, with a black hole of about 360 million Suns (https://arxiv.org/abs/2611.31385). Rung 5 Accepted. Missed in earlier sweeps.
+- BH-128: J1553+0130: maybe three feeding giant black holes in one small group (https://skydex.org/j1553-0130-desi-candidate-quasar-triplet). Rung 2 Candidate.
+- BH-129: OGLE-2018-BLG-0375: a dark lens that is probably a neutron star, possibly a black hole (https://zenodo.org/records/25699777). Rung 2 Candidate.
+- BH-130: For every nearby little red dot found by DESI, about one more was missed (https://skydex.org/little-red-dots-desi-share). Method test.
+
+Ladder moves: none. Closest calls:
+- BH-107: a third analysis with other positions keeps the partner heavy (5.4 to 16.8 Suns) and excludes a white dwarf without any old photographs. It stays at rung 3, because two heavy neutron stars survive if the errors are doubled, and that last step still rests on one set of glass plates. The January 2027 speed test is now described more carefully: it can test the orbit, but it cannot tell a black hole from a lighter partner.
+- BH-080: the paper in BH-095 could be read further today, but its table of star numbers did not load, so the rung is held.
+- BH-030 and BH-039: a separate pipeline gets the same shifts, but from the same Gaia data, so no move.
+- BH-122 enters at rung 1, not 2, because the author's own control test failed and no discovery is claimed.
+
+Other edits:
+- BH-107, BH-113: summary updated (a third fit; a larger catalogue with a probability for each entry).
+- BH-006, BH-015, BH-030, BH-032, BH-035, BH-039, BH-052, BH-075, BH-107: next_test updated.
+
+Checked here: the star numbers written out in this tracker against BH-120's list of 1,131 orbits. None from the earlier entries (BH-001 to BH-114) appears in it. Many entries do not write out a star number, so this is a partial check.
+
+Limits today: arXiv's new listing for Monday 28 December could not be read; only stored copies from Friday 25 December were served, and several arXiv pages were rate-limited. Most news came from Skydex (added between 27 December 04:43 and 28 December 04:22 UTC, filtered by keyword) and Zenodo. Re-checks were not a separate search for all 114 entries. TNS and ATel were not checked directly, so BH-022, BH-055, BH-100 and BH-101 have no new class. X was not read. Community entries were read as their authors' own write-ups; nothing in them was recomputed here.
+
+Not added: eight galaxy centres that flared in infrared and three nuclei that switched on (Hendrik); a count of how often nearby quasars change (Colegrove); an audit of all 126 Gaia black hole rows, similar to BH-093 (Bustabad Alonso, Zenodo 25651021, linked under BH-035); an audit of 22 old faint LIGO triggers, none of which survives (Pinho, Zenodo 25703081); a star with a 1.2-Sun partner, a white dwarf or neutron star (Gaia DR4 6012744383779376640); hot white dwarf and neutron star candidates (Pieck, Zenodo 25700619 and 25700172); a locked manuscript on five red giants (Zenodo 25672214); stars that faded or vanished with no black hole claim; many theory notes on Zenodo without an observational test.
+
 ## 2026-12-27
 New entries:
 - BH-107: A Sun-like star with a dark partner of about 8 Suns, weighed with photographs going back to 1897 (https://skydex.org/gaia-dr4-5601383548728752128-black-hole-candidate). Rung 3 Survived kill tests.
