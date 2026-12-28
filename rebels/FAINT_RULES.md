@@ -176,3 +176,7 @@ side it helps.
   **What we know as we write this.** While we were building it we measured a few signals with drafts of the new net. GW240408_081753, the one suspect, is 76 to 80% backwards instead of 95 to 99%, so it will no longer pass our cut. GW240411_074140 is
   a coin flip (55 and 56% in two runs that agree). GW241110, our strongest, stays where it was: -0.33 (-0.51 to -0.08), 98% backwards. The known merger GW241125_010116 (+0.12 instead of +0.10) and fake 27 (+0.05 instead of +0.01, truth -0.04) did
   not move much. The noise signal GW240629_074801 is clearly backwards with both nets, though on few samples (98 and 99.9%), so pure noise can make a suspect. Nothing else has been measured with it.
+- **28 December 2026, 14:00 UTC. The first exam is passed, and one bug fixed.** For all ten of the heaviest known mergers our middle value lies in the inner half of LVK's range (rule: at least 9). On average we are 0.013 above LVK, the typical
+  difference is 0.06, and our range is 1.04 times as wide (`results/checks/faint_known_second_net.json`). Then the first of the 50 fakes stopped the program before its first throw. It is a very heavy pair (175 and 143 suns, as seen on Earth), and the wider
+  mass range now reaches pairs so heavy that they are over before their notes get to 20 Hz. The program compared such a silent wave with the recording and divided zero by zero. Now silence counts as silence. This changes nothing for a
+  signal where it did not happen, and where it happened there was no answer at all.

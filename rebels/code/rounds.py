@@ -44,7 +44,7 @@ def twin_mass(best, loud, noise, low, span, chi_eff, q):
 
     def white(*p):
         h = wave(f, *p) / noise(f)
-        return h / np.sqrt(np.sum(np.abs(h) ** 2))
+        return h / max(np.sqrt(np.sum(np.abs(h) ** 2)), 1e-30)          # the heaviest pairs are over before their notes reach LOW: silence
     ref = white(best["mchirp"], best["q"], best["chi"], best["chi"]).conj()
     grid = np.linspace(*np.log(span), 121)
     where, sharp, alike = (np.zeros((len(chi_eff), len(q))) for _ in range(3))

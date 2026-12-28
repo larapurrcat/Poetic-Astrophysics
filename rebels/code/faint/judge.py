@@ -1,7 +1,8 @@
 """Judge the faint signals by the rules in FAINT_RULES.md.
 
   python judge.py table RUNS LIST.csv OUT.csv         one line per signal of a list, from the results of measure.py
-  python judge.py known TABLE.csv KNOWN.csv OUT.json  check 1: do we find what LVK found?
+  python judge.py known TABLE.csv KNOWN.csv OUT.json [ENOUGH]
+                                                      check 1: do we find what LVK found? (ENOUGH: how many have to agree, 26 unless told otherwise)
   python judge.py fakes RUNS SIGNALS.csv OUT.json     check 2: do we find the spins we hid?
   python judge.py count TABLE.csv FAKES.json NOISE_TABLE.csv MIXTURE.h5 GTWOU_DIR OUT.json
                                                       checks 3 and 4: how many suspects are luck, and how likely is each to be real?
@@ -56,7 +57,7 @@ def table(runs, listed, out):
     print(len(rows), "measured,", sum(r["suspect"] for r in rows), "suspects:", *(f"{r['name']} {r['chi_eff']:+.2f}" for r in rows if r["suspect"]))
 
 
-def known(ours, theirs, out):
+def known(ours, theirs, out, enough=26):
     ours, rows = {r["name"]: r for r in csv.DictReader(open(ours))}, []
     for r in csv.DictReader(open(theirs)):
         if r["name"] not in ours:
@@ -67,7 +68,7 @@ def known(ours, theirs, out):
         print(f"{r['name']} ours {a[1]:+.2f} ({a[0]:+.2f} to {a[2]:+.2f}) | LVK {b[1]:+.2f} ({b[0]:+.2f} to {b[2]:+.2f}) {'' if half else 'OUTSIDE'}")
     diff = np.array([r["ours"][1] - r["LVK"][1] for r in rows])
     size = np.array([(r["ours"][2] - r["ours"][0]) / (r["LVK"][2] - r["LVK"][0]) for r in rows])
-    res = {"mergers": len(rows), "our middle value in the inner half of LVK's range": sum(r["in the inner half"] for r in rows), "rule": "at least 26 of 29",
+    res = {"mergers": len(rows), "our middle value in the inner half of LVK's range": sum(r["in the inner half"] for r in rows), "rule": f"at least {enough} of {len(rows)}",
            "ours minus LVK, average": round(float(diff.mean()), 3), "typical size": round(float(np.sqrt((diff ** 2).mean())), 3),
            "width of our range over LVK's": round(float(np.median(size)), 2), "each": rows}
     json.dump(res, open(out, "w"), indent=1)
