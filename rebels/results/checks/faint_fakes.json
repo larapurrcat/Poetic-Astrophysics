@@ -22,17 +22,17 @@
    "true m1": 120.2,
    "loudness": 7.72,
    "chi_eff": [
-    -0.354,
-    0.026,
-    0.448
+    -0.302,
+    0.079,
+    0.496
    ],
-   "backwards": 0.4459,
-   "clearly": 0.2811,
+   "backwards": 0.3681,
+   "clearly": 0.2158,
    "suspect": false,
    "fair": [
-    -0.568,
-    -0.152,
-    0.329
+    -0.464,
+    -0.037,
+    0.356
    ],
    "share below the truth": 0.0
   },
@@ -43,19 +43,19 @@
    "true m1": 34.3,
    "loudness": 9.1,
    "chi_eff": [
-    -0.587,
-    -0.244,
-    0.077
+    -0.547,
+    -0.218,
+    0.086
    ],
-   "backwards": 0.8996,
-   "clearly": 0.7586,
+   "backwards": 0.8835,
+   "clearly": 0.7479,
    "suspect": false,
    "fair": [
-    -0.575,
-    -0.445,
-    -0.123
+    -0.598,
+    -0.444,
+    -0.11
    ],
-   "share below the truth": 0.082
+   "share below the truth": 0.151
   },
   {
    "fake": "02",
@@ -64,17 +64,17 @@
    "true m1": 27.1,
    "loudness": 8.59,
    "chi_eff": [
-    -0.26,
-    0.012,
-    0.266
+    -0.28,
+    -0.003,
+    0.274
    ],
-   "backwards": 0.4506,
-   "clearly": 0.2467,
+   "backwards": 0.504,
+   "clearly": 0.2781,
    "suspect": false,
    "fair": [
-    -0.488,
-    -0.114,
-    0.242
+    -0.496,
+    -0.132,
+    0.246
    ],
    "share below the truth": 0.002
   },
@@ -85,19 +85,19 @@
    "true m1": 16.1,
    "loudness": 8.11,
    "chi_eff": [
-    -0.449,
-    0.076,
-    0.497
+    -0.435,
+    -0.002,
+    0.451
    ],
-   "backwards": 0.3835,
-   "clearly": 0.2462,
+   "backwards": 0.5069,
+   "clearly": 0.3164,
    "suspect": false,
    "fair": [
-    -0.601,
-    -0.153,
-    0.271
+    -0.598,
+    -0.195,
+    0.3
    ],
-   "share below the truth": 0.202
+   "share below the truth": 0.088
   },
   {
    "fake": "04",
@@ -106,19 +106,19 @@
    "true m1": 34.1,
    "loudness": 8.29,
    "chi_eff": [
-    -0.503,
-    -0.138,
-    0.211
+    -0.511,
+    -0.117,
+    0.194
    ],
-   "backwards": 0.7517,
-   "clearly": 0.566,
+   "backwards": 0.7278,
+   "clearly": 0.5289,
    "suspect": false,
    "fair": [
-    -0.602,
-    -0.443,
-    -0.058
+    -0.606,
+    -0.39,
+    -0.047
    ],
-   "share below the truth": 0.324
+   "share below the truth": 0.205
   },
   {
    "fake": "05",
@@ -127,19 +127,19 @@
    "true m1": 47.1,
    "loudness": 23.11,
    "chi_eff": [
-    -0.576,
-    -0.39,
-    -0.241
+    -0.588,
+    -0.406,
+    -0.242
    ],
    "backwards": 1.0,
-   "clearly": 0.9999,
+   "clearly": 1.0,
    "suspect": true,
    "fair": [
-    -0.598,
-    -0.483,
-    -0.296
+    -0.59,
+    -0.481,
+    -0.303
    ],
-   "share below the truth": 0.424
+   "share below the truth": 0.439
   },
   {
    "fake": "06",
@@ -148,19 +148,19 @@
    "true m1": 58.3,
    "loudness": 10.14,
    "chi_eff": [
-    -0.51,
-    -0.236,
-    0.032
+    -0.528,
+    -0.225,
+    0.04
    ],
-   "backwards": 0.9232,
-   "clearly": 0.7921,
+   "backwards": 0.9176,
+   "clearly": 0.7757,
    "suspect": true,
    "fair": [
-    -0.579,
-    -0.407,
-    -0.08
+    -0.588,
+    -0.378,
+    -0.04
    ],
-   "share below the truth": 0.292
+   "share below the truth": 0.257
   },
   {
    "fake": "07",
@@ -169,19 +169,19 @@
    "true m1": 95.4,
    "loudness": 8.03,
    "chi_eff": [
-    -0.32,
-    0.002,
-    0.257
+    -0.298,
+    -0.005,
+    0.265
    ],
-   "backwards": 0.4881,
-   "clearly": 0.2642,
+   "backwards": 0.5116,
+   "clearly": 0.2932,
    "suspect": false,
    "fair": [
-    -0.416,
-    0.004,
-    0.262
+    -0.526,
+    -0.082,
+    0.271
    ],
-   "share below the truth": 0.032
+   "share below the truth": 0.118
   },
   {
    "fake": "08",
@@ -190,19 +190,19 @@
    "true m1": 136.4,
    "loudness": 7.89,
    "chi_eff": [
-    -0.372,
-    -0.001,
-    0.368
+    -0.376,
+    0.003,
+    0.372
    ],
-   "backwards": 0.5026,
-   "clearly": 0.3399,
+   "backwards": 0.4944,
+   "clearly": 0.3322,
    "suspect": false,
    "fair": [
-    -0.598,
-    -0.139,
-    0.408
+    -0.584,
+    -0.198,
+    0.285
    ],
-   "share below the truth": 0.197
+   "share below the truth": 0.221
   },
   {
    "fake": "09",
@@ -232,19 +232,19 @@
    "true m1": 37.3,
    "loudness": 7.31,
    "chi_eff": [
-    -0.459,
-    0.001,
-    0.32
+    -0.419,
+    -0.008,
+    0.363
    ],
-   "backwards": 0.4992,
-   "clearly": 0.281,
+   "backwards": 0.525,
+   "clearly": 0.2233,
    "suspect": false,
    "fair": [
-    -0.609,
-    -0.549,
-    -0.089
+    -0.575,
+    -0.459,
+    -0.054
    ],
-   "share below the truth": 0.786
+   "share below the truth": 0.709
   },
   {
    "fake": "11",
@@ -253,19 +253,19 @@
    "true m1": 32.8,
    "loudness": 8.81,
    "chi_eff": [
-    -0.291,
-    0.01,
-    0.25
+    -0.266,
+    0.009,
+    0.291
    ],
-   "backwards": 0.4712,
-   "clearly": 0.2477,
+   "backwards": 0.4776,
+   "clearly": 0.2307,
    "suspect": false,
    "fair": [
-    -0.466,
-    -0.093,
-    0.235
+    -0.401,
+    -0.068,
+    0.291
    ],
-   "share below the truth": 0.147
+   "share below the truth": 0.153
   },
   {
    "fake": "12",
@@ -274,19 +274,19 @@
    "true m1": 55.4,
    "loudness": 7.68,
    "chi_eff": [
-    -0.376,
-    0.019,
-    0.487
+    -0.498,
+    -0.013,
+    0.408
    ],
-   "backwards": 0.4645,
-   "clearly": 0.2808,
+   "backwards": 0.5263,
+   "clearly": 0.337,
    "suspect": false,
    "fair": [
-    -0.61,
-    -0.336,
-    0.22
+    -0.541,
+    -0.392,
+    0.192
    ],
-   "share below the truth": 0.473
+   "share below the truth": 0.652
   },
   {
    "fake": "13",
@@ -295,19 +295,19 @@
    "true m1": 42.7,
    "loudness": 8.15,
    "chi_eff": [
-    -0.265,
-    0.04,
-    0.386
+    -0.285,
+    0.047,
+    0.37
    ],
-   "backwards": 0.4248,
-   "clearly": 0.2645,
+   "backwards": 0.4138,
+   "clearly": 0.1926,
    "suspect": false,
    "fair": [
-    -0.418,
-    -0.088,
-    0.323
+    -0.492,
+    -0.067,
+    0.29
    ],
-   "share below the truth": 0.187
+   "share below the truth": 0.118
   },
   {
    "fake": "14",
@@ -337,19 +337,19 @@
    "true m1": 61.2,
    "loudness": 8.14,
    "chi_eff": [
-    -0.329,
-    0.054,
-    0.378
+    -0.313,
+    0.044,
+    0.383
    ],
-   "backwards": 0.387,
-   "clearly": 0.2251,
+   "backwards": 0.3956,
+   "clearly": 0.2219,
    "suspect": false,
    "fair": [
-    -0.506,
-    -0.032,
-    0.362
+    -0.549,
+    -0.007,
+    0.353
    ],
-   "share below the truth": 0.283
+   "share below the truth": 0.223
   },
   {
    "fake": "16",
@@ -358,19 +358,19 @@
    "true m1": 77.5,
    "loudness": 10.43,
    "chi_eff": [
-    -0.417,
-    -0.064,
-    0.202
+    -0.346,
+    -0.049,
+    0.225
    ],
-   "backwards": 0.6482,
-   "clearly": 0.4191,
+   "backwards": 0.6134,
+   "clearly": 0.3702,
    "suspect": false,
    "fair": [
-    -0.507,
-    -0.327,
-    0.15
+    -0.525,
+    -0.191,
+    0.226
    ],
-   "share below the truth": 0.572
+   "share below the truth": 0.398
   },
   {
    "fake": "17",
@@ -400,19 +400,19 @@
    "true m1": 55.8,
    "loudness": 7.87,
    "chi_eff": [
-    -0.327,
-    -0.044,
-    0.208
+    -0.33,
+    -0.062,
+    0.2
    ],
-   "backwards": 0.6104,
-   "clearly": 0.3694,
+   "backwards": 0.6508,
+   "clearly": 0.3861,
    "suspect": false,
    "fair": [
-    -0.488,
-    -0.219,
-    0.182
+    -0.52,
+    -0.183,
+    0.17
    ],
-   "share below the truth": 0.473
+   "share below the truth": 0.416
   },
   {
    "fake": "19",
@@ -421,19 +421,19 @@
    "true m1": 52.8,
    "loudness": 8.41,
    "chi_eff": [
-    -0.367,
-    0.003,
-    0.382
+    -0.436,
+    -0.012,
+    0.341
    ],
-   "backwards": 0.4959,
-   "clearly": 0.3166,
+   "backwards": 0.5304,
+   "clearly": 0.3266,
    "suspect": false,
    "fair": [
-    -0.537,
-    -0.15,
-    0.299
+    -0.573,
+    -0.39,
+    0.214
    ],
-   "share below the truth": 0.386
+   "share below the truth": 0.669
   },
   {
    "fake": "20",
@@ -463,19 +463,19 @@
    "true m1": 120.1,
    "loudness": 9.03,
    "chi_eff": [
-    -0.283,
-    0.031,
+    -0.328,
+    0.017,
     0.34
    ],
-   "backwards": 0.4413,
-   "clearly": 0.2365,
+   "backwards": 0.4609,
+   "clearly": 0.2428,
    "suspect": false,
    "fair": [
-    -0.505,
-    -0.027,
-    0.336
+    -0.561,
+    -0.084,
+    0.307
    ],
-   "share below the truth": 0.32
+   "share below the truth": 0.402
   },
   {
    "fake": "22",
@@ -526,19 +526,19 @@
    "true m1": 54.6,
    "loudness": 8.23,
    "chi_eff": [
-    -0.315,
-    0.051,
-    0.376
+    -0.326,
+    0.029,
+    0.427
    ],
-   "backwards": 0.3993,
-   "clearly": 0.2117,
+   "backwards": 0.4299,
+   "clearly": 0.2571,
    "suspect": false,
    "fair": [
-    -0.507,
-    -0.051,
-    0.358
+    -0.463,
+    -0.048,
+    0.402
    ],
-   "share below the truth": 0.399
+   "share below the truth": 0.413
   },
   {
    "fake": "25",
@@ -547,19 +547,19 @@
    "true m1": 70.1,
    "loudness": 7.45,
    "chi_eff": [
-    -0.295,
-    0.031,
-    0.344
+    -0.303,
+    0.027,
+    0.309
    ],
-   "backwards": 0.4146,
-   "clearly": 0.2292,
+   "backwards": 0.4662,
+   "clearly": 0.2664,
    "suspect": false,
    "fair": [
-    -0.537,
-    -0.149,
-    0.258
+    -0.395,
+    -0.06,
+    0.294
    ],
-   "share below the truth": 0.58
+   "share below the truth": 0.467
   },
   {
    "fake": "26",
@@ -568,19 +568,19 @@
    "true m1": 21.2,
    "loudness": 10.05,
    "chi_eff": [
-    -0.093,
-    0.124,
-    0.309
+    -0.115,
+    0.109,
+    0.31
    ],
-   "backwards": 0.1822,
-   "clearly": 0.0455,
+   "backwards": 0.2169,
+   "clearly": 0.0677,
    "suspect": false,
    "fair": [
-    -0.168,
-    0.137,
-    0.308
+    -0.197,
+    0.108,
+    0.324
    ],
-   "share below the truth": 0.114
+   "share below the truth": 0.17
   },
   {
    "fake": "27",
@@ -589,19 +589,19 @@
    "true m1": 39.7,
    "loudness": 8.44,
    "chi_eff": [
-    -0.442,
-    0.008,
-    0.492
+    -0.406,
+    0.06,
+    0.532
    ],
-   "backwards": 0.4511,
-   "clearly": 0.3104,
+   "backwards": 0.3601,
+   "clearly": 0.2505,
    "suspect": false,
    "fair": [
-    -0.597,
-    -0.172,
-    0.388
+    -0.544,
+    -0.215,
+    0.37
    ],
-   "share below the truth": 0.587
+   "share below the truth": 0.613
   },
   {
    "fake": "28",
@@ -610,19 +610,19 @@
    "true m1": 42.5,
    "loudness": 8.19,
    "chi_eff": [
-    -0.301,
-    0.037,
-    0.284
+    -0.299,
+    0.033,
+    0.369
    ],
-   "backwards": 0.4016,
-   "clearly": 0.2018,
+   "backwards": 0.4191,
+   "clearly": 0.2068,
    "suspect": false,
    "fair": [
-    -0.441,
-    -0.01,
-    0.274
+    -0.557,
+    -0.049,
+    0.309
    ],
-   "share below the truth": 0.462
+   "share below the truth": 0.523
   },
   {
    "fake": "29",
@@ -631,19 +631,19 @@
    "true m1": 47.7,
    "loudness": 11.01,
    "chi_eff": [
-    -0.132,
-    0.1,
-    0.346
+    -0.13,
+    0.093,
+    0.361
    ],
-   "backwards": 0.236,
-   "clearly": 0.0687,
+   "backwards": 0.2389,
+   "clearly": 0.0777,
    "suspect": false,
    "fair": [
-    -0.187,
+    -0.26,
     0.112,
-    0.351
+    0.361
    ],
-   "share below the truth": 0.22
+   "share below the truth": 0.248
   },
   {
    "fake": "30",
@@ -652,19 +652,19 @@
    "true m1": 52.7,
    "loudness": 8.37,
    "chi_eff": [
-    -0.153,
-    0.103,
-    0.385
+    -0.132,
+    0.13,
+    0.388
    ],
-   "backwards": 0.2497,
-   "clearly": 0.1006,
+   "backwards": 0.2004,
+   "clearly": 0.0732,
    "suspect": false,
    "fair": [
-    -0.217,
-    0.147,
-    0.374
+    -0.207,
+    0.164,
+    0.388
    ],
-   "share below the truth": 0.256
+   "share below the truth": 0.217
   },
   {
    "fake": "31",
@@ -673,19 +673,19 @@
    "true m1": 48.3,
    "loudness": 7.88,
    "chi_eff": [
-    -0.36,
-    -0.033,
-    0.211
+    -0.339,
+    -0.029,
+    0.236
    ],
-   "backwards": 0.5732,
-   "clearly": 0.3307,
+   "backwards": 0.5698,
+   "clearly": 0.3233,
    "suspect": false,
    "fair": [
-    -0.489,
-    -0.165,
-    0.171
+    -0.466,
+    -0.136,
+    0.233
    ],
-   "share below the truth": 0.771
+   "share below the truth": 0.77
   },
   {
    "fake": "32",
@@ -736,19 +736,19 @@
    "true m1": 41.6,
    "loudness": 8.27,
    "chi_eff": [
-    -0.218,
-    0.066,
-    0.324
+    -0.179,
+    0.035,
+    0.341
    ],
-   "backwards": 0.3129,
-   "clearly": 0.1336,
+   "backwards": 0.3547,
+   "clearly": 0.1433,
    "suspect": false,
    "fair": [
-    -0.288,
-    0.053,
-    0.334
+    -0.33,
+    0.033,
+    0.34
    ],
-   "share below the truth": 0.583
+   "share below the truth": 0.628
   },
   {
    "fake": "35",
@@ -757,19 +757,19 @@
    "true m1": 54.3,
    "loudness": 9.69,
    "chi_eff": [
-    -0.499,
-    -0.137,
-    0.139
+    -0.466,
+    -0.136,
+    0.134
    ],
-   "backwards": 0.7979,
-   "clearly": 0.5625,
+   "backwards": 0.7735,
+   "clearly": 0.5786,
    "suspect": false,
    "fair": [
-    -0.561,
-    -0.319,
-    0.026
+    -0.58,
+    -0.346,
+    0.019
    ],
-   "share below the truth": 0.975
+   "share below the truth": 0.981
   },
   {
    "fake": "36",
@@ -778,19 +778,19 @@
    "true m1": 56.1,
    "loudness": 8.5,
    "chi_eff": [
-    -0.229,
-    0.084,
-    0.389
+    -0.215,
+    0.086,
+    0.395
    ],
-   "backwards": 0.3359,
-   "clearly": 0.1647,
+   "backwards": 0.3113,
+   "clearly": 0.1537,
    "suspect": false,
    "fair": [
-    -0.369,
-    0.022,
-    0.354
+    -0.444,
+    0.044,
+    0.371
    ],
-   "share below the truth": 0.689
+   "share below the truth": 0.663
   },
   {
    "fake": "37",
@@ -799,19 +799,19 @@
    "true m1": 29.2,
    "loudness": 9.05,
    "chi_eff": [
-    -0.054,
-    0.119,
-    0.294
+    -0.065,
+    0.126,
+    0.307
    ],
-   "backwards": 0.1397,
-   "clearly": 0.0228,
+   "backwards": 0.1347,
+   "clearly": 0.0251,
    "suspect": false,
    "fair": [
-    -0.116,
-    0.118,
-    0.305
+    -0.096,
+    0.127,
+    0.318
    ],
-   "share below the truth": 0.632
+   "share below the truth": 0.608
   },
   {
    "fake": "38",
@@ -820,19 +820,19 @@
    "true m1": 84.5,
    "loudness": 8.12,
    "chi_eff": [
-    -0.353,
-    0.093,
-    0.548
+    -0.386,
+    0.033,
+    0.406
    ],
-   "backwards": 0.3759,
-   "clearly": 0.2299,
+   "backwards": 0.439,
+   "clearly": 0.3058,
    "suspect": false,
    "fair": [
     -0.478,
-    -0.071,
-    0.378
+    -0.166,
+    0.332
    ],
-   "share below the truth": 0.748
+   "share below the truth": 0.783
   },
   {
    "fake": "39",
@@ -842,18 +842,18 @@
    "loudness": 8.48,
    "chi_eff": [
     -0.027,
-    0.273,
-    0.538
+    0.291,
+    0.55
    ],
-   "backwards": 0.0686,
-   "clearly": 0.0279,
+   "backwards": 0.0663,
+   "clearly": 0.016,
    "suspect": false,
    "fair": [
-    -0.04,
-    0.273,
-    0.399
+    0.03,
+    0.287,
+    0.401
    ],
-   "share below the truth": 0.271
+   "share below the truth": 0.217
   },
   {
    "fake": "40",
@@ -883,19 +883,19 @@
    "true m1": 134.4,
    "loudness": 8.76,
    "chi_eff": [
-    -0.372,
-    0.036,
-    0.387
+    -0.368,
+    -0.01,
+    0.326
    ],
-   "backwards": 0.4218,
-   "clearly": 0.2753,
+   "backwards": 0.5437,
+   "clearly": 0.3146,
    "suspect": false,
    "fair": [
     -0.608,
-    -0.088,
-    0.357
+    -0.147,
+    0.324
    ],
-   "share below the truth": 0.825
+   "share below the truth": 0.92
   },
   {
    "fake": "42",
@@ -904,19 +904,19 @@
    "true m1": 76.3,
    "loudness": 7.66,
    "chi_eff": [
-    -0.346,
-    0.053,
-    0.371
+    -0.356,
+    0.023,
+    0.399
    ],
-   "backwards": 0.3934,
-   "clearly": 0.2398,
+   "backwards": 0.442,
+   "clearly": 0.2698,
    "suspect": false,
    "fair": [
-    -0.488,
-    -0.15,
-    0.3
+    -0.499,
+    -0.2,
+    0.329
    ],
-   "share below the truth": 0.906
+   "share below the truth": 0.899
   },
   {
    "fake": "43",
@@ -925,19 +925,19 @@
    "true m1": 109.6,
    "loudness": 8.43,
    "chi_eff": [
-    -0.319,
-    0.043,
-    0.461
+    -0.408,
+    0.052,
+    0.499
    ],
-   "backwards": 0.4283,
-   "clearly": 0.2313,
+   "backwards": 0.3929,
+   "clearly": 0.2342,
    "suspect": false,
    "fair": [
-    -0.334,
-    0.014,
-    0.326
+    -0.421,
+    -0.042,
+    0.315
    ],
-   "share below the truth": 0.931
+   "share below the truth": 0.866
   },
   {
    "fake": "44",
@@ -946,19 +946,19 @@
    "true m1": 40.1,
    "loudness": 7.78,
    "chi_eff": [
-    -0.046,
-    0.286,
-    0.506
+    -0.094,
+    0.078,
+    0.584
    ],
-   "backwards": 0.0782,
-   "clearly": 0.0321,
+   "backwards": 0.3337,
+   "clearly": 0.0416,
    "suspect": false,
    "fair": [
-    -0.24,
-    0.295,
-    0.397
+    -0.437,
+    -0.011,
+    0.294
    ],
-   "share below the truth": 0.504
+   "share below the truth": 0.951
   },
   {
    "fake": "45",
@@ -967,19 +967,19 @@
    "true m1": 34.2,
    "loudness": 9.03,
    "chi_eff": [
-    -0.081,
-    0.224,
-    0.511
+    -0.113,
+    0.235,
+    0.498
    ],
-   "backwards": 0.1208,
-   "clearly": 0.0343,
+   "backwards": 0.1578,
+   "clearly": 0.0965,
    "suspect": false,
    "fair": [
-    -0.121,
-    0.223,
-    0.392
+    -0.55,
+    0.168,
+    0.394
    ],
-   "share below the truth": 0.705
+   "share below the truth": 0.756
   },
   {
    "fake": "46",
@@ -988,19 +988,19 @@
    "true m1": 55.9,
    "loudness": 7.89,
    "chi_eff": [
-    -0.271,
-    0.032,
-    0.278
+    -0.291,
+    0.026,
+    0.279
    ],
-   "backwards": 0.4217,
-   "clearly": 0.2434,
+   "backwards": 0.4132,
+   "clearly": 0.1914,
    "suspect": false,
    "fair": [
-    -0.367,
-    -0.052,
-    0.285
+    -0.439,
+    -0.021,
+    0.292
    ],
-   "share below the truth": 0.98
+   "share below the truth": 0.979
   },
   {
    "fake": "47",
@@ -1009,19 +1009,19 @@
    "true m1": 41.5,
    "loudness": 7.91,
    "chi_eff": [
-    -0.012,
-    0.248,
-    0.49
+    -0.064,
+    0.222,
+    0.487
    ],
-   "backwards": 0.0586,
-   "clearly": 0.013,
+   "backwards": 0.0885,
+   "clearly": 0.0332,
    "suspect": false,
    "fair": [
-    -0.055,
-    0.259,
-    0.406
+    -0.139,
+    0.222,
+    0.389
    ],
-   "share below the truth": 0.843
+   "share below the truth": 0.875
   },
   {
    "fake": "48",
@@ -1030,19 +1030,19 @@
    "true m1": 56.8,
    "loudness": 8.93,
    "chi_eff": [
-    -0.119,
-    0.153,
-    0.393
+    -0.144,
+    0.146,
+    0.392
    ],
-   "backwards": 0.1711,
-   "clearly": 0.066,
+   "backwards": 0.173,
+   "clearly": 0.0767,
    "suspect": false,
    "fair": [
-    -0.181,
-    0.164,
-    0.371
+    -0.31,
+    0.121,
+    0.367
    ],
-   "share below the truth": 0.957
+   "share below the truth": 0.962
   },
   {
    "fake": "49",
@@ -1051,19 +1051,19 @@
    "true m1": 30.7,
    "loudness": 9.03,
    "chi_eff": [
-    0.015,
-    0.24,
-    0.506
+    -0.009,
+    0.22,
+    0.424
    ],
-   "backwards": 0.039,
-   "clearly": 0.0084,
+   "backwards": 0.0575,
+   "clearly": 0.0033,
    "suspect": false,
    "fair": [
-    0.012,
-    0.245,
-    0.381
+    -0.002,
+    0.269,
+    0.394
    ],
-   "share below the truth": 0.983
+   "share below the truth": 0.97
   }
  ]
 }

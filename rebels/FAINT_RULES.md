@@ -183,3 +183,14 @@ side it helps.
 - **28 December 2026, 14:50 UTC. The fakes get the same second chance.** 31 of the 50 fakes are measured with the new net. For three of them (09, 14 and 20, all light pairs) the answer rests on fewer than 100 independent samples. A signal or a piece of
   noise like that gets a longer run (08:31 and 09:13 UTC), and a fake should be treated the same, or the exam would test something else. So every fake with fewer than 100 gets one too, and the table joins both runs. All three are inside our range as they
   stand, so this can cost us points but not win any.
+- **28 December 2026, 16:05 UTC. Light pairs keep the first version of the net.** The new net was built for short, heavy signals. All 50 fakes are measured with it now, and it turns out to be the weaker tool for long, light ones. Ten fakes have a
+  chirp mass below 20 suns. The first version made 3,134 independent samples out of 121,500 tries on them, the second 1,510 out of 118,600, and four of the ten answers rest on fewer than 100 (with the first version one does). *Why:* the good fits of a light
+  signal pin the chirp mass to a hair but leave the spins wide open. The second version keeps close to good fits it has met, so it leaves gaps. We tried three repairs this afternoon. One helped GW230723 and none was good enough for the light fakes.
+  *Do the two versions agree?* Yes. For the six light fakes where both can be trusted the middle value moves by 0.03 on average (0.09 at most, for fake 03, where the first version has only 64 samples). The weak spot of the first version, two stories
+  that fit equally well, needs a short, heavy chirp.
+  **What changes:** the border is a chirp mass of 20 suns, by the guess of the search (none of our signals sits between 19.7 and 20.2). Below it the answer of the first version stays: ten fakes, 13 of the 82 signals and seven noise signals. If it
+  rests on fewer than 100 independent samples, a run of the second version joins it, a longer one if needed. Above it nothing changes. We made this choice by the number of independent samples, after we had seen the answers of both versions for the
+  ten fakes. The exam scores 43 of 50 this way and 42 with the second version alone (fake 03 makes the
+  difference). Two heavy fakes, 27 and 44, still get their longer runs.
+  *Also:* the longer runs stop at 300 independent samples or 40,000 tries. Fake 41 stopped the program: one of its scouts met a pair so heavy that it is silent, and cogwheel refuses to compare silence. Such a scout now simply turns back
+  (`forgiving` in `code/measure.py`). And the other 19 known mergers take the exam as well, the 16 heavy ones with the second version.

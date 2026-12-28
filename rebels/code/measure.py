@@ -147,10 +147,10 @@ def set_up(ev, mchirp):
     like.waveform_generator.lalsimulation_commands = LVK
     exact, like.gave_up = like.lnlike_and_metadata, 0
 
-    def forgiving(par):                  # LVK's recipe cannot follow a few extreme binaries. LVK drops them, and so do we
-        try:
+    def forgiving(par):                  # LVK's recipe cannot follow a few extreme binaries. LVK drops them, and so do we. A few of the heaviest are over
+        try:                             # before their notes reach our lowest one. There is nothing to compare then (cogwheel stops with an AssertionError), so they are out too
             return exact(par)
-        except RuntimeError:
+        except (RuntimeError, AssertionError):
             like.gave_up += 1
             return -np.inf, None
     like.lnlike_and_metadata = forgiving
