@@ -1,0 +1,30 @@
+{
+ "pairs like GW241225 (chirp mass 53.9 suns)": 300,
+ "the recipe can follow them up to (Hz): 5, 50, 95%": [
+  43.6,
+  64.2,
+  128.2
+ ],
+ "the same, chi_eff below -0.1": [
+  39.8,
+  47.3,
+  55.2
+ ],
+ "share it gives up on": {
+  "spins described at 75 Hz": {
+   "all": 0.253,
+   "chi_eff above 0.1": 0.692,
+   "chi_eff below -0.1": 0.0
+  },
+  "spins described at 20 Hz": {
+   "all": 0.0,
+   "chi_eff above 0.1": 0.0,
+   "chi_eff below -0.1": 0.0
+  }
+ },
+ "our wave against the one LVK's program makes, spins at 20 Hz, heavy pairs of any weight": {
+  "pairs": 60,
+  "typical match": 0.99999,
+  "worst match": 0.9983
+ }
+}

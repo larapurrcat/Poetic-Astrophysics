@@ -50,5 +50,5 @@ to learn what a bigger search would take.
 
 - **27 December 2026, 23:28 UTC.** Finds are measured with the new method in `code/rounds.py` (`measure.py --net 1000`), for the reason
   given in [RULES.md](RULES.md). Nothing had been searched yet, apart from the 68 minutes around GW241110 that showed that the search works.
-- **28 December 2026, 02:28 UTC.** The hidden fakes above a chirp mass of 16 suns have their spins described at 20 Hz instead of 70 Hz, for the reason given in
+- **28 December 2026, 02:26 UTC.** The hidden fakes above a chirp mass of 16 suns have their spins described at 20 Hz instead of 70 Hz, for the reason given in
   [RULES.md](RULES.md). The 200 fakes stay the same, and nothing had been searched yet.

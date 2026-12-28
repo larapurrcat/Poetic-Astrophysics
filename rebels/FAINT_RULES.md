@@ -79,6 +79,6 @@ side it helps.
 - **28 December 2026, 00:51 UTC. One guest.** GW230823_142524 is a half-heard signal from 2023, so it is not on our list of 82 (O4b and O4c only).
   Williams and Williams measured it before us ([arXiv 2611.16985](https://arxiv.org/abs/2611.16985)): chi_eff -0.41 (-0.67 to +0.05), 93% below zero, and an 86% chance to be a real
   merger. By the cut that picked the seven, that makes it a suspect. We measure it with the same method and `--net 1000`, and report it apart from the 82.
-- **28 December 2026, 02:28 UTC. Heavy pairs are described at 20 Hz.** Our program described the spins of heavy pairs at a moment when they have all but merged
-  (the whole story is in [RULES.md](RULES.md), 02:28 UTC). From now on every pair above a chirp mass of 16 suns is described at 20 Hz, as LVK does. The 50 fakes are drawn
+- **28 December 2026, 02:26 UTC. Heavy pairs are described at 20 Hz.** Our program described the spins of heavy pairs at a moment when they have all but merged
+  (the whole story is in [RULES.md](RULES.md), 02:26 UTC). From now on every pair above a chirp mass of 16 suns is described at 20 Hz, as LVK does. The 50 fakes are drawn
   again with that note before any of them is measured, and five of the 29 known mergers are measured again. None of the 82 had been measured.
