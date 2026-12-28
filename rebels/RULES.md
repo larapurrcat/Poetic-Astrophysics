@@ -141,3 +141,6 @@ one is measured.
 - **28 December, 05:08 UTC. One overtone of very heavy pairs.** Above about 140 suns our program got one overtone slightly wrong (the story is in [FAINT_RULES.md](FAINT_RULES.md), 05:08 UTC). None of our seven is
   that heavy: the heaviest, GW241225, has 132 suns as seen on Earth. We checked 40 samples of each of the seven. Their waves differ from LVK's by about a millionth, so nothing here is measured again. Neither are the
   practice runs, which have GW241110's 28 suns.
+- **28 December 2026, 09:03 UTC. A shortcut that breaks for some heavy pairs.** For a few of the half-heard signals our quick likelihood was wrong, because the reference wave that everything is compared with flipped over
+  halfway (the full story is in [FAINT_RULES.md](FAINT_RULES.md), same date). We checked every run in this file against the exact likelihood: GW241110, the other six, the runs with one detector and the 20 practice fakes are off by
+  0.05 at most, which changes nothing. From now on the reference is made in a way that cannot flip.

@@ -12,6 +12,7 @@ What is in FOLDER, and which of our scripts made it:
   practice.csv      20 fake mergers with known spins, measured with our first and our second method (practice.py)
   known.csv         29 faint mergers with published spins, measured by us (faint/judge.py)
   faint.csv         the 82 half-heard signals, 50 fakes and 40 noise signals (faint/judge.py)
+  suspects.csv      the closer look at the ones that made our list (faint/judge.py)
   scorecard.csv     every test for the seven, side by side (scorecard.py)
   bet.json          what LVK's two crowd models expect from the next mergers (bet.py)
 """
@@ -114,6 +115,9 @@ def faint(folder):
         if kind == "fake":
             inside = (numbers(r, "fair low") < numbers(r, "true")) & (numbers(r, "true") < numbers(r, "fair high"))
             print(f"Their true spin is inside our 90% range for {inside.sum()} of {len(r)}")
+    rows = read(folder, "suspects.csv")
+    for name in dict.fromkeys(r["name"] for r in rows):
+        print(f"A closer look at {name[:8]}, clearly backwards:", ", ".join(f"{r['test']} {float(r['clearly']):.0%}" for r in rows if r["name"] == name))
 
 
 def scorecard(folder):

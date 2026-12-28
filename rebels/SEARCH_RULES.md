@@ -54,5 +54,5 @@ to learn what a bigger search would take.
   [RULES.md](RULES.md). The 200 fakes stay the same, and nothing had been searched yet.
 - **28 December 2026, 08:25 UTC.** A slip, before anything was searched. The lot fell on 13 to 21 June 2025, and one of the 82 half-heard signals of
   [FAINT_RULES.md](FAINT_RULES.md) comes from those days: GW250619_203353. We had seen its name and our spin for it (+0.22, -0.23 to +0.65) before we noticed. The search does not
-  know about it, and nothing in the search was changed because of it. If it turns up in our list, it does not count as heard without a hint. We have not looked at any other
-  signal from these days.
+  know about it, and nothing in the search was changed because of it. If it turns up in our list, it does not count as heard without a hint. One of the 40
+  noise signals comes from these days too. We keep its name and its result hidden until our own list is saved. We have not looked at any other signal from these days.

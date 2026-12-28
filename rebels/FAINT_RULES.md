@@ -127,3 +127,16 @@ side it helps.
   better ear. Pairs that heavy barely make a sound that our detectors can hear, so nothing rules them out, and some make no sound at all, which is where the program stopped.
   **What changes:** the range ends at 5 times the search's guess. That touches none of the other 183 measurements so far. GW240625_073331 had been measured (-0.04, 59% backwards), and 84% of that answer sat
   among pairs too heavy to hear. It is measured again. Neither version makes it a suspect.
+- **28 December 2026, 08:31 UTC. All 82 are measured: one suspect, one close call.** *GW240408_081753* is the suspect (-0.57, 100% backwards). *GW240411_074140* came close (87% backwards, 77% clearly) and got the longer run
+  of a suspect: 83% and 65%, so it is none. For five more signals the answer rests on fewer than 100 independent samples: GW250727_220426, GW250805_134908, GW240917_130237, GW240923_000715 and
+  GW240901_195332. They get a longer run too, whatever it says, and the table joins both runs. For the suspect, muting everything above 160 Hz left only three independent samples, which is no answer. That run is repeated,
+  longer.
+- **28 December 2026, 09:03 UTC. Our only suspect was measured with a broken shortcut.** While taking a closer look at GW240408_081753 we compared our quick likelihood with the slow, exact one. For this signal they were up
+  to 15 apart (in ln likelihood), where a hundredth is normal. *The cause:* to save time, cogwheel compares every wave with one reference wave, whose spins point exactly along the orbit or exactly against it. If they point against
+  it and outweigh it, the recipe (XPHM) flips that one wave over in the middle of the band, as if we suddenly saw the pair from behind, and every comparison is wrong at that note. The error made a few heavy signals
+  look more backwards than they are.
+  **What changes:** the reference wave is now made with XHM, the same recipe for pairs that do not wobble. It does not flip (`SteadyReference` in `code/measure.py`). All other waves stay as they were.
+  **Whom it concerns.** `code/shortcut_check.py` takes 24 samples from every finished run and works out the exact likelihood for each. The typical error is 0.004. GW241110, the other six, the 20 practice fakes and the 29 known mergers
+  are all below 0.06. Twelve first measurements are above 0.1: five of the 82 (GW240408_081753, GW240411_074140, GW240625_073331, GW250105_134047, GW250810_024336), six of the 50 fakes (10, 12, 15, 16, 21, 43) and one noise
+  signal (GW240627_111755). These twelve are measured again and count as they come out, and so does the score of the fakes. The second looks at GW240408 and GW240411 are thrown away. Who gets the full treatment is decided anew
+  from the new first measurements. The old answers stay on record in `results/checks/flipped_reference.json`.

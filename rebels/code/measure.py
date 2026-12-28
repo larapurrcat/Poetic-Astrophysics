@@ -30,7 +30,8 @@ warnings.filterwarnings("ignore")
 logging.disable(logging.WARNING)
 import numpy as np
 import pandas as pd
-from cogwheel import data, posterior, sampling, waveform
+from cogwheel import data, posterior, sampling, utils, waveform
+from cogwheel.likelihood import MarginalizedExtrinsicLikelihood
 import quick_table
 from distances import expanding
 
@@ -89,6 +90,18 @@ def one_note_lower(f, par, approximant, modes, lal_dic=None):
 waveform.APPROXIMANTS["IMRPhenomXPHM"] = waveform.APPROXIMANTS["IMRPhenomXPHM"]._replace(hplus_hcross_by_mode_func=one_note_lower)
 
 
+class SteadyReference(MarginalizedExtrinsicLikelihood):
+    """To save time, cogwheel compares every wave with one reference wave, whose spins point exactly along the orbit or exactly against it. If they point against it
+    and outweigh it, XPHM flips that one wave over in the middle of the band (it looks as if it came from behind), and every comparison is wrong from that note on.
+    XHM is the same recipe for pairs that do not wobble, and it does not flip. So the reference is made with XHM. The waves we compare with it stay as they are."""
+    def __init__(self, event_data, waveform_generator, par_dic_0, **kwargs):
+        with utils.temporarily_change_attributes(waveform_generator, approximant="IMRPhenomXHM", lalsimulation_commands=()):
+            super().__init__(event_data, waveform_generator, par_dic_0, **kwargs)
+
+
+waveform.APPROXIMANTS["IMRPhenomXHM"] = waveform.Approximant(harmonic_modes=waveform.APPROXIMANTS["IMRPhenomXPHM"].harmonic_modes)
+
+
 def load(raw, event, gps, dets="HLV", fmin="20,20,20", mute=None, whiten=32):
     files = [f for f in sorted(pathlib.Path(raw, event).glob(f"?_{event}.hdf5")) if f.name[0] in dets]
     dets = "".join(f.name[0] for f in files)
@@ -126,7 +139,7 @@ def hide(ev, truth):
 def set_up(ev, mchirp):
     # cogwheel describes the spins at the average note of the signal. A heavy pair has all but merged by then, and LVK's recipe cannot follow it there
     note = {"f_ref": LOW_NOTE} if mchirp > HEAVY else {}
-    post = posterior.Posterior.from_event(ev, mchirp, "IMRPhenomXPHM", "IntrinsicLVCPrior", prior_kwargs={"q_min": 1 / 20},
+    post = posterior.Posterior.from_event(ev, mchirp, "IMRPhenomXPHM", "IntrinsicLVCPrior", likelihood_class=SteadyReference, prior_kwargs={"q_min": 1 / 20},
                                           likelihood_kwargs={"dlnl_marginalized_threshold": HOPELESS}, ref_wf_finder_kwargs=note)
     like = post.likelihood
     like.waveform_generator.lalsimulation_commands = LVK
