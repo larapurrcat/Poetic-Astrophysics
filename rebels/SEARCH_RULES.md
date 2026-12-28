@@ -64,3 +64,8 @@ to learn what a bigger search would take.
 - **28 December 2026, 13:37 UTC. The search has run, and our list is empty.** 115 recordings, 3.93 days of listening with both detectors, and 425 days of shifted time to learn what noise can do. No find and no maybe. The loudest candidate reaches a
   clean loudness of 8.03 (21 June 2025, 02:40:17 UTC), and noise alone makes one like it every two and a half days. The 50 loudest candidates are in `results/search/our_list.csv`, as they came out. We save this list before we open any of LVK's. The
   200 hidden mergers are being searched for right now.
+- **28 December 2026, 13:39 UTC. LVK heard nothing in those days either.** Our list was saved at 13:38 UTC, then we opened LVK's (`code/search/compare.py`, `results/search/comparison.json`). In the 3.93 days we searched, LVK has not published a single
+  merger, and none of its half-heard signals there is more likely real than noise. (The one of our 82 that comes from these days, GW250619_203353, arrived while Hanford was off.) Two or three mergers would have been normal. Four days without any happen about
+  one time in ten. So the two empty lists agree, but they cannot show that our search hears real mergers.
+  **One more test, added now that we know this.** The same search, unchanged, runs over the recordings of our seven, 68 minutes each. Does it hear them without a hint? The false alarm rates come from the 425 days of shifted time above.
+  We know where the seven are, so this only shows what the search can hear. It is no discovery. *What we know as we write this:* the first version of the search put GW241110 first in its 68 minutes. The other six have not been searched.
