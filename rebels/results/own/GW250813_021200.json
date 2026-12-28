@@ -14,42 +14,42 @@
  "muted": null,
  "method": "net",
  "chi_eff 5, 50, 95%": [
-  -0.338,
-  -0.185,
-  -0.047
+  -0.341,
+  -0.188,
+  -0.049
  ],
  "q 5, 50, 95%": [
-  0.59,
-  0.828,
+  0.605,
+  0.836,
   0.984
  ],
- "backwards at all": 0.9888,
- "clearly backwards": 0.8332,
- "clearly backwards if q > 0.3": 0.8332,
+ "backwards at all": 0.9901,
+ "clearly backwards": 0.8432,
+ "clearly backwards if q > 0.3": 0.8432,
  "q < 0.3": 0.0,
- "independent samples": 1037,
+ "independent samples": 951,
  "error of backwards at all, clearly backwards": [
-  0.0024,
+  0.0021,
   0.0105
  ],
  "with the simpler recipe": {
   "chi_eff 5, 50, 95%": [
    -0.341,
-   -0.193,
-   -0.056
+   -0.199,
+   -0.059
   ],
   "q 5, 50, 95%": [
    0.538,
-   0.815,
-   0.977
+   0.83,
+   0.979
   ],
-  "backwards at all": 0.9952,
-  "clearly backwards": 0.8781,
-  "clearly backwards if q > 0.3": 0.8781,
+  "backwards at all": 0.9961,
+  "clearly backwards": 0.8845,
+  "clearly backwards if q > 0.3": 0.8845,
   "q < 0.3": 0.0,
-  "independent samples": 206,
+  "independent samples": 208,
   "error of backwards at all, clearly backwards": [
-   0.0017,
+   0.0014,
    0.0146
   ]
  },
@@ -58,5 +58,26 @@
  "spins described at (Hz)": 20.0,
  "waves tried": 13700,
  "waves the recipe could not follow": 0,
- "minutes": 13.1
+ "minutes": 13.1,
+ "in a universe that stands still": {
+  "chi_eff 5, 50, 95%": [
+   -0.338,
+   -0.185,
+   -0.047
+  ],
+  "q 5, 50, 95%": [
+   0.59,
+   0.828,
+   0.984
+  ],
+  "backwards at all": 0.9888,
+  "clearly backwards": 0.8332,
+  "clearly backwards if q > 0.3": 0.8332,
+  "q < 0.3": 0.0,
+  "independent samples": 1037,
+  "error of backwards at all, clearly backwards": [
+   0.0024,
+   0.0105
+  ]
+ }
 }

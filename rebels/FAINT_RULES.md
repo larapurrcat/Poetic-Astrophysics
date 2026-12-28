@@ -104,3 +104,5 @@ side it helps.
   **Whom it concerns.** Of the 82: GW240407_214946 (Hanford from 40 Hz, Virgo out), GW240525_201644 (Hanford from 30 Hz), GW240619_212357 (Livingston from 40 Hz), GW241106_110932 (Virgo from 60 Hz),
   GW250810_091103 (Virgo out, and only Virgo had heard it), and two with a bang in Hanford (GW240625_073331, GW250805_134908). Of the known mergers only GW250702_133200: Hanford from 60 Hz instead of not at all.
   Four of the 40 noise signals. We looked at the noise only. No spin of the 82 or of the noise signals has been measured.
+- **28 December 2026, 04:41 UTC. How the 50 fakes are scored.** Two repairs in the score, found on the first seven fakes. The list of loudnesses that the fakes copy stopped at 20, but one of our signals has 23, so one fake
+  (the loud one) could not be scored at all. And the score now judges each sample over all distances (`code/fair.py`, see [RULES.md](RULES.md), 04:41 UTC). The fakes, the measurements and the rule (at least 40 of 50) stay the same.

@@ -1,1 +1,107 @@
-{"event": "GW241127_061008", "detectors": "HLV", "lowest note (Hz)": [20.0, 30.0, 20.0], "method": "net", "spins described at (Hz)": 20.0, "runs joined": 3, "chi_eff 5, 50, 95%": [-0.349, -0.191, -0.069], "q 5, 50, 95%": [0.257, 0.33, 0.439], "backwards at all": 0.9926, "clearly backwards": 0.8856, "clearly backwards if q > 0.3": 0.8778, "q < 0.3": 0.2725, "independent samples": 438, "error of backwards at all, clearly backwards": [0.0034, 0.0169], "with the simpler recipe": {"chi_eff 5, 50, 95%": [-0.495, -0.195, -0.085], "q 5, 50, 95%": [0.347, 0.406, 0.487], "backwards at all": 1.0, "clearly backwards": 0.9129, "clearly backwards if q > 0.3": 0.9107, "q < 0.3": 0.0247, "independent samples": 15, "error of backwards at all, clearly backwards": [0.0, 0.0613]}, "each run: chi_eff 5, 50, 95%": [[-0.382, -0.189, -0.07], [-0.336, -0.187, -0.062], [-0.329, -0.196, -0.08]], "each run: backwards at all": [0.9957, 0.9835, 0.9957], "each run: clearly backwards": [0.8665, 0.8437, 0.9166], "each run: ln evidence": [420.98, 420.96, 420.95], "best fit (ln likelihood)": 467.5, "waves tried": 122100}
+{
+ "event": "GW241127_061008",
+ "detectors": "HLV",
+ "lowest note (Hz)": [
+  20.0,
+  30.0,
+  20.0
+ ],
+ "method": "net",
+ "spins described at (Hz)": 20.0,
+ "runs joined": 3,
+ "chi_eff 5, 50, 95%": [
+  -0.355,
+  -0.194,
+  -0.071
+ ],
+ "q 5, 50, 95%": [
+  0.253,
+  0.328,
+  0.437
+ ],
+ "backwards at all": 0.9936,
+ "clearly backwards": 0.8916,
+ "clearly backwards if q > 0.3": 0.8832,
+ "q < 0.3": 0.2873,
+ "independent samples": 421,
+ "error of backwards at all, clearly backwards": [
+  0.0028,
+  0.0164
+ ],
+ "with the simpler recipe": {
+  "chi_eff 5, 50, 95%": [
+   -0.495,
+   -0.207,
+   -0.085
+  ],
+  "q 5, 50, 95%": [
+   0.337,
+   0.406,
+   0.487
+  ],
+  "backwards at all": 1.0,
+  "clearly backwards": 0.9206,
+  "clearly backwards if q > 0.3": 0.9182,
+  "q < 0.3": 0.0293,
+  "independent samples": 15,
+  "error of backwards at all, clearly backwards": [
+   0.0,
+   0.0563
+  ]
+ },
+ "each run: chi_eff 5, 50, 95%": [
+  [
+   -0.382,
+   -0.189,
+   -0.07
+  ],
+  [
+   -0.336,
+   -0.187,
+   -0.062
+  ],
+  [
+   -0.329,
+   -0.196,
+   -0.08
+  ]
+ ],
+ "each run: backwards at all": [
+  0.9957,
+  0.9835,
+  0.9957
+ ],
+ "each run: clearly backwards": [
+  0.8665,
+  0.8437,
+  0.9166
+ ],
+ "each run: ln evidence": [
+  420.98,
+  420.96,
+  420.95
+ ],
+ "best fit (ln likelihood)": 467.5,
+ "waves tried": 122100,
+ "in a universe that stands still": {
+  "chi_eff 5, 50, 95%": [
+   -0.349,
+   -0.191,
+   -0.069
+  ],
+  "q 5, 50, 95%": [
+   0.257,
+   0.33,
+   0.439
+  ],
+  "backwards at all": 0.9926,
+  "clearly backwards": 0.8856,
+  "clearly backwards if q > 0.3": 0.8778,
+  "q < 0.3": 0.2725,
+  "independent samples": 438,
+  "error of backwards at all, clearly backwards": [
+   0.0034,
+   0.0169
+  ]
+ }
+}

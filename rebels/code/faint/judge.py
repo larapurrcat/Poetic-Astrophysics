@@ -74,7 +74,7 @@ def known(ours, theirs, out):
 
 def fakes(runs, signals, out):
     snr = np.array([float(r["snr"]) for r in csv.DictReader(open(signals))])
-    grid = np.linspace(4, 20, 400)
+    grid = np.linspace(4, 40, 1500)
     how_loud = np.exp(-0.5 * ((grid[:, None] - snr) / 0.25) ** 2).sum(1)              # the loudness of the signals they copy
     pool, rows = random_chi(0.3), []
     for f in sorted(pathlib.Path(runs).glob("*/result.json")):

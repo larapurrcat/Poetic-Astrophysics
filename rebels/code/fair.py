@@ -8,6 +8,8 @@ The sum below starts from cogwheel's universe that stands still, so it uses thos
 """
 import numpy as np
 
+FARTHEST = 15_000                                        # Mpc, as far as cogwheel looks
+
 
 def random_chi(q_min, n=2_000_000):
     """How often each chi_eff comes up for random spins and even mass ratios, the pool the fakes were picked from."""
@@ -18,16 +20,28 @@ def random_chi(q_min, n=2_000_000):
     return (e[1:] + e[:-1]) / 2, h
 
 
+def all_distances(d, loudness):
+    """A sample knows how its fit changes when the pair moves closer or further away. So go over all distances, once with the fakes' assumption about
+    loudness and once with cogwheel's (even in volume), and return the ratio. Judging each sample only by the distance it was drawn with gives the same
+    answer on average, but with much more noise."""
+    now, r = np.sqrt(d["h_h"]), np.linspace(0.02, 50, 2500)
+    best, reach, out = d["lnl"] / now + now / 2, now * d["d_luminosity"], np.empty(len(now))      # the loudness at which each wave fits best; loudness times distance
+    for i in range(0, len(now), 1000):
+        b, c = best[i:i + 1000, None], reach[i:i + 1000, None]
+        fit = np.exp(-0.5 * (r - b) ** 2)
+        out[i:i + 1000] = (fit * loudness(r)).sum(1) / (fit * r ** -4.0 * (r > c / FARTHEST)).sum(1) / c[:, 0] ** 3
+    return out
+
+
 def fair_weights(d, chi, mchirp, loudness, q_min=0.3, pool=None, each_ln=False):
     """D: the arrays of a samples.npz. CHI, MCHIRP: ranges. LOUDNESS: a range, or a function (how likely is this loudness?).
     EACH_LN: chirp masses drawn evenly in ln instead of evenly."""
-    q, mc, x, rho = d["q"], d["mchirp"], d["chi_eff"], np.sqrt(d["h_h"])
+    q, mc, x = d["q"], d["mchirp"], d["chi_eff"]
     pool = pool or random_chi(q_min)
     w = d["weights_flat" if "weights_flat" in d else "weights"] / (mc * q ** -1.2 * (1 + q) ** 0.4) / np.interp(x, *pool)
-    w = w * rho / d["d_luminosity"] ** 3                                     # from even in volume to even in loudness
+    w = w * all_distances(d, loudness if callable(loudness) else lambda rho: (rho > loudness[0]) & (rho < loudness[1]))
     if each_ln:
         w = w / mc
-    w = w * (loudness(rho) if callable(loudness) else (rho > loudness[0]) & (rho < loudness[1]))
     w = w * (q > q_min) * (x > chi[0]) * (x < chi[1]) * (mc > mchirp[0]) * (mc < mchirp[1])
     return w / w.sum()
 

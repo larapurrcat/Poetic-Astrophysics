@@ -1,4 +1,4 @@
-"""Figure: every merger's effective spin vs primary mass, with the confident wrong-way spinners labelled.
+"""Figure: every merger's effective spin vs primary mass, with the seven that lean backwards labelled.
 Usage: python plot_census.py census.csv summary.json OUT.png"""
 import csv, json, sys
 import numpy as np
@@ -13,7 +13,7 @@ TEXT, TEXT2, GRID, GRAY, BLUE = "#191919", "#666666", "#e6e6e6", "#b5b5b5", "#25
 
 fig, ax = plt.subplots(figsize=(9, 5.2), dpi=200)
 ax.axvspan(12, 20, color="#eef5fd", zorder=0, lw=0)
-ax.text(15.5, -0.58, "12–20 M☉ window\n3 rebels found, noise\nalone would give 0.4",
+ax.text(15.5, -0.58, "12 to 20 suns:\n3 lean backwards,\nluck alone makes 0.3",
         ha="center", va="center", fontsize=8.5, color=TEXT2)
 ax.axhline(0, color=TEXT2, lw=0.8, zorder=1)
 ax.text(5.05, 0.015, "spins aligned with the orbit ↑", fontsize=8, color=TEXT2, va="bottom")
@@ -44,8 +44,8 @@ ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
 for s in ("top", "right"): ax.spines[s].set_visible(False)
 for s in ("left", "bottom"): ax.spines[s].set_color(GRAY)
 ax.tick_params(colors=TEXT2, labelsize=9)
-ax.scatter([], [], s=40, color=BLUE, label="confident wrong-way spinner (7)")
-ax.scatter([], [], s=12, color=GRAY, label=f"other black hole mergers ({len(rows) - len(rebels)})")
+ax.scatter([], [], s=40, color=BLUE, label="leans backwards (7)")
+ax.scatter([], [], s=12, color=GRAY, label=f"all other mergers ({len(rows) - len(rebels)})")
 ax.legend(loc="upper right", frameon=False, fontsize=8.5, labelcolor=TEXT)
 ax.set_title("Rebels: 297 black hole mergers (GWTC-1 to GWTC-6), public LVK data",
              loc="left", fontsize=11, color=TEXT, fontweight="bold")

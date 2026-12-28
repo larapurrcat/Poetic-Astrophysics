@@ -133,3 +133,8 @@ one is measured.
   the samples, nothing is measured again, and the old weights stay in the files. The score of our practice runs does not change, because it always used the assumptions the fakes were drawn from.
   **What we know as we write this:** the effect on the 26, nothing else. We have not looked at the seven. The far ones can only come out a little more backwards, which is the direction we
   would like, so we will show both numbers for every one of them.
+- **28 December, 04:41 UTC. A sharper score for the hidden fakes.** To score a fake we weigh our samples with the assumptions the fakes were drawn from (`code/fair.py`). For loudness we did that in a wasteful way:
+  each sample was judged only by the one distance it happened to be drawn with. For some fakes a handful of samples then decided everything. We noticed it on the first fakes of the faint set, where one
+  answer had shrunk to a single sample. Now each sample is judged over all distances, which is a sum we can simply do. The average answer is the same, the noise is much smaller.
+  **What it changes here:** our second method still has 18 of 20, with the same two misses. Our first method drops from 16 of 19 to **15 of 19**: it misses the three fakes that spin most backwards.
+  So with a better score it would not even have passed. We had replaced it already.
