@@ -28,7 +28,9 @@ logging.disable(logging.WARNING)
 import numpy as np
 import pandas as pd
 from cogwheel import data, posterior, sampling, waveform
+import quick_table
 
+quick_table.install()                    # reads cogwheel's distance table faster, with the same answers
 RECIPE = "SimInspiralWaveformParamsInsertPhenomXPrecVersion"
 LVK, SIMPLE = ((RECIPE, 320),), ((RECIPE, 102),)
 HOPELESS = 12.0                          # samples that fit this much worse (ln likelihood) than the best get a rough answer only

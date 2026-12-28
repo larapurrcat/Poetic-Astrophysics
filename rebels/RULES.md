@@ -116,3 +116,8 @@ one is measured.
   GW241225 goes from leaning to open because of it. When we wrote this, GW241127 and GW240920 were still running.
   And a fault in `code/out_of_tune.py`, found the same night: it compared LVK's curves with a fresh, slightly noisy copy of our own fits instead of the fits the
   answer was made with. For one event (GW230723) a single wave then outweighed all the others. All these tests are run again with the corrected script.
+- **28 December, 03:36 UTC. Speed, nothing else.** A third of our computing time went into reading one table (it adds up all distances). `code/quick_table.py` reads
+  the same table five times faster. On real recordings its sums differ by less than 0.0000001 (ln likelihood). We measured one of the known mergers both ways: 50.2% and
+  51.6% backwards, give or take 2.4. Used for every measurement that starts after this note. All seven were measured before it.
+  **Two more runs for GW241127.** Its orbit wobbles so much that 40,000 tries are worth only 109 independent samples, and we aim for 1,000. We add two runs with other
+  random numbers and join the three (`code/pool.py`). The first run said 99.6% backwards, 87% clearly.
