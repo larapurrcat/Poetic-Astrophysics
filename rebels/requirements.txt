@@ -1,0 +1,17 @@
+# The versions these scripts were run with. check.py needs only numpy.
+numpy
+scipy==1.18.1
+h5py==3.16.0
+pandas==3.1.2
+matplotlib==3.11.2
+PyYAML
+Pillow
+fsspec==2026.9.0
+aiohttp
+gwpy==4.2.0
+lalsuite==8.0.2
+numba==0.68.1
+bilby==2.8.3
+nautilus-sampler==1.0.6
+cogwheel-pe==1.6.0            # measure.py, Python 3.13
+# pyseobnr==0.3.7             # oval_test.py only, in its own Python 3.12 environment

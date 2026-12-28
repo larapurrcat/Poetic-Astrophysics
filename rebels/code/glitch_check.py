@@ -16,12 +16,11 @@ Usage: python glitch_check.py SAMPLES_DIR OUT_DIR EVENT=STRAIN_DIR [EVENT=STRAIN
 import json, os, sys, warnings
 warnings.filterwarnings("ignore")
 from concurrent.futures import ProcessPoolExecutor
-import bilby, lal, numpy as np
+import lal, numpy as np
 import lalsimulation as lalsim
 from gwpy.timeseries import TimeSeries
 from scipy.signal.windows import hann, tukey
 
-bilby.core.utils.logger.setLevel("ERROR")
 FS, F_HIGH, N_BANDS, SEG, POST = 4096, 1024.0, 16, 16, 4
 # lowest frequency used in each detector: LVK's own settings (pe_config.py)
 F_LOW = {("GW241110_124123", "L1"): 30.0, ("GW241127_061008", "L1"): 30.0}
@@ -57,6 +56,8 @@ def median_psd(x, t0, skip, seg=4):
 
 def template(p, det, n):
     """Strain (frequency domain) the best-fit binary makes in this detector, and its predicted arrival time."""
+    import bilby
+    bilby.core.utils.logger.setLevel("ERROR")
     extra = lal.CreateDict()
     lalsim.SimInspiralWaveformParamsInsertPhenomXPrecVersion(extra, 320)          # SpinTaylor, as LVK used
     freqs = np.fft.rfftfreq(n, 1 / FS)
