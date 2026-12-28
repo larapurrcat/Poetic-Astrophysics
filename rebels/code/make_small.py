@@ -76,5 +76,7 @@ def make(results, final_runs, folder, mixture_file=os.environ.get("MIXTURE", "Ch
     columns = ["name", "test", "chi_eff low", "chi_eff", "chi_eff high", "backwards", "clearly", "independent samples"]
     write(folder, "suspects.csv", [dict(zip(columns, (name, words, *t["chi_eff"], t["backwards"], t["clearly"], t["independent samples"])))
                                    for name, r in load("faint_suspects.json").items() for test, words in TESTS.items() for t in [r["tests"][test]]], columns)
+    write(folder, "witness.csv", [{"kind": kind, "name": name, **{f"ln evidence, {k}": v for k, v in zip(("both LIGO detectors", "Hanford alone", "Livingston alone"), r["ln evidence for a merger"].values())}}
+                                  for kind, group in load("second_witness.json").items() for name, r in group.items()])
     shutil.copy(os.path.join(results, "scorecard.csv"), folder)
     shutil.copy(os.path.join(checks, "bet.json"), folder)

@@ -13,6 +13,7 @@ What is in FOLDER, and which of our scripts made it:
   known.csv         29 faint mergers with published spins, measured by us (faint/judge.py)
   faint.csv         the 82 half-heard signals, 50 fakes and 40 noise signals (faint/judge.py)
   suspects.csv      the closer look at the ones that made our list (faint/judge.py)
+  witness.csv       does the second detector make the case for a merger stronger? (faint/judge.py)
   scorecard.csv     every test for the seven, side by side (scorecard.py)
   bet.json          what LVK's two crowd models expect from the next mergers (bet.py)
 """
@@ -120,6 +121,16 @@ def faint(folder):
         print(f"A closer look at {name[:8]}, clearly backwards:", ", ".join(f"{r['test']} {float(r['clearly']):.0%}" for r in rows if r["name"] == name))
 
 
+def witness(folder):
+    gain = {}
+    for r in read(folder, "witness.csv"):
+        both, *alone = (float(v) for k, v in r.items() if k.startswith("ln evidence"))
+        gain.setdefault(r["kind"], {})[r["name"][:8]] = float(np.exp(both - max(alone)))
+    say = lambda x: f"{x:.1f}" if x < 10 else f"{float(f'{x:.2g}'):,.0f}"
+    print("Two witnesses, how many times more likely a merger is with both LIGO detectors than with the better one alone:",
+          "; ".join(f"{kind.replace('_', ' ')} {', '.join(g)} {say(min(g.values()))}" + (f" to {say(max(g.values()))}" if len(g) > 1 else "") for kind, g in gain.items()))
+
+
 def scorecard(folder):
     print("Clearly backwards, %:      LVK's data | ours | other waveforms, muted notes | LVK's two crowds | grade")
     for r in read(folder, "scorecard.csv"):
@@ -141,6 +152,7 @@ def main(folder):
     false_alarms(folder)
     lottery(folder, rows)
     faint(folder)
+    witness(folder)
     scorecard(folder)
     bet(folder)
 

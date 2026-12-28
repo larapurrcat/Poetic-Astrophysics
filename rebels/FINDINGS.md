@@ -61,7 +61,7 @@ and so sounds surer than it should:
 | Without 20-40 Hz, 40-80 Hz, 80-160 Hz | | 98.6%, 99.4%, 98.2% |
 | Without everything above 160 Hz | | **57%** |
 
-Each detector leans the same way, but it takes the two together to make the case. The last line is the weak spot. Is that suspicious? We hid 100 pairs like GW241110
+Each detector leans the same way, but it takes the two together to make the case: listening to both makes a merger 1.2 million times more likely than listening to the better one alone (section 5 shows why that matters). Virgo carries none of this. Without it we get -0.33 (-0.51 to -0.10) and 98.9%. The last line is the weak spot. Is that suspicious? We hid 100 pairs like GW241110
 that really do spin backwards and muted the same notes. Their middle answer also falls, from 81% to 55%. So the notes above 160 Hz are simply where such a pair
 shows its spin.
 
@@ -140,7 +140,7 @@ If LVK's estimates are right, about 57 are real mergers and 25 are noise.
 
 ![82 half-heard signals, from the most backwards to the most forwards](figures/half_heard.png)
 
-**No new rebel, but one very good impostor.** GW240408_081753 is the only one of the 82 that passes the cut that picked the seven: chi_eff -0.44 (-0.59 to -0.22), 99% backwards.
+**No new rebel, but one very good lookalike.** GW240408_081753 is the only one of the 82 that passes the cut that picked the seven: chi_eff -0.44 (-0.59 to -0.22), 99% backwards.
 The full treatment shows what that leans on (`results/checks/faint_suspects.json`):
 
 | | Middle value (90% range) | Backwards | Clearly backwards | Independent samples |
@@ -156,13 +156,13 @@ The full treatment shows what that leans on (`results/checks/faint_suspects.json
 
 The longer run is less sure. It says 87% clearly backwards, and our rule for a new candidate asks for 90%. The rule also asks every detector to stay above 50% on its own, and Livingston, at 49%, has no opinion at all.
 
-![A real merger rings in both detectors. The suspect is one hard swing in Hanford](figures/impostor.png)
+![A real merger rings in both detectors. The lookalike is one hard swing in Hanford](figures/lookalike.png)
 
 The picture says why. Above is a real merger that is just as heavy and just as faint, and both detectors hear it equally well. Below, Hanford records one hard swing, seven times stronger than its usual
 noise, and it looks exactly like a heavy pair that spins backwards. Livingston hears next to nothing. The two LIGO detectors are built almost parallel, so fewer than 1 in 100 real mergers would sound that lopsided.
 
-**The second witness.** When a real merger passes, both detectors hear it, so the second recording should make the case stronger. We checked what that looks like (`results/checks/second_witness.json`). For GW241110 all detectors
-together make a merger two million times more likely than the better one alone. For the six known faint mergers closest to GW240408 in weight the factor is between 13,000 and 270 million.
+**The second witness.** When a real merger passes, both LIGO detectors hear it, so the second recording should make the case stronger. We checked by how much (`results/checks/second_witness.json`).
+For GW241110, listening to both makes a merger 1.2 million times more likely than listening to the better one alone. For the six known faint mergers closest to GW240408 in weight the factor is between 19,000 and 300 million.
 For GW240408 it is 0.3: Livingston makes the case weaker. Six pieces of noise go through the same test next. We thought of this test after we had seen that Livingston has no opinion, so take it as an explanation, not as a verdict.
 We cannot prove that GW240408 is a bang. But a merger that only one of two equal ears can hear is not one we can add to the list.
 

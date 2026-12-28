@@ -155,3 +155,6 @@ side it helps.
 - **28 December 2026, 09:59 UTC. The full treatment of GW240408_081753 is done.** By the words above it is not a new rebel candidate: the longer run has it 95% backwards and 87% clearly backwards (the rule asks for 90%), and
   Livingston alone turns it around (49%). Whether it may be called a lead depends on the noise signals, which are running now. *The second witness:* for the six known mergers all detectors together make a merger 13,000 to 270
   million times more likely than the better one alone. For GW240408 it is 0.3 times. Numbers: `results/checks/faint_suspects.json` and `results/checks/second_witness.json`.
+- **28 December 2026, 10:16 UTC. Two witnesses means two.** In the numbers above, "all detectors" included Virgo for five of the six known mergers and for GW241110. Now both sides use Hanford and Livingston only, measured again
+  without Virgo. The six known mergers gain factors of 19,000 to 300 million, GW241110 1.2 million, and GW240408 stays at 0.3 (Virgo was not on). These are the numbers we quote. GW241110 without Virgo comes out at -0.33
+  (-0.51 to -0.10), 98.9% backwards, so Virgo does not carry that answer either.
