@@ -39,6 +39,7 @@ from distances import standing_still
 quick_table.install()                    # reads cogwheel's distance table faster, with the same answers
 RECIPE = "SimInspiralWaveformParamsInsertPhenomXPrecVersion"
 LVK, SIMPLE = ((RECIPE, 320),), ((RECIPE, 102),)
+WINDOW = 0.14                            # how far (s) from the moment our reference wave picks the merger may be. cogwheel's own 0.07 is too little for the heaviest pairs
 HOPELESS = 12.0                          # samples that fit this much worse (ln likelihood) than the best get a rough answer only
 N_AGAIN = 2000                           # samples that are weighed again with the simpler recipe
 NEARBY, BANG, RUMBLE = 2.0, 20.0, 3.0    # within 2 s of the merger: a sample 20 times louder than the usual noise is a bang, a band of notes with 3 times the usual energy
@@ -141,7 +142,8 @@ def set_up(ev, mchirp):
     # cogwheel describes the spins at the average note of the signal. A heavy pair has all but merged by then, and LVK's recipe cannot follow it there
     note = {"f_ref": LOW_NOTE} if mchirp > HEAVY else {}
     post = posterior.Posterior.from_event(ev, mchirp, "IMRPhenomXPHM", "IntrinsicLVCPrior", likelihood_class=SteadyReference, prior_kwargs={"q_min": 1 / 20},
-                                          likelihood_kwargs={"dlnl_marginalized_threshold": HOPELESS, "coherent_score": {"lookup_table": {"d_luminosity_prior_name": "comoving"}}},
+                                          likelihood_kwargs={"dlnl_marginalized_threshold": HOPELESS, "t_range": (-WINDOW, WINDOW),
+                                                             "coherent_score": {"lookup_table": {"d_luminosity_prior_name": "comoving"}}},
                                           ref_wf_finder_kwargs=note)
     like = post.likelihood
     like.waveform_generator.lalsimulation_commands = LVK
