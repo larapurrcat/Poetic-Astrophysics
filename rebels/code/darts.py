@@ -21,10 +21,10 @@ import lal, lalsimulation as ls
 import numpy as np
 from cogwheel import waveform
 from cogwheel.likelihood.marginalization.lookup_table import d_luminosity_priors
-from scipy.interpolate import RegularGridInterpolator
+from scipy.interpolate import CubicSpline, RegularGridInterpolator
 from scipy.special import logsumexp
 
-FINE, REACH, A_THROW = 4, 0.16, 200_000                   # steps between two samples of the recording, moments we try (s to either side of the usual one), darts at a time
+FINE, FINER, REACH, A_THROW = 4, 8, 0.16, 200_000         # steps between two samples of the recording, and between two of those (0.015 ms), moments we try (s to either side of the usual one), darts at a time
 SNR, FAR = np.linspace(-3, 20, 231), np.linspace(np.log(3), np.log(1e6), 200)      # grid for the sum over distance: loudness, and the distance (ln) that fits best
 
 
@@ -62,12 +62,13 @@ class Plain:
         ev, use = self.ev, self.ev.fslice
         h = self.make.get_hplus_hcross(ev.frequencies[use], {**par, "phi_ref": 0.0, "d_luminosity": 1.0}, by_m=True)       # (overtone, + and x, note), at 1 Mpc
         m, n = np.array(self.make.m_arr), 2 * FINE * (len(ev.frequencies) - 1)
-        moments = int(round(ev.tcoarse / self.step)) + np.arange(-int(REACH / self.step), int(REACH / self.step) + 1)
+        coarse = int(round(ev.tcoarse / self.step)) + np.arange(-int(REACH / self.step), int(REACH / self.step) + 1)
+        fine, step = np.arange((len(coarse) - 1) * FINER + 1) / FINER + coarse[0], self.step / FINER
         heard = []                                                      # each overtone against the recording, for every moment
         for strain, weight in zip(ev.strain, self.weight):
             s = np.zeros((*h.shape[:2], n), complex)
             s[..., use] = 4 * ev.df * h.conj() * (strain * weight)[use]
-            heard.append(np.fft.ifft(s)[..., moments % n] * n)
+            heard.append(CubicSpline(coarse, np.fft.ifft(s)[..., coarse % n] * n, axis=-1)(fine))
         power = 4 * ev.df * np.einsum("mpf,nqf,df->dmpnq", h.conj(), h, self.weight[:, use])
         main, aim = list(m).index(2), []
         for z, w in zip(heard[:2], power):                             # aim at the moments when the first two detectors hear the main overtone best
@@ -78,15 +79,16 @@ class Plain:
         out, rng = [], self.rng
         for _ in range(int(np.ceil(darts / A_THROW))):
             i, j = (rng.choice(len(p), A_THROW, p=p) for p in aim)
-            good = np.abs(i - j) * self.step < self.apart                # light needs 10 ms between the two LIGO detectors. No signal is later than that
-            i, j = i[good], j[good]
-            c, a = (j - i) * self.step / self.apart, rng.uniform(0, 2 * np.pi, len(i))          # the delay fixes a ring in the sky. A is the place on the ring
+            first, second = (x + rng.uniform(-0.5, 0.5, A_THROW) for x in (i, j))        # anywhere within a step. At the edge of what light allows, whole steps are too coarse
+            good = np.abs(first - second) * step < self.apart            # light needs 10 ms between the two LIGO detectors. No signal is later than that
+            i, j, first, second = i[good], j[good], first[good], second[good]
+            c, a = (second - first) * step / self.apart, rng.uniform(0, 2 * np.pi, len(i))        # the delay fixes a ring in the sky. A is the place on the ring
             to = sum(np.outer(v, x) for v, x in zip(self.frame, (c, np.sqrt(1 - c ** 2) * np.cos(a), np.sqrt(1 - c ** 2) * np.sin(a))))
             psi, turn = rng.uniform(0, np.pi, len(i)), np.exp(1j * np.outer(m, rng.uniform(0, 2 * np.pi, len(i))))
             dh, hh = 0, 0
             for k, (z, w) in enumerate(zip(heard, power)):
                 f = self.response(to, psi, self.arms[k])
-                t = i if k == 0 else j if k == 1 else (i + np.rint((self.where[0] - self.where[k]) @ to / self.step).astype(int)).clip(0, len(moments) - 1)
+                t = i if k == 0 else j if k == 1 else np.rint(first + (self.where[0] - self.where[k]) @ to / step).astype(int).clip(0, len(fine) - 1)
                 dh = dh + np.einsum("mpj,mj,pj->j", z[..., t], turn.conj(), f).real
                 hh = hh + np.einsum("mnj,mj,nj->j", np.einsum("mpnq,pj,qj->mnj", w, f, f), turn.conj(), turn).real
             snr = dh / np.sqrt(hh)
@@ -94,7 +96,7 @@ class Plain:
             out.append(lnl - np.log(aim[0][i]) - np.log(aim[1][j]))
         out, thrown = np.concatenate(out), int(np.ceil(darts / A_THROW)) * A_THROW
         w = np.exp(out - out.max())
-        return logsumexp(out) - np.log(thrown) + 2 * np.log(self.step) - np.log(2 * self.apart), w.sum() ** 2 / (w ** 2).sum()
+        return logsumexp(out) - np.log(thrown) + 2 * np.log(step) - np.log(2 * self.apart), w.sum() ** 2 / (w ** 2).sum()
 
 
     def check(self, par, darts=5):
