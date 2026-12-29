@@ -1,0 +1,20 @@
+{
+ "signals": 82,
+ "suspects": [],
+ "real mergers among them, by LVK's estimate": 57.1,
+ "noise signals": 40,
+ "suspects among the noise": 5,
+ "lvk_a": {
+  "share of ordinary pairs that look backwards": 0.0125,
+  "share of all real pairs that become suspects": 0.0281,
+  "suspects if no signal spins backwards": 3.8,
+  "chance to be real": {}
+ },
+ "lvk_b": {
+  "share of ordinary pairs that look backwards": 0.0125,
+  "share of all real pairs that become suspects": 0.018,
+  "suspects if no signal spins backwards": 3.8,
+  "chance to be real": {}
+ },
+ "chance to be real, the lower of the two": {}
+}
