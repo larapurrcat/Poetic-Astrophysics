@@ -2129,7 +2129,7 @@
   },
   {
     "id": "BH-134",
-    "title": "Shrinking giants: three 'mass gap' black hole suspects lose weight or lose their orbit after a second look",
+    "title": "Shrinking suspects: three 'mass gap' black hole suspects lose weight or lose their orbit after a second look",
     "summary": "Avi Agola and Claude re-ran three community candidates. Two orbits are real, but the finders had used Gaia's raw distances, which run a little too far. With Gaia's own correction the partner of 5388401961667825408 drops from about 2.9 to 2.0 Msun, and that of 5249484573076025472 from 2.65 to 2.1 (it still has a 19% chance of topping 2.5). Neither needs a black hole. For the third, 4044526172423743488, the star's measured speeds rule out the 63-day orbit that had implied 3.4 Msun. The correction was checked against thousands of stars in the Magellanic Clouds, whose distance is known. Skydex follow-ups with code, not peer reviewed.",
     "who": "Avi Agola",
     "x_handle": "@Phytonking (GitHub)",
