@@ -128,7 +128,7 @@ def witness(folder):
     for r in read(folder, "witness.csv"):
         both, *alone = (float(v) for k, v in r.items() if k.startswith("ln evidence"))
         gain.setdefault(r["kind"], {})[r["name"][:8]] = float(np.exp(both - max(alone)))
-    say = lambda x: f"{x:.1f}" if x < 10 else f"{float(f'{x:.2g}'):,.0f}"
+    say = lambda x: f"{x:.1g}" if x < 1 else f"{float(f'{x:.2g}'):,.0f}" if x < 1e9 else f"10^{np.log10(x):.0f}"
     print("Two witnesses, how many times more likely a merger is with both LIGO detectors than with the better one alone:",
           "; ".join(f"{kind.replace('_', ' ')} {', '.join(g)} {say(min(g.values()))}" + (f" to {say(max(g.values()))}" if len(g) > 1 else "") for kind, g in gain.items()))
 

@@ -171,7 +171,10 @@ def witness(runs, out):
     res = {}
     for f in sorted(pathlib.Path(runs).glob("*/*/both/result.json")):
         kind, name = f.parts[-4:-2]
-        proof = {t: json.load(open(f.parent.with_name(t) / "result.json"))["ln evidence"] for t in ("both", "only_H", "only_L")}
+        three = {t: f.parent.with_name(t) / "result.json" for t in ("both", "only_H", "only_L")}
+        if not all(r.exists() for r in three.values()):
+            continue                                                                  # still running
+        proof = {t: json.load(open(r))["ln evidence"] for t, r in three.items()}
         gain = proof["both"] - max(proof["only_H"], proof["only_L"])
         res.setdefault(kind, {})[name] = {"ln evidence for a merger": proof, "gain in ln evidence": round(gain, 2), "the case gets stronger by a factor of": float(f"{np.exp(gain):.2g}")}
         print(f"{kind:12} {name} both {proof['both']:6.2f} | Hanford {proof['only_H']:6.2f} | Livingston {proof['only_L']:6.2f} | gain {gain:+6.2f}, a factor of {np.exp(gain):.2g}")

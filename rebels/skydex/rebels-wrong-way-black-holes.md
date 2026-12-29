@@ -27,7 +27,7 @@ images:
     - src: "findings/assets/rebels-wrong-way-black-holes/cutout-2.webp"
       label: "2 of 7: GW241225, 59 + 36 suns. Open. With the same waveform LVK gets 91% backwards, we get 77%"
     - src: "findings/assets/rebels-wrong-way-black-holes/cutout-3.webp"
-      label: "3 of 7: GW230723, 17 + 11 suns. Leaning. One of the faintest"
+      label: "3 of 7: GW230723, 17 + 11 suns. Leaning. In its second story the pair wobbles and mostly spins forwards"
     - src: "findings/assets/rebels-wrong-way-black-holes/cutout-4.webp"
       label: "4 of 7: GW241127, 58 + 26 suns. Leaning. The loudest of the seven"
     - src: "findings/assets/rebels-wrong-way-black-holes/cutout-5.webp"
@@ -64,9 +64,12 @@ summary_rows:
   - label: "GW250813, the one to watch"
     value: "99% backwards alone, 29% at worst"
     dim: "29% (3-65%) if ordinary pairs never spin backwards, 90-97% in LVK's crowd models"
+  - label: "our own search, written from scratch"
+    value: "hears all seven"
+    dim: "without a hint, each as the loudest thing in its 68 minutes. Four days drawn by lot were silent, for LVK too"
   - label: "half-heard signals measured"
     value: "82, none makes the list"
-    dim: "the one that looked like it, GW240408, is heard by only one of the two LIGO detectors"
+    dim: "the one that nearly fooled us, GW240408, is heard by only one of the two LIGO detectors"
   - label: "the bet"
     value: "4 or 15 in the next 150"
     dim: "clearly backwards pairs between 20 and 45 suns, as two LVK models predict (ranges 1-8 and 7-25)"
@@ -117,20 +120,23 @@ known_check:
     - "Tenorio and Gerosa, arXiv:2601.02467 (the most anti-aligned event of a catalogue is often a lucky one)"
     - "He and others, arXiv:2607.04663, Plunkett and others, arXiv:2601.07908, Gibson and others, arXiv:2608.24822 (GW241110 and GW241127 as possible children of earlier mergers)"
     - "LVK population papers, arXiv:2605.27226 and arXiv:2612.23189, and Flanagan and others, arXiv:2606.14472 and arXiv:2607.00565 (how spins change with mass)"
+    - "Xu and others, arXiv:2512.19513 (GW230723 already seen with a second, heavier story)"
+    - "Olsen and others, arXiv:2106.13821 (a heavy signal that can be told in two ways), Hoy and others, arXiv:2606.31304 (a glitch that passes for a heavy pair with spins against its orbit)"
     - "Skydex: gaia-dr4-black-holes-disfavour-pulsar-velocity-natal-kicks by Varun Mathur (share of GWTC-6 pairs below -0.1), gwtc-6-weak-triggers-four-pipelines by Haden Wasserbaech (weak O4c triggers)"
-  result: "LVK had already reported GW241110 as anti-aligned and flagged GW250813 and GW250818. The link between spin and mass is published. New here: an independent measurement of all seven from raw strain, a control with 1,000 ordinary mergers in the same recording, spins for the faint signals that LVK left unmeasured, and a bet that future mergers can settle."
+  result: "LVK had already reported GW241110 as anti-aligned and flagged GW250813 and GW250818. The link between spin and mass is published. New here: an independent measurement of all seven from raw strain, a control with 1,000 ordinary mergers in the same recording, spins for the faint signals that LVK left unmeasured, a small search of our own, and a bet that future mergers can settle."
 
 reported_to: "not yet"
 ---
 
+
 ## Plain-language summary
-Two black holes that circle each other also spin, and most pairs spin roughly the way they circle, like a ballroom where everyone turns together. Seven pairs in the public catalogue seem to turn against the room, a hint that they met as strangers in a crowded star cluster, so we went back to the raw recordings and tried to talk each of them out of it.
+Black holes that circle each other also spin, and most pairs spin roughly the way they circle, like a ballroom where everyone turns together. Seven pairs in the public catalogue seem to turn against the room, a hint that they met as strangers in a crowded star cluster, so we went back to the raw recordings and tried to talk each of them out of it.
 
 ## Introduction
-The most backwards of 297 noisy measurements is often just the luckiest one ([Tenorio and Gerosa 2026](https://arxiv.org/abs/2601.02467)). So we asked whether the strongest case, GW241110, survives a fresh measurement from the raw strain, whether the other six do, and whether anyone is hiding among the signals LVK found too faint to publish spins for.
+The most backwards of 297 noisy measurements is often just the luckiest one ([Tenorio and Gerosa 2026](https://arxiv.org/abs/2601.02467)). So we asked whether the strongest case, GW241110, survives a fresh measurement from the raw strain, whether the other six do, and whether more hide among signals too faint for LVK to publish spins.
 
 ## Methods
-We measured GW241110 from the public strain with a program written outside LVK ([cogwheel](https://github.com/jroulet/cogwheel)), our own noise estimate and our own sampler, after it had read back the spins of 18 of 20 hidden fakes. The control: 1,000 ordinary mergers, none of them backwards, hidden in the same 68 minutes of recording. The other six got the same measurement plus glitch checks, muted notes, other waveforms and LVK's two crowd models. Then came 82 half-heard signals from LVK's search lists, next to 50 fakes and 40 noise signals.
+We measured GW241110 with a program written outside LVK ([cogwheel](https://github.com/jroulet/cogwheel)), our own noise estimate and our own sampler, after it had read back 18 of 20 hidden fakes. The control: 1,000 ordinary mergers hidden in the same 68 minutes. The other six got the same measurement, plus glitch checks, muted notes, other waveforms and LVK's two crowd models. Then came 82 half-heard signals, next to 50 fakes and 40 pieces of noise, and a small search of our own that listens without LVK's lists.
 
 ## Results
 | Merger (suns) | LVK, % backwards | Ours | Ours, with LVK's noise curve | Grade |
@@ -138,14 +144,14 @@ We measured GW241110 from the public strain with a program written outside LVK (
 | GW241110 (16 + 8) | 98.8 | 98.9 | 99.1 | strong |
 | GW241127 (58 + 26) | 98.3 | 99.4 | 98.0 | leaning |
 | GW250818 (19 + 9) | 93 | 96 | 94 | leaning |
-| GW230723 (17 + 11) | 93 | 94 | 94 | leaning |
+| GW230723 (17 + 11) | 93 | 75 | 81 | leaning |
 | GW250813 (34 + 29) | 98.5 | 99.0 | 99.0 | open |
 | GW240920 (23 + 13) | 80 | 90 | 82 | open |
 | GW241225 (59 + 36) | 91 | 77 | 88 | open |
 
-GW241110 holds: chi_eff -0.32 (-0.51 to -0.07), 98.9% backwards, and only 3 of the 1,000 ordinary mergers look like it. For the other six we agree with LVK on four. On two we don't, and the reason is the background noise: with LVK's noise curve in our program all seven land within 0.03 of LVK's chi_eff. Among the 82 there is no new rebel, but one very good lookalike. In Hanford GW240408 is a perfect backwards merger, and Livingston does not back it up.
+GW241110 holds: chi_eff -0.32 (-0.51 to -0.07), and only 3 of the 1,000 ordinary mergers look as backwards. We agree with LVK on three of the other six. GW241225 and GW240920 differ because we judge the background noise differently. GW230723 has two stories: a pair that leans backwards, or a wobbling one, seen from the side, that mostly spins forwards ([Xu and others](https://arxiv.org/abs/2512.19513) saw it first). We give that second story 29%. None of the 82 joins the list. GW240408 nearly did, at 99% backwards, until we found two faults in our program and saw that only one LIGO detector really hears it.
 
-![Two detectors, two witnesses. A real merger rings in both, the lookalike in only one](findings/assets/rebels-wrong-way-black-holes/witness.webp)
+![Two detectors, two witnesses. A real merger rings in both. GW240408 is one hard swing in Hanford](findings/assets/rebels-wrong-way-black-holes/witness.webp)
 
 ## Discussion
-GW241110 can still be luck. In a catalogue without a single backwards pair, the best of 297 would look this strong 54% of the time. Nearly all the evidence sits in the notes above 160 Hz, where a pair like this one shows its spin. The crowd matters too: GW250813 is 99% backwards on its own and 29% in our harshest crowd. We left the calibration uncertainty out for six of the seven, and no gravitational-wave specialist has reviewed this. The decisive test is coming: of the next 150 mergers between 20 and 45 suns, one LVK model expects about 4 clearly backwards, the other about 15. Count them, and you'll know which crowd GW250813 belongs to.
+GW241110 can still be luck. In a catalogue without a single backwards pair, the best of 297 would look this strong 54% of the time. Nearly all its evidence sits above 160 Hz, where a pair like this one shows its spin. The crowd matters: GW250813 is 99% backwards on its own and 29% in our harshest crowd. Calibration uncertainty is left out for six of the seven, and no specialist has reviewed this. The decisive test is coming: of the next 150 mergers between 20 and 45 suns, one LVK model expects about 4 clearly backwards, the other about 15. Count them, and you'll know which crowd GW250813 belongs to.
