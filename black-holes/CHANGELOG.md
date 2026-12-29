@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-29
+New entries:
+- BH-131: A star about 10,500 light-years away circling something of about 19 Suns, seen in three telescopes' images (Gaia DR4 5626179528799058176) (https://skydex.org/gaia-dr4-5626179528799058176-dark-companion). Rung 2 Candidate.
+- BH-132: A faint star circling something of about 5.5 Suns every 7.4 years, with a neighbour that may pin its distance (Gaia DR4 5703765158055858944) (https://skydex.org/gaia-dr4-5703765158055858944-dark-companion). Rung 2 Candidate.
+- BH-133: An ageing Sun-like star in Cepheus that swung past something of about 6 Suns in 2015 (Gaia DR4 2191868389796910336) (https://skydex.org/gaia-dr4-2191868389796910336-dark-companion). Rung 2 Candidate.
+- BH-134: Shrinking giants: three 'mass gap' black hole suspects lose weight or lose their orbit after a second look (https://github.com/macrogrants/skydex/blob/main/findings/followups/gaia-dr4-lower-mass-gap-bh-candidate-and-eclipsing-triple/closer-star-lighter-companion.md). Method test.
+- BH-135: If the whisper S251112cm is real, it sounds more like two tiny black holes than neutron stars (https://zenodo.org/records/25712927). Rung 1 Signal.
+- BH-136: Eight thin streaks in Euclid images that look like the trail of a runaway giant black hole (https://skydex.org/euclid-dr1-runaway-black-hole-wake-candidates). Rung 1 Signal.
+- BH-137: Two galaxies that were silent in radio in the 1990s and now shine: RX J0136.9-3510 and WISEA J091635.69-385820.6 (https://skydex.org/rx-j0136-3510-radio-brightening). Rung 2 Candidate.
+- BH-138: ZTF18accdoui: a feeding galaxy centre that flared in 2019 and took years to fade (https://skydex.org/ztf18accdoui-unreported-nuclear-qso-flare). Rung 2 Candidate.
+- BH-139: No gravity flashes from 8,441 edge-on pairs, and why that is not bad news (https://skydex.org/gaia-dr4-ztf-edge-on-binaries-self-lensing-null). Method test.
+- BH-140: Knocking on the horizon: no echoes after twelve black hole mergers (https://zenodo.org/records/25728257). Method test.
+- BH-141: Black hole stars: a small black hole can sink into a big star and stay there (https://arxiv.org/abs/2608.27596). Theory / model. Missed in earlier sweeps.
+
+Ladder moves: none. Closest calls:
+- BH-115: two outsiders rebuilt the orbit with their own code and tried to explain it away. One ordinary star fails, and a pair fails beside a normal giant. It stays at rung 2 because all three analyses use the same Gaia data, the bright star's mass is still unmeasured, and three small stars remain possible if that star is stripped and light. In the author's own paper the black hole odds fall from 0.75 to 0.11 without the two most telling Gaia visits.
+- BH-131 enters at rung 2, not 3: later images favour a heavy partner, but only the finder has measured them so far. BH-080 reached rung 3 after a second person did that.
+- BH-117: a second person confirms the orbit and rules out a passing dark lens. The mass still rests on the same Gaia data, so no move.
+- BH-083: an outside refit confirms a heavy partner but finds that a pair of hot stars fits as well as a black hole. Weaker as a black hole, not withdrawn, so it stays at rung 2.
+- BH-135 and BH-136 enter at rung 1, because their authors do not claim a detection.
+
+Other edits:
+- BH-083, BH-115, BH-117, BH-125: summary updated with the checks above; BH-125's author added ATLAS data that confirm one of its two flares.
+- BH-028, BH-030, BH-033, BH-053, BH-083, BH-115, BH-121, BH-122: next_test updated.
+
+Checked here: none of the three new star candidates (BH-131 to BH-133) is in BH-120's list of 1,131 orbits.
+
+Limits today: arXiv's listing for Monday 28 December could again not be read; every copy served was from Friday 25 December or older, so papers posted since then are missing. The paper of BH-095 was rate-limited twice, so its star numbers are still not compared with BH-080, BH-102 or BH-131. Most news came from Skydex (184 findings and 127 follow-ups added between 28 December 04:22 and 29 December 04:37 UTC, filtered by keyword) and Zenodo. Re-checks were not a separate search for all 130 entries. One web search found no new class for BH-055 or BH-100; TNS, ATel and X were not read, and BH-022 and BH-101 were not searched. Community entries were read as their authors' own write-ups; nothing in them was recomputed here.
+
+Not added: a dark partner of about 1.4 Suns around a red dwarf (Gaia DR4 3955697590087749504) and one of about 1.6 Suns (627356222135703424), both more likely white dwarfs or neutron stars; a check of 85 dark companions in which 40 are stellar remnants and six shine (SputnikKaputtnik); five giants with heavy partners (Bin Yang), three of which a follow-up shows to be ordinary shining stars; a possible lensed gamma-ray burst pair; quasars that change as often as predicted (Colegrove); a note that Gaia's cleaning drops the peaks of known lensing events (Zenodo 25737246); a single lensing event studied without a black hole claim (Zenodo 25722859); a news story about a simulated black hole that glows, which describes work from 2022; many theory notes on Zenodo without an observational test.
+
 ## 2026-12-28
 New entries:
 - BH-115: A likely six-Sun black hole hiding just below another team's cut (Gaia DR4 4306843262838331008) (https://skydex.org/likely-six-solar-mass-black-hole). Rung 2 Candidate.
