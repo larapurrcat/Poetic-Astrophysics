@@ -151,7 +151,7 @@ the waveform that LVK trusts most for that merger, so it differs a little from t
 
 - **Crowd models:** the same data, read with the expectation that a merger resembles its neighbours. LVK published two such models
   (ChiEffMixture and GTwoU). Our harshest crowd assumes that ordinary pairs can never spin backwards.
-- **GW250813** shows why the neighbours matter. Alone, its data say 99.1% backwards. In LVK's crowds that is 91% and 97%, in our harshest
+- **GW250813** shows why the neighbours matter. Alone, its data say 99.1% backwards. In LVK's crowds that is 90% and 97%, in our harshest
   one **29%** (3-65). GW241110 judged by a crowd that never met it drops from 92% to 78% (25-95) for clearly backwards.
 - **GW241225 is where we part ways with LVK.** Hanford's lowest notes (20 to 40 Hz) were louder than usual there for four seconds, with 1.3 to 2.3 times the usual energy,
   and back to normal in the last second before the merger (`code/noise_near.py`). LVK's noise curve includes that patch, ours does not: at those notes theirs is

@@ -72,7 +72,7 @@ summary_rows:
     dim: "the one that nearly fooled us, GW240408, is heard by only one of the two LIGO detectors"
   - label: "the bet"
     value: "4 or 15 in the next 150"
-    dim: "clearly backwards pairs between 20 and 45 suns, as two LVK models predict (ranges 1-8 and 7-25)"
+    dim: "clearly backwards pairs between 20 and 45 suns, as two LVK models predict (ranges 2-8 and 7-25)"
 
 viewer_data: {}
 
