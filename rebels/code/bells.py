@@ -9,8 +9,10 @@ and then makes its answer jump. This net gets a map first. LVK has published tho
 LVK decides only where we look. What a throw counts comes from the raw recording and our own noise curve: how well it fits, divided by how hard we looked there.
 So a wrong map costs us time, but it does not pull the answer towards LVK.
 
-Usage: python bells.py LVK.npz[,ISLAND.npz:LOW:HIGH:SHARE] RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR --net ENOUGH [--most N] [measure.py's other options]
+Usage: python bells.py LVK.npz[,ISLAND.npz:LOW:HIGH:SHARE] RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR --net ENOUGH [--most N] [--only LOW:HIGH] [measure.py's other options]
 LVK.npz comes from lvk_samples.py. LOW and HIGH: chirp masses in suns, as heard on Earth. SHARE: the part of the first throws that goes to the island.
+--only throws at one range of chirp masses. The map then comes from walkers (walk.py). The bells are wider, and the circles of the two angles are cut open where the map is empty.
+corner.py puts the ranges together.
 """
 import sys
 import measure as M                                       # before numpy: it limits numpy to one core
@@ -26,10 +28,11 @@ SIZE = 9                                                   # eight properties th
 
 
 def stretch(net, d):
-    """LVK's samples in the coordinates of the net."""
-    view = np.cos(d["theta_jn"])
+    """LVK's samples in the coordinates of the net. If net.cuts is set, the circles of the two angles are cut open there."""
+    view, cuts = np.cos(d["theta_jn"]), getattr(net, "cuts", None)
+    phase, between = (d["phi_jl"] - np.pi * (view < 0), d["phi_12"]) if cuts is None else (d["phi_jl"] - cuts[0], d["phi_12"] - cuts[1])
     cube = np.stack([np.interp(np.log(d["mass_ratio"]), *net.lnq_curve[::-1]), d["a_1"] / 0.99, (np.cos(d["tilt_1"]) + 1) / 2, d["a_2"] / 0.99, (np.cos(d["tilt_2"]) + 1) / 2, (view + 1) / 2,
-                     (d["phi_jl"] - np.pi * (view < 0)) % rounds.ANGLES / rounds.ANGLES, d["phi_12"] % rounds.ANGLES / rounds.ANGLES], 1)
+                     phase % rounds.ANGLES / rounds.ANGLES, between % rounds.ANGLES / rounds.ANGLES], 1)
     return np.c_[ndtri(cube.clip(1e-9, 1 - 1e-9)), np.log(d["chirp_mass"])]
 
 
@@ -79,9 +82,17 @@ def throw(rng, net_of_bells, n):
     return z
 
 
+def quiet(angle, counts):
+    """Where on the circle the map is emptiest."""
+    around = np.linspace(0, rounds.ANGLES, 72, endpoint=False)
+    return around[np.argmin([counts @ np.exp(4 * np.cos(angle - a)) for a in around])]
+
+
 def listen(net, z):
     """How well each throw fits the recording (ln likelihood), with a distance and a sky position that fit."""
-    x, (lo, hi) = {**net.uncube(ndtr(z[:, :8])), "lnm": z[:, 8].copy()}, np.log(net.span)
+    x, (lo, hi), cuts = {**net.uncube(ndtr(z[:, :8])), "lnm": z[:, 8].copy()}, np.log(net.span), getattr(net, "cuts", None)
+    if cuts is not None:
+        x["phase"], x["between"] = (x["phase"] + cuts[0] - np.pi * (x["view"] < 0)) % rounds.ANGLES, (x["between"] + cuts[1]) % rounds.ANGLES
     x["lnl"], extra = np.full(len(z), -np.inf), [None] * len(z)
     for i in np.flatnonzero((x["lnm"] > lo) & (x["lnm"] < hi)):
         try:
@@ -102,16 +113,16 @@ def weigh(z, lnl, net_of_bells):
     return np.exp(lnw - lnw.max()), float(lnw.max() + np.log(np.mean(np.exp(lnw - lnw.max()))))
 
 
-def first_net(net, files, say):
+def first_net(net, files, say, wider=WIDER):
     """The map: bells over LVK's samples."""
     main, *islands = files.split(",")
     d = dict(np.load(main))
-    z, rng = stretch(net, d), net.rng
+    z, rng, counts = stretch(net, d), net.rng, d.get("counts", np.ones(len(d["chi_p"])))
     side = (np.abs(np.cos(d["theta_jn"])) < 0.3) & (d["chi_p"] > 0.35)
-    rest = z[~side][rng.permutation((~side).sum())[:9000]]
-    parts = [[0.0, cover(rest, np.ones(len(rest)), BELLS, rng), WIDER, TAIL],
-             [ASIDE_SHARE, cover(z[side], np.ones(side.sum()), int(np.clip(side.sum() // 40, 2, ASIDE)), rng), WIDER, TAIL]]
-    say(f"map: {len(z)} samples, {side.mean():.3f} of them wobble strongly and are seen from the side")
+    rest, there = np.flatnonzero(~side)[rng.permutation((~side).sum())[:9000]], counts[side].sum() / counts.sum()
+    parts = [[0.0, cover(z[rest], counts[rest], int(np.clip(len(rest) // 40, 1, BELLS)), rng), wider, TAIL],
+             [max(ASIDE_SHARE, there - 0.1), cover(z[side], counts[side], int(np.clip(side.sum() // 40, 2, ASIDE)), rng), wider, TAIL]]
+    say(f"map: {len(z)} samples, {there:.3f} of them wobble strongly and are seen from the side")
     for name in islands:
         name, low, high, share = name.split(":")
         d = dict(np.load(name))
@@ -124,13 +135,19 @@ def first_net(net, files, say):
     return parts + [[FAR_SHARE, everywhere, 1.0, FAR_TAIL]]
 
 
-def run(net, files, enough, most=30000, say=print):
+def run(net, files, enough, most=30000, say=print, only=None):
+    if only:
+        net.span = max(net.span[0], only[0]), min(net.span[1], only[1])
+        d = dict(np.load(files))
+        net.cuts = [quiet(d[k], d.get("counts", np.ones(len(d[k])))) for k in ("phi_jl", "phi_12")]      # no crowd gets cut in two
+        say(f"the circles are cut open at {net.cuts[0]:.2f} and {net.cuts[1]:.2f}")
+    wider = ISLAND_WIDER if only else WIDER
     net.f_ref = 20.0                                                   # LVK describes the spins at the moment the pair sings 20 Hz
-    bells = first_net(net, files, say)
+    bells = first_net(net, files, say, wider)
     z = throw(net.rng, bells, LESSON)
     w, _ = weigh(z, listen(net, z)[0]["lnl"], bells)
     good = w > 1e-6
-    bells = [[0.8 * share, *rest] for share, *rest in bells] + [[0.2, cover(z[good], np.sqrt(w[good]), 6, net.rng), WIDER, TAIL]]      # the rare finds made louder
+    bells = [[0.8 * share, *rest] for share, *rest in bells] + [[0.2, cover(z[good], np.sqrt(w[good]), 6, net.rng), wider, TAIL]]      # the rare finds made louder
     say(f"lesson: worth {w.sum() ** 2 / (w ** 2).sum():.0f}")
     places, catch, extra = [], [], []
     while True:
@@ -150,6 +167,10 @@ def run(net, files, enough, most=30000, say=print):
 
 
 if __name__ == "__main__":
-    files = sys.argv.pop(1)
-    rounds.Net.run = lambda net, enough, most, say: run(net, files, enough, most, say)
+    files, only = sys.argv.pop(1), None
+    if "--only" in sys.argv:
+        i = sys.argv.index("--only")
+        only = [float(x) for x in sys.argv[i + 1].split(":")]
+        del sys.argv[i:i + 2]
+    rounds.Net.run = lambda net, enough, most, say: run(net, files, enough, most, say, only)
     M.main()

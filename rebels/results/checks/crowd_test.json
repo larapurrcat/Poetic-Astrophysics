@@ -1,0 +1,161 @@
+{
+ "mergers": 297,
+ "suspects seen": 7,
+ "seen by mass (below 12, 12-20, 20-45, above 45 suns)": [
+  0,
+  3,
+  2,
+  2
+ ],
+ "made-up catalogues": 4000,
+ "nobody spins backwards": {
+  "noise by the whole spread": {
+   "suspects, on average": 5.5,
+   "5% and 95%": [
+    2.0,
+    10.0
+   ],
+   "chance of at least as many as seen": 0.3098,
+   "chance of at most as many as seen": 0.8063,
+   "by mass, on average": [
+    0.5,
+    0.3,
+    3.9,
+    0.8
+   ],
+   "chance that the strongest is at least as strong as GW241110": 0.519
+  },
+  "noise by the middle 68%": {
+   "suspects, on average": 5.6,
+   "5% and 95%": [
+    2.0,
+    10.0
+   ],
+   "chance of at least as many as seen": 0.3362,
+   "chance of at most as many as seen": 0.7895,
+   "by mass, on average": [
+    0.2,
+    0.2,
+    4.3,
+    0.8
+   ],
+   "chance that the strongest is at least as strong as GW241110": 0.621
+  },
+  "noise by the core": {
+   "suspects, on average": 4.4,
+   "5% and 95%": [
+    1.0,
+    8.0
+   ],
+   "chance of at least as many as seen": 0.152,
+   "chance of at most as many as seen": 0.93,
+   "by mass, on average": [
+    0.0,
+    0.2,
+    3.6,
+    0.6
+   ],
+   "chance that the strongest is at least as strong as GW241110": 0.426
+  }
+ },
+ "ChiEffMixture": {
+  "noise by the whole spread": {
+   "suspects, on average": 24.1,
+   "5% and 95%": [
+    15.0,
+    34.04999999999973
+   ],
+   "chance of at least as many as seen": 1.0,
+   "chance of at most as many as seen": 0.0003,
+   "by mass, on average": [
+    3.9,
+    5.5,
+    8.5,
+    6.1
+   ],
+   "chance that the strongest is at least as strong as GW241110": 0.999
+  },
+  "noise by the middle 68%": {
+   "suspects, on average": 23.7,
+   "5% and 95%": [
+    15.0,
+    34.0
+   ],
+   "chance of at least as many as seen": 0.9998,
+   "chance of at most as many as seen": 0.001,
+   "by mass, on average": [
+    3.0,
+    5.2,
+    9.0,
+    6.5
+   ],
+   "chance that the strongest is at least as strong as GW241110": 0.999
+  },
+  "noise by the core": {
+   "suspects, on average": 21.6,
+   "5% and 95%": [
+    12.0,
+    32.0
+   ],
+   "chance of at least as many as seen": 0.9995,
+   "chance of at most as many as seen": 0.002,
+   "by mass, on average": [
+    2.2,
+    4.7,
+    8.3,
+    6.4
+   ],
+   "chance that the strongest is at least as strong as GW241110": 0.996
+  }
+ },
+ "GTwoU": {
+  "noise by the whole spread": {
+   "suspects, on average": 24.8,
+   "5% and 95%": [
+    15.0,
+    36.0
+   ],
+   "chance of at least as many as seen": 0.9995,
+   "chance of at most as many as seen": 0.0005,
+   "by mass, on average": [
+    3.1,
+    4.7,
+    12.4,
+    4.6
+   ],
+   "chance that the strongest is at least as strong as GW241110": 0.998
+  },
+  "noise by the middle 68%": {
+   "suspects, on average": 24.9,
+   "5% and 95%": [
+    16.0,
+    36.0
+   ],
+   "chance of at least as many as seen": 0.9998,
+   "chance of at most as many as seen": 0.0003,
+   "by mass, on average": [
+    2.4,
+    4.4,
+    13.2,
+    4.9
+   ],
+   "chance that the strongest is at least as strong as GW241110": 0.998
+  },
+  "noise by the core": {
+   "suspects, on average": 23.2,
+   "5% and 95%": [
+    14.0,
+    33.04999999999973
+   ],
+   "chance of at least as many as seen": 0.9995,
+   "chance of at most as many as seen": 0.0013,
+   "by mass, on average": [
+    1.9,
+    3.9,
+    12.7,
+    4.7
+   ],
+   "chance that the strongest is at least as strong as GW241110": 0.997
+  }
+ }
+}

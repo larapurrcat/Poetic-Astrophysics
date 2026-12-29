@@ -10,7 +10,9 @@ The evidence counts every chirp mass from 5 to 200 suns as possible, whatever ra
 other add up, and each range weighs as much as its evidence.
 
 Usage: python corner.py look LOW HIGH FOUND_DIR[,FOUND_DIR ...] RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR --net ENOUGH [measure.py's other options]
-       python corner.py join OUT_DIR RUN_DIR RUN_DIR [RUN_DIR ...]
+       python corner.py join OUT_DIR RUN_DIR RUN_DIR [RUN_DIR ...]               each run looked at its own range of chirp masses
+       python corner.py cut LOW HIGH OUT_DIR RUN_DIR [RUN_DIR ...]               one range out of runs that looked everywhere, joined throw by throw
+       python corner.py map LOW HIGH OUT.npz RUN_DIR [RUN_DIR ...]               what our own runs have found in one range, as a start for walk.py
        python corner.py share CUT OUT.json RUN_DIR [RUN_DIR ...]                 how much of each answer lies above a chirp mass of CUT suns, and how
        much belongs to the second story: those pairs, and all others that wobble hard and are seen from the side (4,000 samples drawn by weight)
 """
@@ -28,6 +30,7 @@ def known(net, found):
     rng, x = np.random.default_rng(11), {k: [] for k in ("lnq", "a1", "c1", "a2", "c2", "view", "phase", "between", "lnm", "lnl")}
     for run in found:
         d = np.load(pathlib.Path(run) / "samples.npz")
+        assert np.allclose(d["f_ref"], net.f_ref), "all earlier runs have to describe the spins at the same moment"
         lnm = np.log((d["m1"] * d["m2"]) ** 0.6 / (d["m1"] + d["m2"]) ** 0.2)
         w = d["weights"] * ((lnm > np.log(net.span[0])) & (lnm < np.log(net.span[1])))
         if not w.any():
@@ -56,6 +59,7 @@ def look(low, high, found, *job):
         return draw_pool(net)
 
     def run(net, enough, most=30000, say=print):
+        net.f_ref = float(np.load(pathlib.Path(found.split(",")[0]) / "samples.npz")["f_ref"][0])
         r = net.next_round()
         net.remember(r, net.round(r, rounds.FIRST)[0])
         net.trail = known(net, found.split(","))
@@ -106,6 +110,54 @@ def join(out, *runs):
     print(json.dumps(res, indent=1))
 
 
+def chirp(d):
+    return (d["m1"] * d["m2"]) ** 0.6 / (d["m1"] + d["m2"]) ** 0.2
+
+
+def cut(low, high, out, *runs):
+    """Every throw counts the same, whichever run made it: so a run weighs as much as its evidence and the number of its throws."""
+    d, r = [np.load(pathlib.Path(x) / "samples.npz") for x in runs], [json.load(open(pathlib.Path(x) / "result.json")) for x in runs]
+    tries, proof = np.array([x["waves tried"] for x in r]), np.array([x["ln evidence"] for x in r])
+    scale, top = tries / tries.sum() * np.exp(proof - proof.max()), proof.max()
+    here = [(chirp(x) > float(low)) & (chirp(x) <= float(high)) for x in d]
+    part = {k: np.concatenate([x[k][h] for x, h in zip(d, here)]) for k in d[0].files if all(k in x.files for x in d)}
+    for name in {"weights", "weights_simple", "weights_flat"} & part.keys():
+        part[name] = np.concatenate([s * x[name][h] / x[name].sum() for s, x, h in zip(scale, d, here)])
+    out = pathlib.Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out / "samples.npz", **part)
+    alone = [M.summary(x["chi_eff"][h], x["q"][h], x["weights"][h]) for x, h in zip(d, here)]
+    res = {**{k: r[0][k] for k in ("event", "detectors", "lowest note (Hz)", "method", "spins described at (Hz)", "loudness") if k in r[0]}, "chirp masses (suns)": [float(low), float(high)], "runs joined": len(runs),
+           **M.summary(part["chi_eff"], part["q"], part["weights"]), "with the simpler recipe": M.summary(part["chi_eff"], part["q"], part["weights_simple"]),
+           "largest single share": round(float(part["weights"].max() / part["weights"].sum()), 4), "ln evidence": round(float(top + np.log(part["weights"].sum())), 2),
+           "each run, this range alone": [{**{k: a[k] for k in ("backwards at all", "clearly backwards", "independent samples")}, "ln evidence": round(float(p + np.log(x["weights"][h].sum() / x["weights"].sum())), 2)}
+                                          for a, p, x, h in zip(alone, proof, d, here)],
+           "best fit (ln likelihood)": round(float(part["lnl"].max()), 1), "waves tried": int(tries.sum())}
+    json.dump(res, open(out / "result.json", "w"))
+    print(json.dumps(res, indent=1))
+
+
+def make_map(low, high, out, *runs):
+    """Each find counts half by its weight and half by the square root of it, which makes the rare ones louder. In LVK's names, so that walk.py and bells.py can read it."""
+    rows, angles = [], ("theta_jn", "phi_jl", "tilt_1", "tilt_2", "phi_12", "a_1", "a_2")
+    for run in runs:
+        d = np.load(pathlib.Path(run) / "samples.npz")
+        if not np.allclose(d["f_ref"], 20):                # the angles of a pair that wobbles change on the way from one note to another
+            print(f"left out: {run} describes the spins at {d['f_ref'][0]:.0f} Hz, LVK at 20 Hz")
+            continue
+        m, w = chirp(d), d["weights"]
+        k = np.flatnonzero((m > float(low)) & (m <= float(high)) & (w > 0))
+        count = w[k] / w[k].sum() / 2 + np.sqrt(w[k]) / np.sqrt(w[k]).sum() / 2
+        for j in np.argsort(-count)[:KNOWN]:
+            i = k[j]
+            x = dict(zip(angles, ls.SimInspiralTransformPrecessingWvf2PE(*[float(d[n][i]) for n in ("iota", "s1x_n", "s1y_n", "s1z", "s2x_n", "s2y_n", "s2z", "m1", "m2", "f_ref")], 0.0)))
+            q = d["m2"][i] / d["m1"][i]
+            wobble = max(x["a_1"] * np.sin(x["tilt_1"]), q * (4 * q + 3) / (4 + 3 * q) * x["a_2"] * np.sin(x["tilt_2"]))
+            rows.append({**x, "a_1": min(x["a_1"], 0.989), "a_2": min(x["a_2"], 0.989), "chi_p": wobble, "mass_ratio": q, "chirp_mass": m[i], "counts": count[j]})
+    np.savez(out, **{k: np.array([r[k] for r in rows]) for k in rows[0]})
+    print(len(rows), "finds")
+
+
 def share(cut, out, *runs):
     from darts import kind
     res = {}
@@ -126,4 +178,4 @@ def share(cut, out, *runs):
 
 
 if __name__ == "__main__":
-    {"look": look, "join": join, "share": share}[sys.argv[1]](*sys.argv[2:])
+    {"look": look, "join": join, "cut": cut, "map": make_map, "share": share}[sys.argv[1]](*sys.argv[2:])
