@@ -3,7 +3,7 @@ id: rebels-wrong-way-black-holes
 name: "One rebel, six suspects: black hole pairs that seem to spin backwards"
 batch_count: null
 short_description: "Seven black hole pairs seem to spin backwards. We measured the strongest again from the raw recording. It held."
-claim: "GW241110 is the strongest candidate for a black hole pair that spins backwards: our independent measurement from the raw LIGO strain gives chi_eff = -0.32 (-0.51 to -0.07), and only 3 of 1,000 ordinary mergers hidden in the same recording look as backwards. One such case in a catalogue of 297 can still be luck, and six other suspects weaken once their neighbours weigh in."
+claim: "GW241110 is the strongest candidate for a black hole pair that spins backwards: our independent measurement from the raw LIGO strain gives chi_eff = -0.32 (-0.51 to -0.07), and only 3 of 1,000 ordinary mergers hidden in the same recording look as backwards. One such case in a catalogue of 297 can still be luck, and five of the six other suspects weaken in our tests."
 claim_type: confirmation
 kind: "binary black hole mergers (gravitational waves)"
 uat:

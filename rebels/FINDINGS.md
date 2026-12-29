@@ -7,7 +7,8 @@ turns together. We looked for the ones that turn against the room.
 LIGO's raw recordings, with a different program and our own noise estimate, and got the same answer as LVK:
 chi_eff -0.32 and **98.9% backwards**, where LVK's own run with the same waveform has -0.31 and 98.8%. Only 3 of 1,000 ordinary mergers hidden in the same recording look as backwards.
 That makes it the strongest candidate in the public catalogue. It does not make it proof: the most backwards-looking of 297 ordinary
-mergers would look this strong in about half of all catalogues. The other six get weaker when their neighbours weigh in.
+mergers would look this strong in about half of all catalogues. Of the other six, four get weaker when their neighbours weigh in (in
+LVK's own crowd models), and a fifth, GW241225, when we measure it ourselves. The sixth, GW241127, holds up better, but it was never as clear a case as GW241110.
 We also measured 82 half-heard signals for which LVK has published no spins. None of them makes it onto the list. One nearly did, and it shows how easily a bang in a single detector can pass for a backwards pair (section 5).
 
 A spin number here is always `chi_eff`: +1 means both black holes spin with the orbit as fast as they can, -1 means fully against
