@@ -1,0 +1,200 @@
+{
+ "GW241110_124123": {
+  "darts for each pair": 1000000,
+  "pairs": 120,
+  "one dart, ours against cogwheel's exact calculation": 3.6e-11,
+  "our run": {
+   "backwards at all": 0.9888,
+   "clearly backwards": 0.9301
+  },
+  "with the darts' fits": {
+   "backwards at all": 0.9885,
+   "clearly backwards": 0.9273
+  },
+  "error of that": {
+   "backwards at all": 0.0004,
+   "clearly backwards": 0.0017
+  },
+  "darts minus cogwheel (ln likelihood)": {
+   "usual": {
+    "pairs": 120,
+    "average": 0.03,
+    "scatter": 0.11
+   }
+  }
+ },
+ "GW241225_082815": {
+  "darts for each pair": 1000000,
+  "pairs": 139,
+  "one dart, ours against cogwheel's exact calculation": 9.6e-11,
+  "our run": {
+   "backwards at all": 0.7678,
+   "clearly backwards": 0.4826
+  },
+  "with the darts' fits": {
+   "backwards at all": 0.7839,
+   "clearly backwards": 0.5035
+  },
+  "error of that": {
+   "backwards at all": 0.0075,
+   "clearly backwards": 0.011
+  },
+  "darts minus cogwheel (ln likelihood)": {
+   "usual": {
+    "pairs": 122,
+    "average": 0.01,
+    "scatter": 0.11
+   },
+   "from the side, wobbling": {
+    "pairs": 17,
+    "average": -0.01,
+    "scatter": 0.15
+   }
+  }
+ },
+ "GW230723_101834": {
+  "darts for each pair": 1000000,
+  "pairs": 129,
+  "one dart, ours against cogwheel's exact calculation": 4.2e-10,
+  "our run": {
+   "backwards at all": 0.7547,
+   "clearly backwards": 0.5869
+  },
+  "with the darts' fits": {
+   "backwards at all": 0.761,
+   "clearly backwards": 0.5897
+  },
+  "error of that": {
+   "backwards at all": 0.004,
+   "clearly backwards": 0.0038
+  },
+  "darts minus cogwheel (ln likelihood)": {
+   "usual": {
+    "pairs": 83,
+    "average": 0.0,
+    "scatter": 0.02
+   },
+   "island": {
+    "pairs": 12,
+    "average": 0.06,
+    "scatter": 0.1
+   },
+   "from the side, wobbling": {
+    "pairs": 34,
+    "average": 0.01,
+    "scatter": 0.08
+   }
+  }
+ },
+ "GW241127_061008": {
+  "darts for each pair": 1000000,
+  "pairs": 94,
+  "one dart, ours against cogwheel's exact calculation": 2.6e-11,
+  "our run": {
+   "backwards at all": 0.9936,
+   "clearly backwards": 0.8916
+  },
+  "with the darts' fits": {
+   "backwards at all": 0.9967,
+   "clearly backwards": 0.9143
+  },
+  "error of that": {
+   "backwards at all": 0.0004,
+   "clearly backwards": 0.0109
+  },
+  "darts minus cogwheel (ln likelihood)": {
+   "usual": {
+    "pairs": 94,
+    "average": -0.06,
+    "scatter": 0.49
+   }
+  }
+ },
+ "GW250818_020858": {
+  "darts for each pair": 1000000,
+  "pairs": 127,
+  "one dart, ours against cogwheel's exact calculation": 1.2e-11,
+  "our run": {
+   "backwards at all": 0.958,
+   "clearly backwards": 0.774
+  },
+  "with the darts' fits": {
+   "backwards at all": 0.9583,
+   "clearly backwards": 0.7742
+  },
+  "error of that": {
+   "backwards at all": 0.001,
+   "clearly backwards": 0.004
+  },
+  "darts minus cogwheel (ln likelihood)": {
+   "usual": {
+    "pairs": 122,
+    "average": 0.01,
+    "scatter": 0.06
+   },
+   "from the side, wobbling": {
+    "pairs": 5,
+    "average": 0.06,
+    "scatter": 0.06
+   }
+  }
+ },
+ "GW250813_021200": {
+  "darts for each pair": 1000000,
+  "pairs": 122,
+  "one dart, ours against cogwheel's exact calculation": 3e-11,
+  "our run": {
+   "backwards at all": 0.9901,
+   "clearly backwards": 0.8432
+  },
+  "with the darts' fits": {
+   "backwards at all": 0.9902,
+   "clearly backwards": 0.8526
+  },
+  "error of that": {
+   "backwards at all": 0.001,
+   "clearly backwards": 0.0147
+  },
+  "darts minus cogwheel (ln likelihood)": {
+   "usual": {
+    "pairs": 76,
+    "average": -0.03,
+    "scatter": 0.36
+   },
+   "from the side, wobbling": {
+    "pairs": 46,
+    "average": -0.08,
+    "scatter": 0.93
+   }
+  }
+ },
+ "GW240920_073424": {
+  "darts for each pair": 1000000,
+  "pairs": 127,
+  "one dart, ours against cogwheel's exact calculation": 6.2e-11,
+  "our run": {
+   "backwards at all": 0.8951,
+   "clearly backwards": 0.646
+  },
+  "with the darts' fits": {
+   "backwards at all": 0.8952,
+   "clearly backwards": 0.6444
+  },
+  "error of that": {
+   "backwards at all": 0.0035,
+   "clearly backwards": 0.0068
+  },
+  "darts minus cogwheel (ln likelihood)": {
+   "usual": {
+    "pairs": 121,
+    "average": 0.02,
+    "scatter": 0.09
+   },
+   "from the side, wobbling": {
+    "pairs": 6,
+    "average": 0.33,
+    "scatter": 0.56
+   }
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "GW230723_101834": {
+  "LVK, GW230723_101834_IMRPhenomXPHM": {
+   "seen from the side, wobbling": 0.081,
+   "of those, backwards": 0.67,
+   "of the rest, backwards": 0.95
+  },
+  "LVK, GW230723_101834_IMRPhenomXPHM_first_release": {
+   "seen from the side, wobbling": 0.099,
+   "of those, backwards": 0.42,
+   "of the rest, backwards": 0.95
+  },
+  "ours, first_look/GW230723_101834": {
+   "seen from the side, wobbling": 0.073,
+   "of those, backwards": 0.59,
+   "of the rest, backwards": 0.97
+  },
+  "ours, second_look/GW230723_101834": {
+   "seen from the side, wobbling": 0.357,
+   "of those, backwards": 0.26,
+   "of the rest, backwards": 0.95
+  },
+  "ours, with_a_map/GW230723_101834": {
+   "seen from the side, wobbling": 0.293,
+   "of those, backwards": 0.26,
+   "of the rest, backwards": 0.96
+  }
+ },
+ "GW241110_124123": {
+  "LVK, GW241110_124123_IMRPhenomXPHM": {
+   "seen from the side, wobbling": 0.007,
+   "of those, backwards": 1.0,
+   "of the rest, backwards": 0.99
+  },
+  "ours, first_look/GW241110_124123": {
+   "seen from the side, wobbling": 0.011,
+   "of those, backwards": 1.0,
+   "of the rest, backwards": 0.99
+  },
+  "ours, second_look/GW241110_124123": {
+   "seen from the side, wobbling": 0.008,
+   "of those, backwards": 1.0,
+   "of the rest, backwards": 0.99
+  }
+ },
+ "GW241225_082815": {
+  "LVK, GW241225_082815_IMRPhenomXPHM": {
+   "seen from the side, wobbling": 0.034,
+   "of those, backwards": 0.93,
+   "of the rest, backwards": 0.91
+  },
+  "ours, first_look/GW241225_082815": {
+   "seen from the side, wobbling": 0.1,
+   "of those, backwards": 0.81,
+   "of the rest, backwards": 0.76
+  },
+  "ours, second_look/GW241225_082815": {
+   "seen from the side, wobbling": 0.095,
+   "of those, backwards": 0.75,
+   "of the rest, backwards": 0.79
+  }
+ },
+ "GW241127_061008": {
+  "LVK, GW241127_061008_IMRPhenomXPHM": {
+   "seen from the side, wobbling": 0.004,
+   "of those, backwards": 0.65,
+   "of the rest, backwards": 0.98
+  },
+  "ours, first_look/GW241127_061008": {
+   "seen from the side, wobbling": 0.0,
+   "of those, backwards": 1.0,
+   "of the rest, backwards": 0.99
+  },
+  "ours, second_look/GW241127_061008": {
+   "seen from the side, wobbling": 0.004,
+   "of those, backwards": 0.93,
+   "of the rest, backwards": 1.0
+  }
+ },
+ "GW250818_020858": {
+  "LVK, GW250818_020858_IMRPhenomXPHM": {
+   "seen from the side, wobbling": 0.035,
+   "of those, backwards": 0.97,
+   "of the rest, backwards": 0.93
+  },
+  "ours, first_look/GW250818_020858": {
+   "seen from the side, wobbling": 0.03,
+   "of those, backwards": 0.97,
+   "of the rest, backwards": 0.96
+  },
+  "ours, second_look/GW250818_020858": {
+   "seen from the side, wobbling": 0.021,
+   "of those, backwards": 1.0,
+   "of the rest, backwards": 0.94
+  }
+ },
+ "GW250813_021200": {
+  "LVK, GW250813_021200_IMRPhenomXPHM": {
+   "seen from the side, wobbling": 0.375,
+   "of those, backwards": 0.99,
+   "of the rest, backwards": 0.98
+  },
+  "ours, first_look/GW250813_021200": {
+   "seen from the side, wobbling": 0.363,
+   "of those, backwards": 0.99,
+   "of the rest, backwards": 0.99
+  },
+  "ours, second_look/GW250813_021200": {
+   "seen from the side, wobbling": 0.407,
+   "of those, backwards": 0.99,
+   "of the rest, backwards": 0.99
+  }
+ },
+ "GW240920_073424": {
+  "LVK, GW240920_073424_IMRPhenomXPHM": {
+   "seen from the side, wobbling": 0.092,
+   "of those, backwards": 0.66,
+   "of the rest, backwards": 0.82
+  },
+  "ours, first_look/GW240920_073424": {
+   "seen from the side, wobbling": 0.053,
+   "of those, backwards": 0.84,
+   "of the rest, backwards": 0.9
+  },
+  "ours, second_look/GW240920_073424": {
+   "seen from the side, wobbling": 0.055,
+   "of those, backwards": 0.84,
+   "of the rest, backwards": 0.84
+  },
+  "ours, with_a_map/GW240920_073424": {
+   "seen from the side, wobbling": 0.052,
+   "of those, backwards": 0.72,
+   "of the rest, backwards": 0.88
+  }
+ }
+}

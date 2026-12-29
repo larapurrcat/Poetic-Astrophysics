@@ -11,7 +11,8 @@ other add up, and each range weighs as much as its evidence.
 
 Usage: python corner.py look LOW HIGH FOUND_DIR[,FOUND_DIR ...] RAW_DIR EVENT GPS CHIRP_MASS OUT_DIR --net ENOUGH [measure.py's other options]
        python corner.py join OUT_DIR RUN_DIR RUN_DIR [RUN_DIR ...]
-       python corner.py share CUT OUT.json RUN_DIR [RUN_DIR ...]                 how much of each answer lies above a chirp mass of CUT suns
+       python corner.py share CUT OUT.json RUN_DIR [RUN_DIR ...]                 how much of each answer lies above a chirp mass of CUT suns, and how
+       much belongs to the second story: those pairs, and all others that wobble hard and are seen from the side (4,000 samples drawn by weight)
 """
 import json, pathlib, sys
 import measure as M                                       # before numpy: it limits numpy to one core
@@ -106,13 +107,20 @@ def join(out, *runs):
 
 
 def share(cut, out, *runs):
+    from darts import kind
     res = {}
     for run in map(pathlib.Path, runs):
-        d = np.load(run / "samples.npz")
-        w, there = d["weights"] / d["weights"].sum(), (d["m1"] * d["m2"]) ** 0.6 / (d["m1"] + d["m2"]) ** 0.2 > float(cut)
+        d = dict(np.load(run / "samples.npz"))
+        d["mchirp"] = (d["m1"] * d["m2"]) ** 0.6 / (d["m1"] + d["m2"]) ** 0.2
+        w = d["weights"] / d["weights"].sum()
+        there = d["mchirp"] > float(cut)
         side = lambda k: {**{name: v for name, v in M.summary(d["chi_eff"][k], d["q"][k], w[k]).items() if name in ("chi_eff 5, 50, 95%", "backwards at all", "clearly backwards", "independent samples")},
-                          "chirp mass (suns)": round(float(np.average((d["m1"][k] * d["m2"][k]) ** 0.6 / (d["m1"][k] + d["m2"][k]) ** 0.2, weights=w[k])), 2)}
-        res[run.name] = {"share above": round(float(w[there].sum()), 4), "error of the share": round(float(np.sqrt(np.sum(w ** 2 * (there - w[there].sum()) ** 2))), 4), "above": side(there) if there.any() else None, "below": side(~there) if not there.all() else None, "all": side(w > 0)}
+                          "chirp mass (suns)": round(float(np.average(d["mchirp"][k], weights=w[k])), 2)}
+        drawn, back = np.unique(np.random.default_rng(1).choice(len(w), 4000, p=w), return_inverse=True)
+        second, chi = np.array([kind(d, i, cut) != "usual" for i in drawn])[back], d["chi_eff"][drawn][back]
+        story = lambda k: {"share": round(float(k.mean()), 3), "backwards at all": round(float((chi[k] < 0).mean()), 3), "clearly backwards": round(float((chi[k] < -0.1).mean()), 3)}
+        res[run.name] = {"share above": round(float(w[there].sum()), 4), "error of the share": round(float(np.sqrt(np.sum(w ** 2 * (there - w[there].sum()) ** 2))), 4), "above": side(there) if there.any() else None,
+                         "below": side(~there) if not there.all() else None, "all": side(w > 0), "first story": story(~second), "second story": story(second)}
     json.dump({f"cut at a chirp mass of {cut} suns, as heard on Earth": res}, open(out, "w"), indent=1)
     print(json.dumps(res, indent=1))
 

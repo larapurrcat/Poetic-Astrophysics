@@ -1,0 +1,206 @@
+{
+ "GW230723_101834_first_release": {
+  "samples": 4000,
+  "as LVK has them": {
+   "chi_eff 5, 50, 95%": [
+    -0.337,
+    -0.167,
+    0.082
+   ],
+   "backwards at all": 0.8903,
+   "clearly backwards": 0.715,
+   "independent samples": 3999,
+   "chirp mass above 15.95 suns": 0.035
+  },
+  "with our noise curve": {
+   "chi_eff 5, 50, 95%": [
+    -0.34,
+    -0.159,
+    0.311
+   ],
+   "backwards at all": 0.8471,
+   "clearly backwards": 0.6787,
+   "independent samples": 3425,
+   "chirp mass above 15.95 suns": 0.0709
+  },
+  "scatter of the difference (ln)": 0.29,
+  "calculated again": 90
+ },
+ "GW230723_101834": {
+  "samples": 2500,
+  "as LVK has them": {
+   "chi_eff 5, 50, 95%": [
+    -0.337,
+    -0.167,
+    0.017
+   ],
+   "backwards at all": 0.9312,
+   "clearly backwards": 0.7256,
+   "independent samples": 2500,
+   "chirp mass above 15.95 suns": 0.0004
+  },
+  "with our noise curve": {
+   "chi_eff 5, 50, 95%": [
+    -0.332,
+    -0.163,
+    0.029
+   ],
+   "backwards at all": 0.9217,
+   "clearly backwards": 0.7106,
+   "independent samples": 2342,
+   "chirp mass above 15.95 suns": 0.0009
+  },
+  "scatter of the difference (ln)": 0.24,
+  "calculated again": 17
+ },
+ "GW240920_073424": {
+  "samples": 2500,
+  "as LVK has them": {
+   "chi_eff 5, 50, 95%": [
+    -0.25,
+    -0.094,
+    0.096
+   ],
+   "backwards at all": 0.806,
+   "clearly backwards": 0.482,
+   "independent samples": 2500
+  },
+  "with our noise curve": {
+   "chi_eff 5, 50, 95%": [
+    -0.276,
+    -0.129,
+    0.066
+   ],
+   "backwards at all": 0.867,
+   "clearly backwards": 0.6162,
+   "independent samples": 1624
+  },
+  "scatter of the difference (ln)": 0.79,
+  "calculated again": 12
+ },
+ "GW250818_020858": {
+  "samples": 2500,
+  "as LVK has them": {
+   "chi_eff 5, 50, 95%": [
+    -0.368,
+    -0.169,
+    0.015
+   ],
+   "backwards at all": 0.932,
+   "clearly backwards": 0.718,
+   "independent samples": 2500
+  },
+  "with our noise curve": {
+   "chi_eff 5, 50, 95%": [
+    -0.349,
+    -0.174,
+    0.005
+   ],
+   "backwards at all": 0.9444,
+   "clearly backwards": 0.7417,
+   "independent samples": 1990
+  },
+  "scatter of the difference (ln)": 0.51,
+  "calculated again": 2
+ },
+ "GW241127_061008": {
+  "samples": 2500,
+  "as LVK has them": {
+   "chi_eff 5, 50, 95%": [
+    -0.309,
+    -0.161,
+    -0.033
+   ],
+   "backwards at all": 0.982,
+   "clearly backwards": 0.7888,
+   "independent samples": 2500
+  },
+  "with our noise curve": {
+   "chi_eff 5, 50, 95%": [
+    -0.327,
+    -0.176,
+    -0.051
+   ],
+   "backwards at all": 0.9897,
+   "clearly backwards": 0.8308,
+   "independent samples": 1143
+  },
+  "scatter of the difference (ln)": 0.75,
+  "calculated again": 1
+ },
+ "GW241110_124123": {
+  "samples": 2500,
+  "as LVK has them": {
+   "chi_eff 5, 50, 95%": [
+    -0.492,
+    -0.313,
+    -0.078
+   ],
+   "backwards at all": 0.9864,
+   "clearly backwards": 0.9328,
+   "independent samples": 2500
+  },
+  "with our noise curve": {
+   "chi_eff 5, 50, 95%": [
+    -0.498,
+    -0.317,
+    -0.077
+   ],
+   "backwards at all": 0.9867,
+   "clearly backwards": 0.9312,
+   "independent samples": 1795
+  },
+  "scatter of the difference (ln)": 0.58,
+  "calculated again": 0
+ },
+ "GW241225_082815": {
+  "samples": 2500,
+  "as LVK has them": {
+   "chi_eff 5, 50, 95%": [
+    -0.408,
+    -0.169,
+    0.039
+   ],
+   "backwards at all": 0.9076,
+   "clearly backwards": 0.706,
+   "independent samples": 2500
+  },
+  "with our noise curve": {
+   "chi_eff 5, 50, 95%": [
+    -0.343,
+    -0.113,
+    0.091
+   ],
+   "backwards at all": 0.8017,
+   "clearly backwards": 0.5461,
+   "independent samples": 1559
+  },
+  "scatter of the difference (ln)": 0.68,
+  "calculated again": 0
+ },
+ "GW250813_021200": {
+  "samples": 2500,
+  "as LVK has them": {
+   "chi_eff 5, 50, 95%": [
+    -0.333,
+    -0.17,
+    -0.034
+   ],
+   "backwards at all": 0.984,
+   "clearly backwards": 0.806,
+   "independent samples": 2500
+  },
+  "with our noise curve": {
+   "chi_eff 5, 50, 95%": [
+    -0.338,
+    -0.172,
+    -0.036
+   ],
+   "backwards at all": 0.9829,
+   "clearly backwards": 0.8136,
+   "independent samples": 1301
+  },
+  "scatter of the difference (ln)": 0.81,
+  "calculated again": 0
+ }
+}

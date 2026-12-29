@@ -277,6 +277,8 @@ class Net:
                 mid, s, fit = self.sketch(self.binary(x, i, np.exp(guess[i])), np.exp(guess[i]), np.exp(x["lnq"][i]), reach[i])
             except RuntimeError:                                       # LVK's recipe cannot follow a few extreme binaries
                 continue
+            if not np.isfinite(fit):                                   # a pair so heavy that it is silent in our notes. The sketch has nothing to say then
+                mid, s, fit = 0.0, 0.3, 0.0
             x["told"][i], x["s"][i], x["fit"][i] = guess[i] + mid, s, fit
             self.best_sketch = max(self.best_sketch, fit)
             x["keep"][i] = np.clip(np.exp(fit - self.best_sketch + r["patience"]), 0.2, 1)

@@ -9,9 +9,12 @@ times more than all others. So samples whose two fits differ by more than ODD ti
 hills: a recording that can be told in two ways often gives two hills in the chirp mass. This finds them: a hill counts if the valley next to it is at least VALLEY times
 lower, and if it holds at least SMALLEST of all samples.
 
+aside: which part of an answer are pairs that wobble hard and are seen from the side, and do they spin the same way as the rest? For LVK's samples and for our own runs.
+
 Usage: python lvk_samples.py fetch EVENT ZENODO_RECORD WAVES OUT.npz                     WAVES: IMRPhenomXPHM or SEOBNRv5PHM, for example
        python lvk_samples.py judge LVK.npz RAW_DIR RUN_DIR GPS CHIRP_MASS CURVE.npz OUT.json [HOW_MANY [ISLAND]]
        python lvk_samples.py hills OUT.json LVK.npz [LVK.npz ...]
+       python lvk_samples.py aside OUT.json LVK.npz[,LVK.npz ...],RUN_DIR[,RUN_DIR ...] [the same for the next event ...]
 RUN_DIR is what measure.py wrote (the same detectors and lowest notes are used), CURVE.npz comes from out_of_tune.py fetch. HOW_MANY samples: 2500. With ISLAND (suns, as
 heard on Earth) the result also says how much of the answer lies above that chirp mass. The OUT.json of judge collects all files it has judged, by name.
 """
@@ -121,5 +124,27 @@ def hills(out, *files):
     json.dump(res, open(out, "w"), indent=1)
 
 
+def aside(out, *events):
+    import measure                                                    # before numpy: it limits numpy to one core
+    import numpy as np
+    from darts import kind
+    res = {}
+    for files in events:
+        rows = {}
+        for name in map(pathlib.Path, files.split(",")):
+            if name.suffix == ".npz":
+                d = np.load(name)
+                side, chi, label = (np.abs(np.cos(d["theta_jn"])) < 0.3) & (d["chi_p"] > 0.35), d["chi_eff"], "LVK, " + name.stem
+            else:
+                d = dict(np.load(name / "samples.npz"))
+                drawn, back = np.unique(np.random.default_rng(1).choice(len(d["weights"]), 4000, p=d["weights"] / d["weights"].sum()), return_inverse=True)
+                side, chi, label = np.array([kind(d, i, None) != "usual" for i in drawn])[back], d["chi_eff"][drawn][back], "ours, " + "/".join(name.parts[-2:])
+            rows[label] = {"seen from the side, wobbling": round(float(side.mean()), 3), "of those, backwards": round(float((chi[side] < 0).mean()), 2) if side.any() else None,
+                           "of the rest, backwards": round(float((chi[~side] < 0).mean()), 2)}
+            print(label, *rows[label].values(), sep=" | ", flush=True)
+        res[pathlib.Path(files.split(",")[0]).stem[:15]] = rows
+    json.dump(res, open(out, "w"), indent=1)
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "judge": judge, "hills": hills}[sys.argv[1]](*sys.argv[2:])
+    {"fetch": fetch, "judge": judge, "hills": hills, "aside": aside}[sys.argv[1]](*sys.argv[2:])

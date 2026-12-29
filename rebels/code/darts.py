@@ -25,7 +25,7 @@ from scipy.interpolate import CubicSpline, RegularGridInterpolator
 from scipy.special import logsumexp
 
 FINE, FINER, REACH, A_THROW = 4, 8, 0.16, 200_000         # steps between two samples of the recording, and between two of those (0.015 ms), moments we try (s to either side of the usual one), darts at a time
-SNR, FAR = np.linspace(-3, 20, 231), np.linspace(np.log(3), np.log(1e6), 200)      # grid for the sum over distance: loudness, and the distance (ln) that fits best
+SNR, FAR = np.linspace(-3, 60, 631), np.linspace(np.log(3), np.log(1e6), 200)      # grid for the sum over distance: loudness, and the distance (ln) that fits best. It must reach beyond the loudest signal
 
 
 class Plain:

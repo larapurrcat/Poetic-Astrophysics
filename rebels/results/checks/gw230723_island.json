@@ -35,6 +35,16 @@
     "clearly backwards": 0.7425,
     "independent samples": 714,
     "chirp mass (suns)": 14.81
+   },
+   "first story": {
+    "share": 0.923,
+    "backwards at all": 0.97,
+    "clearly backwards": 0.765
+   },
+   "second story": {
+    "share": 0.077,
+    "backwards at all": 0.56,
+    "clearly backwards": 0.534
    }
   },
   "second_look": {
@@ -72,6 +82,16 @@
     "clearly backwards": 0.5485,
     "independent samples": 108,
     "chirp mass (suns)": 14.91
+   },
+   "first story": {
+    "share": 0.639,
+    "backwards at all": 0.952,
+    "clearly backwards": 0.787
+   },
+   "second story": {
+    "share": 0.36,
+    "backwards at all": 0.257,
+    "clearly backwards": 0.141
    }
   },
   "bells": {
@@ -109,6 +129,16 @@
     "clearly backwards": 0.5869,
     "independent samples": 464,
     "chirp mass (suns)": 14.94
+   },
+   "first story": {
+    "share": 0.707,
+    "backwards at all": 0.964,
+    "clearly backwards": 0.785
+   },
+   "second story": {
+    "share": 0.293,
+    "backwards at all": 0.255,
+    "clearly backwards": 0.119
    }
   },
   "two_nets": {
@@ -146,6 +176,16 @@
     "clearly backwards": 0.5359,
     "independent samples": 147,
     "chirp mass (suns)": 14.98
+   },
+   "first story": {
+    "share": 0.644,
+    "backwards at all": 0.96,
+    "clearly backwards": 0.758
+   },
+   "second story": {
+    "share": 0.355,
+    "backwards at all": 0.277,
+    "clearly backwards": 0.116
    }
   }
  }
