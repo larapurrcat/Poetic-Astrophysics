@@ -8,7 +8,7 @@
 |---|---|
 | Download LVK's samples and settings (Zenodo) and the raw strain (gwosc.org) | `list_zenodo_files.py`, `fetch_samples.py`, `pe_config.py`, `fetch_strain.py` |
 | Give each of the 297 mergers its chance to spin backwards, and pick the seven | `census.py` |
-| Measure a merger's spins ourselves from raw strain | `measure.py`, `rounds.py`, `distances.py` (LVK's assumption about distance), `quick_table.py` (speed only), `split_waves.c` (LVK's exact waves in half the time), `pool.py` (joins runs), `second_look.py` (two measurements of the same merger: which one counts?), `bells.py` (a second kind of net, which gets a map of where to look), `corner.py` (one range of weights at a time) |
+| Measure a merger's spins ourselves from raw strain | `measure.py`, `rounds.py`, `distances.py` (LVK's assumption about distance), `quick_table.py` (speed only), `split_waves.c` (LVK's exact waves in half the time), `pool.py` (joins runs), `second_look.py` (two measurements of the same merger: which one counts?), `bells.py` (a second kind of net, which gets a map of where to look), `corner.py` (one range of weights at a time), `walk.py` (walkers that draw the map of such a range) |
 | Check the measuring program itself | `shortcut_check.py` (its quick calculation against the slow, exact one), `darts.py` (the sum behind every fit, done again from scratch by throwing a million darts), `two_stories.py` (a puzzle with a known answer for `rounds.py`), `window_edge.py` (does an answer lean on the edge of our listening window?), `long_way.py` (400 samples of a run that one of these checks has marked, weighed again with the exact comparison), `tail_check.py` (does it lean on a few lucky throws?), `lvk_samples.py` (LVK's own samples, judged with our estimate of the noise; which mergers have a second story?), `reference_flip.py` and `reference_note.py` (two traps with heavy pairs) |
 | Practice run: 20 fakes with known spins | `practice.py`, `fair.py` |
 | False alarm test: 1,000 ordinary mergers in the same recording | `false_alarm_test.py`, `wave_wall.py` |
@@ -17,6 +17,7 @@
 | Glitches and muted notes | `glitch_check.py`, `mute_test.py` |
 | Let the neighbours weigh in, corrected for what the detectors miss | `lvk_gtwou.py`, `pdet_chi.py`, `sel_fit.py`, `crowd_odds.py`, `scorecard.py` |
 | How many backwards pairs luck would make | `mirror_universe.py`, and `lottery` in `check.py` |
+| How many suspects LVK's own two crowds would make | `crowd_test.py` |
 | The half-heard signals: list, recordings, fakes, verdict | `pick.py`, `recordings.py`, `plant.py`, `judge.py` |
 | The bet | `bet.py` |
 

@@ -16,11 +16,11 @@ CODE = ["check.py", "make_small.py",                                            
         "measure.py", "rounds.py", "fair.py", "practice.py", "reference_note.py",               # spins from raw recordings
         "wave_wall.py", "false_alarm_test.py", "one_at_a_time.py", "oval_test.py",              # attacks on GW241110
         "out_of_tune.py", "noise_near.py", "quick_table.py", "split_waves.c", "distances.py", "pool.py", "second_look.py",
-        "bells.py", "corner.py", "lvk_samples.py", "darts.py",                                  # the merger with a second story
+        "bells.py", "corner.py", "walk.py", "lvk_samples.py", "darts.py",                       # the merger with a second story
         "shortcut_check.py", "two_stories.py", "window_edge.py", "long_way.py", "tail_check.py", "reference_flip.py",    # is the measuring program right?
         "fetch_samples.py", "fetch_strain.py", "list_zenodo_files.py", "pe_config.py",          # public data
         "census.py", "glitch_check.py", "mute_test.py", "crowd_odds.py", "scorecard.py",        # the seven
-        "lvk_gtwou.py", "pdet_chi.py", "sel_fit.py", "mirror_universe.py", "bet.py",            # the crowd
+        "lvk_gtwou.py", "pdet_chi.py", "sel_fit.py", "mirror_universe.py", "crowd_test.py", "bet.py",      # the crowd
         "faint/pick.py", "faint/plant.py", "faint/recordings.py", "faint/judge.py"]             # the half-heard signals
 
 
