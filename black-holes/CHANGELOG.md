@@ -1,5 +1,42 @@
 # Changelog
 
+## 2026-12-30
+New entries:
+- BH-142: The record black hole flare J2245+3743 turns out to be two points of light that flared together (https://zenodo.org/records/25763864). Rung 2 Candidate.
+- BH-143: Echoes from behind a black hole? Two other cameras did not see the famous flashes of I Zw 1 (https://zenodo.org/records/25777840). Method test.
+- BH-144: A new bright X-ray source in a star cluster of the galaxy M84, possibly a feeding black hole (https://skydex.org/new-x-ray-source-globular-cluster-m84-hendrik). Rung 2 Candidate.
+- BH-145: A 5.3-Sun 'airtight' black hole suspect blinks every 8.36 days, so it is probably two stars (TIC 358318526) (https://skydex.org/gaia-dr4-hidden-pairs-black-hole-candidate). Method test.
+- BH-146: Half of Gaia's orbits near 5.5 years clash with where the star was in 1991 (https://zenodo.org/records/25754779). Method test.
+- BH-147: Twenty faint gravitational-wave whispers played back in full: none can be promoted, and two are exposed as noise (https://skydex.org/gwtc6-o4c-20-subthreshold-multiwavelet-pe-audit). Method test.
+- BH-148: A red giant with a hidden partner of about 2.4 Suns, on the border between neutron stars and black holes (UCAC2 9255556) (https://zenodo.org/records/25738741). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-149: Does M87's jet swing like a clock? A sealed test on older images says not strictly (https://zenodo.org/records/25765202). Method test.
+- BH-150: Black holes that burp X-rays after eating a star may be freshly retired: all four checked glow with warm dust (https://arxiv.org/abs/2612.16922). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-151: The 'black hole' 57 light-years away that is not there, and ten more orbits that fail (https://github.com/macrogrants/skydex/blob/main/findings/followups/weighing-85-dark-companions/eleven-orbits-fail-and-23-hold.md). Method test.
+- BH-152: A head count within 490 light-years: only one star needs a black hole partner (https://zenodo.org/records/25751332). Method test. Missed in earlier sweeps.
+- BH-153: Gaia's own scanning rhythm can fake mass-gap partners: four suspects may be ordinary pairs (https://skydex.org/gaia-dr4-euclid-dr1-massgap-alias-and-vis-triage). Method test.
+- BH-154: How did Gaia's sleeping black holes get their wide orbits? A birth-story check on 26 of them (https://arxiv.org/abs/2612.44274). Theory / model.
+- BH-155: What makes our own black hole flash? Magnetic ropes circling Sgr A* (https://arxiv.org/abs/2612.44336). Theory / model.
+- BH-156: Is the space around GRS 1739-278 the shape Einstein predicts? An X-ray polarisation test agrees, loosely (https://arxiv.org/abs/2612.42155). Method test.
+
+Ladder moves:
+- BH-116: 2 Candidate → 1 Signal, because the author corrected the claim on 29 December. If the lens also magnified the second star in the image, it weighs about 1.1 Suns instead of 3.8, and both versions fit equally well. The author now calls the black hole "not established". The lensing event itself stands. (https://skydex.org/microlens-mass-gaia17ddp-hendrik)
+
+Closest calls without a move:
+- BH-106: version 3 of the check paper lowers the odds of a star that collapsed into a black hole from about 10 to 30% to about 3 to 10%. A missed earlier outburst now leads. It stays at rung 2: the star did vanish, nobody has withdrawn the idea, and the odds are the author's own judgement.
+- BH-138: the 2019 flare was already published in 2022, so the word "unreported" was wrong. The flare is real, so the rung stays.
+- BH-030: a new version of an outside refit agrees again, but from the same Gaia data.
+- BH-011: its paper was withdrawn on 7 December "pending consultation with collaborators". One news site says it returned on 24 December with unchanged results and was sent to a journal. We could not confirm the return on arXiv. Two other searches find the same black hole, so nothing suggests it is wrong. But rung 5 means peer reviewed, and no reviewed paper is known yet. The rung is held for now and flagged for a review of all rung 5 entries.
+
+Other edits:
+- BH-001, BH-119, BH-134, BH-139: next_test updated. BH-126: summary updated (one of the ten also flared in visible light in 2016).
+- BH-045 and BH-111 have new versions on Zenodo with unchanged conclusions; their entries were not edited.
+
+Checked here: none of the star numbers written out in this tracker is in BH-146's table of 7,361 orbits. BH-153 says "refuted", but the fits differ by only 1.6 to 4.8 in chi-square, so this tracker calls it a tie.
+
+Limits today: arXiv's listing pages were still stored copies from 25 December or older. Three new papers (BH-154 to BH-156, dated 25 to 28 December) were found by search and read as summaries on a mirror site, so other papers from this week are probably missing. BH-150 was also read on the mirror. The star table of BH-095 still does not load, so it is still not compared with BH-080, BH-102 or BH-131. Most news came from Skydex (301 findings and 100 follow-ups added between 29 December 04:37 and 30 December 04:43 UTC, filtered by keyword) and Zenodo. Re-checks were not a separate search for all 141 entries: Skydex follow-ups were matched to every entry with a Skydex link, and the rest were covered only by the general searches. TNS, ATel and X were not read. Community entries were read as their authors' own write-ups; nothing in them was recomputed here.
+
+Not added: a hot white dwarf with an unseen partner on a 658-day orbit (best fit 3.4 Suns, but the author expects a white dwarf; Zenodo 25748910); a partner of about 2.4 Suns around a giant (Gaia DR4 3131768140812632192), where two hidden ordinary stars fit as well; HD 259440, whose partner is too light for a black hole; several dark partners below about 1.6 Suns; radio, X-ray and infrared changes in feeding galaxies without a new black hole claim; Roman telescope lists of red dots and restless galaxy centres; a quasar whose ultraviolet drop became shallower (SDSS J2204+0031); thirteen galaxy centres hidden by passing gas; an eclipsing X-ray binary in M82 (Zenodo 25755135); a null result on how fast black hole outbursts fade (Zenodo 25762570); a comparison of the film Interstellar with real black holes; many theory notes on Zenodo without an observational test.
+
 ## 2026-12-29
 New entries:
 - BH-131: A star about 10,500 light-years away circling something of about 19 Suns, seen in three telescopes' images (Gaia DR4 5626179528799058176) (https://skydex.org/gaia-dr4-5626179528799058176-dark-companion). Rung 2 Candidate.
