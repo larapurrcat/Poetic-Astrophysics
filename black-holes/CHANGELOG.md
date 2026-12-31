@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-31
+New entries:
+- BH-157: A black hole suspect of about 8 Suns around a hot star, with a speed test due by February 2027 (Gaia DR4 5861156055765390080) (https://zenodo.org/records/25795525). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-158: Three searches, one dark partner: a faint orange star with something of about 9 Suns on a 685-day orbit (Gaia DR4 1960994248163670912) (https://zenodo.org/records/25795020). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-159: A swollen giant pulled into an egg shape every 52 days by something of 4 to 7 Suns (J1808-2034) (https://skydex.org/red-giant-unseen-companion-j1808-2034-hendrik). Rung 2 Candidate.
+- BH-160: A star with a hidden partner of about 3 Suns every 3.8 years, once a photobomber is removed (Gaia DR4 4202689889291874304) (https://skydex.org/gaia-dr4-4202689889291874304-unseen-companion). Rung 2 Candidate.
+- BH-161: Four stretched giants without eclipses; the best one hides about 3.7 Suns (Gaia DR4 2009208966914852096) (https://skydex.org/gaia-dr4-four-eclipse-free-ellipsoidal-dark-companions). Rung 2 Candidate.
+- BH-162: When the star is the impostor: five hot stars whose 'black hole' partners may be ordinary (Gaia DR4) (https://zenodo.org/records/25795535). Method test.
+- BH-163: The 96-minute heartbeat of our galaxy's black hole is the satellite's own orbit (Sgr A*) (https://zenodo.org/records/25778959). Method test.
+- BH-164: A galaxy core that became 36 times brighter in 2017 and stayed bright for at least 500 days (J041527) (https://skydex.org/nuclear-outburst-j041527-year-long-plateau-hendrik). Rung 2 Candidate.
+- BH-165: A 2015 'nova' that was really a distant black hole flaring, with a dust echo that glowed for years (J042736) (https://skydex.org/quasar-flare-dust-echo-j042736-hendrik). Rung 2 Candidate.
+- BH-166: Three star-shreddings that seemed dark in visible light were not: their flares came months to years before the X-rays (https://skydex.org/allsky-3-erosita-dark-tdes-gaia-dr4). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-167: Weighing the star-shredder AT2018fyk: the X-rays say 100,000 Suns, the galaxy says 50 million (https://arxiv.org/abs/2612.31160). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-168: Searching for lone black holes that wander the galaxy: two faint suspects, both probably ordinary (https://arxiv.org/abs/2612.43881). Rung 1 Signal. Missed in earlier sweeps.
+- BH-169: How hungry is the nearest black hole? Gaia BH27 swallows almost nothing (https://arxiv.org/abs/2612.47442). Theory / model.
+- BH-170: A close quasar pair may be one quasar seen twice (J0841+4825) (https://arxiv.org/abs/2612.44364). Method test. Missed in earlier sweeps.
+- BH-171: Timing echoes with Gaia: light delays measured round nine feeding black holes (https://arxiv.org/abs/2612.47072). Method test.
+- BH-172: When does a newborn black hole start to ring like a bell? A calculated starting moment (https://arxiv.org/abs/2612.46420). Theory / model.
+
+Ladder moves: none.
+
+Closest calls without a move:
+- BH-132: an outside check refitted the orbit and judged the distance with 2,992 real stars. The partner comes out heavier, about 7 Suns instead of 5.5. It stays at rung 2 because the Gaia data are the same, the image measurements are the finder's own, and a metal-poor star would bring the partner down to about 3.4 Suns.
+- BH-145: now settled. An outside check found a second eclipse and the light of the pair itself, so TIC 358318526 is two ordinary stars and not a black hole. The entry is a method test and has no rung to move. Its title and next test are updated.
+- BH-158: three searches agree on the same star, but all used the same Gaia positions. That is rung 2, not 3.
+
+Other edits:
+- BH-052: its number 32 is linked to BH-158. BH-110: version 2 of the note, result unchanged.
+
+Limits today: arXiv's listing pages are old stored copies and the site limited our requests, so new papers were found by search and read as summaries on a mirror site. Others from this week are probably missing. Skydex findings (315) and follow-ups (86) added between 30 December 04:43 and 31 December 04:38 UTC were filtered by keyword, not all read. Zenodo limited our requests: a search for gravitational-wave records failed, the black hole and Gaia lists were read only in part, and BH-162 and BH-163 were read as abstracts only. BH-158 quotes OpenOrbit's numbers from another author's page. Re-checks were not a separate search for all 156 entries: Skydex follow-ups were matched to every entry by link and by star number, and the rest were covered only by the general searches. We looked again for the withdrawn paper on BH-011 and found nothing new; the rung 5 review is still open. TNS, ATel and X were not read. Nothing in the community entries was recomputed here.
+
+Not added: two red giants with partners of 8.6 and 4 to 5.5 Suns, because their authors see hot ordinary stars there (Zenodo 25821577); AT 2022sfb, a quasar probably magnified by a passing star, and other quasar finds without a new black hole claim; double and dust-hidden quasars; partners below about 2 Suns; 133 X-ray lights of 1990 that have gone out, at least 27 of them in feeding galaxies (Skydex); four stripped stars whose partners are probably ordinary; seven dark partners in Zenodo 25773525, exploratory by the author's own words; an unchanged version 3 on black hole outbursts (Zenodo 25779277); many theory notes on Zenodo without an observational test.
+
 ## 2026-12-30
 New entries:
 - BH-142: The record black hole flare J2245+3743 turns out to be two points of light that flared together (https://zenodo.org/records/25763864). Rung 2 Candidate.
