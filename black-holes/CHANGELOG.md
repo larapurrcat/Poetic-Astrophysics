@@ -1,5 +1,36 @@
 # Changelog
 
+## 2027-01-01
+New entries:
+- BH-173: A Sun-like star and an unseen partner of about 8 to 9 Suns, strengthened by four passes Gaia threw away (Gaia DR4 1818127211943458048) (https://skydex.org/gaia-dr4-1818127211943458048-probable-dormant-black-hole-hendrik). Rung 3 Survived kill tests.
+- BH-174: A giant black hole pair whose 299-day rhythm suddenly flipped (J0933+2114) (https://arxiv.org/abs/2612.48068). Rung 2 Candidate.
+- BH-175: Cygnus X-1 re-weighed with Gaia, and its jet may not point straight up (https://arxiv.org/abs/2612.48759). Method test.
+- BH-176: Which groups of merging black holes are real? The two mass peaks hold, the spin families blur (GWTC-5.0) (https://arxiv.org/abs/2612.49827). Method test.
+- BH-177: Are the smallest galaxy-centre black holes real? One census fails a quarter, another passes nearly all (https://arxiv.org/abs/2612.49250). Method test.
+- BH-178: Ten X-ray hiccups in 28 hours: a possible star punching through a black hole's disc (J0625-6951) (https://skydex.org/j0625-6951-ten-soft-x-ray-eruptions-in-28-hours-qpe-candidate-hendrik). Rung 2 Candidate.
+- BH-179: Three galaxy centres that lit up in radio years later: AT 2021mhn, AT 2015gi and 2MFGC 1722 (https://skydex.org/late-radio-at-2021mhn-sn-2019wqq-sn-2018hon-hendrik). Rung 2 Candidate.
+- BH-180: A mid-size black hole in a star cluster, now fading as a white dwarf slips away (RZ2109) (https://arxiv.org/abs/2612.15652). Rung 2 Candidate. Missed in earlier sweeps.
+- BH-181: Listening for echoes in eleven black hole mergers: silence again (https://zenodo.org/records/25851945). Method test.
+- BH-182: Does the nearest star cluster hide black holes? Gaia cannot tell yet (the Hyades) (https://www.alphaxiv.org/abs/2612.gaia-dr4-hyades-black-holes.pdf). Method test. Missed in earlier sweeps.
+- BH-183: Black hole films without the waiting: a shortcut for light that arrives late (https://arxiv.org/abs/2612.48934). Method test.
+- BH-184: Five black hole mergers re-measured in under two hours on a home graphics card (https://arxiv.org/abs/2612.47196). Method test.
+- BH-185: Was a 51-day gamma-ray burst really a star being swallowed? (GRB 220706A) (https://arxiv.org/abs/2610.31484). Theory / model. Missed in earlier sweeps.
+
+Ladder moves:
+- BH-073: 2 Candidate → Retracted, because the authors withdrew the paper. Their comment says the broad hydrogen line is contaminated: it also appears with the target's shutters closed (https://arcxiv.org/abs/2612.38301). The comment was read on a mirror; arXiv's own page was rate-limited, and its stored copy of 25 December predates the withdrawal.
+- BH-106: 2 Candidate → 1 Signal, because neither author favours a black hole any more. The finder writes 'we found no positive evidence for a black hole', and the outside check now calls it the minority reading at 3 to 10% (https://skydex.org/ngc-253-hsc-73317313-fade). Same rule as BH-116. The fading itself is confirmed.
+- BH-131: 2 Candidate → 3 Survived kill tests, because a second person measured the CFHT images with separate code and found the star where a heavy partner would have moved it (https://github.com/macrogrants/skydex/blob/main/findings/followups/gaia-dr4-5626179528799058176-dark-companion/cfht-position-remeasured.md). This is the test the entry asked for, in part: the ATLAS and Las Cumbres positions are still the finder's.
+
+Why BH-173 starts at rung 3: a second person rebuilt the orbit, added four Gaia passes and measured the star in Pan-STARRS and ZTF images. This is the same rule as BH-080 and BH-107. It is one day old and has no velocity, so read it with care.
+
+Other edits:
+- BH-115: version 3 is out. The black hole odds stay at 0.75 with all data but fall to 0.44 or 0.11 when one or two Gaia visits are left out. No move.
+- BH-148: version 4.3 is out, same mass, with a new warning about short arcs. Link updated.
+
+Limits today: arXiv's high-energy and gravity lists of 31 December could be read, but the galaxy and star lists were old copies from 23 December, and arXiv then limited our requests. The arXiv papers added today were read as summaries on a mirror. Skydex (269 findings and 82 follow-ups added between 31 December 04:38 and 1 January 04:35 UTC) was filtered by keyword and star number, not all read; edited pages were compared with every entry that links to Skydex. Zenodo limited our requests, so one record (dark companion TYC 5538-1204-1, 25647451) was not read. Re-checks were not a separate search for all 172 older entries. The star table of BH-095 still does not load. The rung 5 review is still open. TNS, ATel and X were not read. Nothing in the community entries was recomputed here.
+
+Not added: 84 galaxies whose feeding switched up or down (Brian Jordan, Skydex) and a quasar wind in Euclid data, no new black hole claim; probable lensed quasars (Hendrik); an X-ray source in the cluster NGC 1916, where a black hole is only one of five options; a probable 1.85-Sun partner in a triple (Gaia DR4 3451519075792675456) and two neutron star candidates, too light; a list of 115 heavy-partner stars that its author calls vetting, not a claim (Zenodo 25838603); about a dozen short lensing events without lens masses (Zenodo); gas drag in LISA signals (2612.50361); superradiance and dark matter theory (2612.48426, 2612.47221); the lensed blazar PKS 1413+135 (2612.39185); many theory notes on Zenodo without an observational test.
+
 ## 2026-12-31
 New entries:
 - BH-157: A black hole suspect of about 8 Suns around a hot star, with a speed test due by February 2027 (Gaia DR4 5861156055765390080) (https://zenodo.org/records/25795525). Rung 2 Candidate. Missed in earlier sweeps.
