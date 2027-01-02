@@ -1,5 +1,34 @@
 # Changelog
 
+## 2027-01-02
+New entries:
+- BH-186: A faint star circling something of about 41 Suns, now backed by images from 2010 to 2025 (Gaia DR4 4360749599221880320) (https://skydex.org/gaia-dr4-4360749599221880320-dark-companion). Rung 3 Survived kill tests. Split off from BH-102.
+- BH-187: Two giant stars eclipsed by spinning discs: a hidden black hole is possible, a hidden hot star is likelier (https://skydex.org/two-giants-hidden-by-spinning-discs). Rung 1 Signal.
+- BH-188: Three 'little red dots' from Webb's newest data, black holes of 10 to 60 million Suns in the young universe (https://skydex.org/jwst-three-highz-broadline-lrd-agn). Rung 2 Candidate.
+- BH-189: Typos in the black hole tables: wrong values found in four well-used lists (https://skydex.org/pulsar-black-hole-tables-nine-values). Method test.
+- BH-190: Do sleeping black holes sit near the sky's most energetic gamma-ray sources? No more than chance (https://arxiv.org/abs/2612.50730). Method test.
+- BH-191: Not the black hole: a 2019 flare in the galaxy NGC 2110 was probably a supernova next door (https://arxiv.org/abs/2612.51160). Method test.
+- BH-192: Teaching a chatbot to spot torn stars: AI prompts that sort flares for the WFST survey (https://arxiv.org/abs/2612.46463). Method test.
+- BH-193: Listening for giant black hole pairs that speed up: 33 hints in 35,383 quasars, none survive (https://arxiv.org/abs/2612.49283). Method test.
+- BH-194: A quasar's wind caught at its starting point, and a fresh weight for its black hole (J0351-1219) (https://arxiv.org/abs/2612.50574). Rung 2 Candidate.
+- BH-195: Nibbled again and again, or spiralling in: what decides the fate of a star near a giant black hole (https://arxiv.org/abs/2612.49562). Theory / model.
+- BH-196: How a cluster of galaxies can magnify a merger and still hide that it did (gravitational-wave lensing) (https://arxiv.org/abs/2612.50154). Theory / model.
+
+Ladder moves:
+- BH-099: 2 Candidate → 3 Survived kill tests, because someone else measured the same plates with separate code, which is the test the entry asked for. All four outbursts are there; GU Mus rests on three plates instead of eight (https://github.com/macrogrants/skydex/blob/main/findings/followups/harvard-plates-four-bh-outbursts/plates-rechecked.md).
+- Gaia DR4 4360749599221880320: 2 Candidate (inside BH-102) → 3 Survived kill tests (as BH-186), because a second person fixed the predictions first and then measured the star on VISTA and DECam images the finding had not used (https://github.com/macrogrants/skydex/blob/main/findings/followups/gaia-dr4-4360749599221880320-dark-companion/positions-before-and-after-gaia.md). Same rule as BH-080, BH-107 and BH-131. It gets its own entry so that the other three stars of BH-102 do not rise with it; BH-102 stays at rung 2.
+
+Closest calls without a move:
+- BH-133: the orbit predicted 14 Gaia passes that nobody had used. It stays at rung 2 because smooth curves predict them too, the ground positions are still the finder's own, and there is no velocity. AI use is now marked, because the follow-up used Claude.
+- BH-125: an outside check finds AT 2016aqe too bright for most supernovae and prefers a torn star. Without a spectrum an active black hole cannot be excluded, and J040608-251748 was not rechecked.
+- BH-109: an outside check confirms the two flares and the X-ray switch-off, but not their cause. No third flare was seen. XMM-Newton data become public on 9 January.
+
+Why BH-187 starts at rung 1: its finder does not favour a black hole. Same rule as BH-106 and BH-116.
+
+Limits today: arXiv's high-energy and gravity lists of 1 January could be read; the galaxy and star lists were still old copies from 23 December. All arXiv papers added today were read as abstracts on a mirror. Skydex (303 findings and 84 follow-ups added between 1 January 04:35 and 2 January 04:30 UTC) was filtered by keyword and star number, not all read; no page that our entries link to was edited. Zenodo refused every request, so its notes since 31 December are not covered. Re-checks were not a separate search for all 185 older entries. TNS, ATel and X were not read; a web search for new torn-star classifications brought up nothing new. The rung 5 review is still open. Nothing in the community entries was recomputed here.
+
+Not added: Gaia DR4 stars with dark partners of 1.4 to 2.1 Suns, too light for a black hole (Bin Yang, four southern giants and 1820159654887120256; Tharindu Jayasinghe, 1635929747144009600); a check that three suspected black hole impostors are triple stars (Ning Ye, Skydex); a red giant moving at 1,600 km/s, whose cause is unknown (J162109, Hendrik); an active core in the galaxy JADES-GS-518794, with no black hole mass; brightness changes from orbital motion (2612.50319); a formula for inner disc radii (2612.50462); and echo, quasinormal-mode and dark matter theory (2612.50791, 2612.49273, 2612.49817, 2612.50136).
+
 ## 2027-01-01
 New entries:
 - BH-173: A Sun-like star and an unseen partner of about 8 to 9 Suns, strengthened by four passes Gaia threw away (Gaia DR4 1818127211943458048) (https://skydex.org/gaia-dr4-1818127211943458048-probable-dormant-black-hole-hendrik). Rung 3 Survived kill tests.
