@@ -1,0 +1,234 @@
+{
+ "GW240408_081753/full": {
+  "error of the shortcut (ln likelihood)": 6.322,
+  "chi_eff 5, 50, 95%": [
+   -0.699,
+   -0.522,
+   -0.299
+  ],
+  "backwards at all": 0.9998,
+  "clearly backwards": 0.9997,
+  "independent samples": 26
+ },
+ "GW240408_081753/mute_160": {
+  "error of the shortcut (ln likelihood)": 1.029,
+  "chi_eff 5, 50, 95%": [
+   -0.405,
+   -0.204,
+   0.045
+  ],
+  "backwards at all": 0.7134,
+  "clearly backwards": 0.7131,
+  "independent samples": 3
+ },
+ "GW240408_081753/mute_20": {
+  "error of the shortcut (ln likelihood)": 0.262,
+  "chi_eff 5, 50, 95%": [
+   -0.51,
+   -0.054,
+   0.231
+  ],
+  "backwards at all": 0.6268,
+  "clearly backwards": 0.4002,
+  "independent samples": 323
+ },
+ "GW240408_081753/mute_40": {
+  "error of the shortcut (ln likelihood)": 1.246,
+  "chi_eff 5, 50, 95%": [
+   -0.477,
+   -0.086,
+   0.191
+  ],
+  "backwards at all": 0.7174,
+  "clearly backwards": 0.471,
+  "independent samples": 218
+ },
+ "GW240408_081753/mute_80": {
+  "error of the shortcut (ln likelihood)": 0.705,
+  "chi_eff 5, 50, 95%": [
+   -0.561,
+   -0.425,
+   -0.097
+  ],
+  "backwards at all": 0.9844,
+  "clearly backwards": 0.9196,
+  "independent samples": 30
+ },
+ "GW240408_081753/only_H": {
+  "error of the shortcut (ln likelihood)": 1.14,
+  "chi_eff 5, 50, 95%": [
+   -0.62,
+   -0.447,
+   -0.2
+  ],
+  "backwards at all": 0.999,
+  "clearly backwards": 0.9977,
+  "independent samples": 106
+ },
+ "GW240408_081753/only_L": {
+  "error of the shortcut (ln likelihood)": 0.061,
+  "chi_eff 5, 50, 95%": [
+   -0.391,
+   0.027,
+   0.473
+  ],
+  "backwards at all": 0.451,
+  "clearly backwards": 0.2874,
+  "independent samples": 503
+ },
+ "GW240411_074140/full": {
+  "error of the shortcut (ln likelihood)": 2.901,
+  "chi_eff 5, 50, 95%": [
+   -0.671,
+   -0.208,
+   0.167
+  ],
+  "backwards at all": 0.8301,
+  "clearly backwards": 0.6486,
+  "independent samples": 128
+ },
+ "faint/GW240408_081753": {
+  "error of the shortcut (ln likelihood)": 3.12,
+  "chi_eff 5, 50, 95%": [
+   -0.667,
+   -0.568,
+   -0.181
+  ],
+  "backwards at all": 1.0,
+  "clearly backwards": 0.9919,
+  "independent samples": 19
+ },
+ "faint/GW240411_074140": {
+  "error of the shortcut (ln likelihood)": 2.906,
+  "chi_eff 5, 50, 95%": [
+   -0.547,
+   -0.193,
+   0.141
+  ],
+  "backwards at all": 0.8662,
+  "clearly backwards": 0.7682,
+  "independent samples": 45
+ },
+ "faint/GW240625_073331": {
+  "error of the shortcut (ln likelihood)": 0.286,
+  "chi_eff 5, 50, 95%": [
+   -0.506,
+   0.008,
+   0.482
+  ],
+  "backwards at all": 0.4848,
+  "clearly backwards": 0.3363,
+  "independent samples": 320
+ },
+ "faint/GW250105_134047": {
+  "error of the shortcut (ln likelihood)": 0.207,
+  "chi_eff 5, 50, 95%": [
+   -0.486,
+   -0.082,
+   0.243
+  ],
+  "backwards at all": 0.6786,
+  "clearly backwards": 0.4701,
+  "independent samples": 352
+ },
+ "faint/GW250810_024336": {
+  "error of the shortcut (ln likelihood)": 1.696,
+  "chi_eff 5, 50, 95%": [
+   -0.511,
+   -0.143,
+   0.26
+  ],
+  "backwards at all": 0.7379,
+  "clearly backwards": 0.5693,
+  "independent samples": 244
+ },
+ "fake 10": {
+  "error of the shortcut (ln likelihood)": 0.313,
+  "chi_eff 5, 50, 95%": [
+   -0.555,
+   -0.004,
+   0.318
+  ],
+  "backwards at all": 0.5182,
+  "clearly backwards": 0.2476,
+  "independent samples": 256,
+  "true chi_eff": -0.388,
+  "share of answer below the truth": 0.092
+ },
+ "fake 12": {
+  "error of the shortcut (ln likelihood)": 0.11,
+  "chi_eff 5, 50, 95%": [
+   -0.623,
+   -0.001,
+   0.412
+  ],
+  "backwards at all": 0.5012,
+  "clearly backwards": 0.3448,
+  "independent samples": 326,
+  "true chi_eff": -0.356,
+  "share of answer below the truth": 0.111
+ },
+ "fake 15": {
+  "error of the shortcut (ln likelihood)": 0.142,
+  "chi_eff 5, 50, 95%": [
+   -0.338,
+   0.059,
+   0.384
+  ],
+  "backwards at all": 0.3621,
+  "clearly backwards": 0.2159,
+  "independent samples": 399,
+  "true chi_eff": -0.294,
+  "share of answer below the truth": 0.064
+ },
+ "fake 16": {
+  "error of the shortcut (ln likelihood)": 0.12,
+  "chi_eff 5, 50, 95%": [
+   -0.36,
+   -0.042,
+   0.211
+  ],
+  "backwards at all": 0.6171,
+  "clearly backwards": 0.3661,
+  "independent samples": 478,
+  "true chi_eff": -0.264,
+  "share of answer below the truth": 0.117
+ },
+ "fake 21": {
+  "error of the shortcut (ln likelihood)": 0.802,
+  "chi_eff 5, 50, 95%": [
+   -0.281,
+   0.068,
+   0.404
+  ],
+  "backwards at all": 0.3681,
+  "clearly backwards": 0.1836,
+  "independent samples": 525,
+  "true chi_eff": -0.167,
+  "share of answer below the truth": 0.118
+ },
+ "fake 43": {
+  "error of the shortcut (ln likelihood)": 0.21,
+  "chi_eff 5, 50, 95%": [
+   -0.354,
+   0.047,
+   0.452
+  ],
+  "backwards at all": 0.4252,
+  "clearly backwards": 0.2158,
+  "independent samples": 302,
+  "true chi_eff": 0.27,
+  "share of answer below the truth": 0.806
+ },
+ "noise/GW240627_111755": {
+  "error of the shortcut (ln likelihood)": 0.338,
+  "chi_eff 5, 50, 95%": [
+   -0.368,
+   -0.098,
+   0.123
+  ],
+  "backwards at all": 0.807,
+  "clearly backwards": 0.4946,
+  "independent samples": 43
+ }
+}

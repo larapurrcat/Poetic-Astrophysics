@@ -1,0 +1,286 @@
+{
+ "cut at a chirp mass of 15.95 suns, as heard on Earth": {
+  "first_look": {
+   "share above": 0.004,
+   "error of the share": 0.002,
+   "above": {
+    "chi_eff 5, 50, 95%": [
+     0.026,
+     0.38,
+     0.505
+    ],
+    "backwards at all": 0.0119,
+    "clearly backwards": 0.0,
+    "independent samples": 4,
+    "chirp mass (suns)": 16.56
+   },
+   "below": {
+    "chi_eff 5, 50, 95%": [
+     -0.411,
+     -0.167,
+     0.032
+    ],
+    "backwards at all": 0.9396,
+    "clearly backwards": 0.7455,
+    "independent samples": 710,
+    "chirp mass (suns)": 14.8
+   },
+   "all": {
+    "chi_eff 5, 50, 95%": [
+     -0.411,
+     -0.167,
+     0.038
+    ],
+    "backwards at all": 0.9359,
+    "clearly backwards": 0.7425,
+    "independent samples": 714,
+    "chirp mass (suns)": 14.81
+   },
+   "first story": {
+    "share": 0.923,
+    "backwards at all": 0.97,
+    "clearly backwards": 0.765
+   },
+   "second story": {
+    "share": 0.077,
+    "backwards at all": 0.56,
+    "clearly backwards": 0.534
+   }
+  },
+  "second_look": {
+   "share above": 0.1316,
+   "error of the share": 0.0586,
+   "above": {
+    "chi_eff 5, 50, 95%": [
+     0.29,
+     0.314,
+     0.444
+    ],
+    "backwards at all": 0.0001,
+    "clearly backwards": 0.0,
+    "independent samples": 3,
+    "chirp mass (suns)": 16.36
+   },
+   "below": {
+    "chi_eff 5, 50, 95%": [
+     -0.393,
+     -0.144,
+     0.071
+    ],
+    "backwards at all": 0.807,
+    "clearly backwards": 0.6316,
+    "independent samples": 156,
+    "chirp mass (suns)": 14.69
+   },
+   "all": {
+    "chi_eff 5, 50, 95%": [
+     -0.364,
+     -0.115,
+     0.323
+    ],
+    "backwards at all": 0.7008,
+    "clearly backwards": 0.5485,
+    "independent samples": 108,
+    "chirp mass (suns)": 14.91
+   },
+   "first story": {
+    "share": 0.639,
+    "backwards at all": 0.952,
+    "clearly backwards": 0.787
+   },
+   "second story": {
+    "share": 0.36,
+    "backwards at all": 0.257,
+    "clearly backwards": 0.141
+   }
+  },
+  "bells": {
+   "share above": 0.0938,
+   "error of the share": 0.0323,
+   "above": {
+    "chi_eff 5, 50, 95%": [
+     0.292,
+     0.343,
+     0.399
+    ],
+    "backwards at all": 0.0003,
+    "clearly backwards": 0.0,
+    "independent samples": 6,
+    "chirp mass (suns)": 16.36
+   },
+   "below": {
+    "chi_eff 5, 50, 95%": [
+     -0.342,
+     -0.146,
+     0.114
+    ],
+    "backwards at all": 0.8328,
+    "clearly backwards": 0.6477,
+    "independent samples": 915,
+    "chirp mass (suns)": 14.79
+   },
+   "all": {
+    "chi_eff 5, 50, 95%": [
+     -0.333,
+     -0.131,
+     0.328
+    ],
+    "backwards at all": 0.7547,
+    "clearly backwards": 0.5869,
+    "independent samples": 464,
+    "chirp mass (suns)": 14.94
+   },
+   "first story": {
+    "share": 0.707,
+    "backwards at all": 0.964,
+    "clearly backwards": 0.785
+   },
+   "second story": {
+    "share": 0.293,
+    "backwards at all": 0.255,
+    "clearly backwards": 0.119
+   }
+  },
+  "two_nets": {
+   "share above": 0.1081,
+   "error of the share": 0.011,
+   "above": {
+    "chi_eff 5, 50, 95%": [
+     0.262,
+     0.347,
+     0.446
+    ],
+    "backwards at all": 0.0002,
+    "clearly backwards": 0.0,
+    "independent samples": 220,
+    "chirp mass (suns)": 16.4
+   },
+   "below": {
+    "chi_eff 5, 50, 95%": [
+     -0.327,
+     -0.136,
+     0.084
+    ],
+    "backwards at all": 0.8013,
+    "clearly backwards": 0.6009,
+    "independent samples": 118,
+    "chirp mass (suns)": 14.81
+   },
+   "all": {
+    "chi_eff 5, 50, 95%": [
+     -0.317,
+     -0.115,
+     0.353
+    ],
+    "backwards at all": 0.7147,
+    "clearly backwards": 0.5359,
+    "independent samples": 147,
+    "chirp mass (suns)": 14.98
+   },
+   "first story": {
+    "share": 0.644,
+    "backwards at all": 0.96,
+    "clearly backwards": 0.758
+   },
+   "second story": {
+    "share": 0.355,
+    "backwards at all": 0.277,
+    "clearly backwards": 0.116
+   }
+  },
+  "other_dice": {
+   "share above": 0.261,
+   "error of the share": 0.1477,
+   "above": {
+    "chi_eff 5, 50, 95%": [
+     0.274,
+     0.34,
+     0.383
+    ],
+    "backwards at all": 0.0001,
+    "clearly backwards": 0.0,
+    "independent samples": 1,
+    "chirp mass (suns)": 16.41
+   },
+   "below": {
+    "chi_eff 5, 50, 95%": [
+     -0.33,
+     -0.135,
+     0.118
+    ],
+    "backwards at all": 0.836,
+    "clearly backwards": 0.6132,
+    "independent samples": 568,
+    "chirp mass (suns)": 14.87
+   },
+   "all": {
+    "chi_eff 5, 50, 95%": [
+     -0.308,
+     -0.075,
+     0.34
+    ],
+    "backwards at all": 0.6178,
+    "clearly backwards": 0.4532,
+    "independent samples": 24,
+    "chirp mass (suns)": 15.27
+   },
+   "first story": {
+    "share": 0.558,
+    "backwards at all": 0.957,
+    "clearly backwards": 0.761
+   },
+   "second story": {
+    "share": 0.442,
+    "backwards at all": 0.189,
+    "clearly backwards": 0.062
+   }
+  },
+  "island_apart": {
+   "share above": 0.112,
+   "error of the share": 0.0048,
+   "above": {
+    "chi_eff 5, 50, 95%": [
+     0.249,
+     0.341,
+     0.436
+    ],
+    "backwards at all": 0.0001,
+    "clearly backwards": 0.0,
+    "independent samples": 626,
+    "chirp mass (suns)": 16.39
+   },
+   "below": {
+    "chi_eff 5, 50, 95%": [
+     -0.336,
+     -0.141,
+     0.114
+    ],
+    "backwards at all": 0.8343,
+    "clearly backwards": 0.6312,
+    "independent samples": 1428,
+    "chirp mass (suns)": 14.83
+   },
+   "all": {
+    "chi_eff 5, 50, 95%": [
+     -0.328,
+     -0.122,
+     0.35
+    ],
+    "backwards at all": 0.7408,
+    "clearly backwards": 0.5604,
+    "independent samples": 1748,
+    "chirp mass (suns)": 15.0
+   },
+   "first story": {
+    "share": 0.687,
+    "backwards at all": 0.965,
+    "clearly backwards": 0.777
+   },
+   "second story": {
+    "share": 0.313,
+    "backwards at all": 0.256,
+    "clearly backwards": 0.094
+   }
+  }
+ }
+}

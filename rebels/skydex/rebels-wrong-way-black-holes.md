@@ -1,14 +1,13 @@
 ---
 id: rebels-wrong-way-black-holes
-name: "Rebels: two districts of wrong-way spinning black holes"
+name: "One rebel, six suspects: black hole pairs that seem to spin backwards"
 batch_count: null
-short_description: "In public LIGO-Virgo-KAGRA data, merging black holes that spin against their orbit cluster in two mass ranges; GW250813 is the lone rebel outside them"
-claim: "Across 297 LVK binary black hole mergers, spins anti-aligned with the orbit (chi_eff < 0) are favoured 16-41:1 over a population with none, and they concentrate at primary masses of 12-20 Msun (~14% of binaries) and above 45 Msun (~26%), while GW250813 (34 Msun) is a robust anti-aligned outlier in the otherwise aligned 20-45 Msun range."
-claim_type: new measurement
-kind: binary black hole population (gravitational waves)
+short_description: "Seven black hole pairs seem to spin backwards. We measured the strongest again from the raw recording. It held."
+claim: "GW241110 is the strongest candidate for a black hole pair that spins backwards: our independent measurement from the raw LIGO strain gives chi_eff = -0.32 (-0.51 to -0.07), and only 3 of 1,000 ordinary mergers hidden in the same recording look as backwards. One such case in a catalogue of 297 can still be luck, and five of the six other suspects weaken in our tests."
+claim_type: confirmation
+kind: "binary black hole mergers (gravitational waves)"
 uat:
   - Gravitational wave astronomy
-  - Black holes
   - Astrophysical black holes
 moving: false
 
@@ -18,98 +17,141 @@ discovered_date: "2026-12-21"
 viewer: figure
 
 images:
-  cutout: null
+  cutout: "findings/assets/rebels-wrong-way-black-holes/cutout.webp"
+  cutout_label: "Seven real recordings, the last 0.4 s before each merger. Bright is loud, and rising means the pair is closing in"
+  cutouts:
+    - src: "findings/assets/rebels-wrong-way-black-holes/cutout.webp"
+      label: "Seven real recordings, the last 0.4 s before each merger. Bright is loud, and rising means the pair is closing in"
+    - src: "findings/assets/rebels-wrong-way-black-holes/cutout-1.webp"
+      label: "1 of 7: GW241110, 16 + 8 suns. The rebel. It held in every test"
+    - src: "findings/assets/rebels-wrong-way-black-holes/cutout-2.webp"
+      label: "2 of 7: GW241225, 59 + 36 suns. Open. With the same waveform LVK gets 91% backwards, we get 77%"
+    - src: "findings/assets/rebels-wrong-way-black-holes/cutout-3.webp"
+      label: "3 of 7: GW230723, 17 + 11 suns. Leaning. In its second story the pair wobbles and mostly spins forwards"
+    - src: "findings/assets/rebels-wrong-way-black-holes/cutout-4.webp"
+      label: "4 of 7: GW241127, 58 + 26 suns. Leaning. The loudest of the seven"
+    - src: "findings/assets/rebels-wrong-way-black-holes/cutout-5.webp"
+      label: "5 of 7: GW250818, 19 + 9 suns. Leaning, but only just"
+    - src: "findings/assets/rebels-wrong-way-black-holes/cutout-6.webp"
+      label: "6 of 7: GW250813, 34 + 29 suns. Open. 99% backwards alone, 29% in our harshest test"
+    - src: "findings/assets/rebels-wrong-way-black-holes/cutout-7.webp"
+      label: "7 of 7: GW240920, 23 + 13 suns. Open. The shakiest of the seven"
+  crosshair: false
+  fov_arcsec: null
   figure: "findings/assets/rebels-wrong-way-black-holes/figure.webp"
-  figure_caption: "Effective spin (median, 90% range) vs heavier black hole mass for 297 LVK mergers. Blue: the 7 confident wrong-way spinners (odds of chi_eff<0 above 10:1 and P(chi_eff<-0.1)>50%). Shaded: the 12-20 Msun window."
+  figure_caption: "Only 3 of 1,000 ordinary mergers look as backwards. Among 297, luck would still produce one like it about half the time."
 
 coords:
   ra_deg: null
   dec_deg: null
   epoch_mjd: null
 
-identifiers: ["GW250813_021200", "GW241110_124123", "GW241225_082815", "GW230723_101834", "GW241127_061008", "GW250818_020858", "GW240920_073424"]
+identifiers: ["GW241110_124123", "GW241225_082815", "GW230723_101834", "GW241127_061008", "GW250818_020858", "GW250813_021200", "GW240920_073424"]
 
 summary_rows:
-  - label: "events analysed"
-    value: "297 BBHs (LVK GWTC-6.0 population list, FAR < 1/yr)"
-  - label: "wrong-way vs never wrong-way"
-    value: "16-41 : 1"
-    dim: "ln BF 2.8-3.7 across fiducial mass assumptions"
-  - label: "wrong-way share, m1 12-20 Msun"
-    value: "14%"
-    dim: "3-30% (90%)"
-  - label: "wrong-way share, m1 > 45 Msun"
-    value: "26%"
-    dim: "7-43% (90%)"
-  - label: "wrong-way share, m1 20-45 Msun"
-    value: "~1-2%"
-  - label: "GW250813 P(chi_eff<0), its own data"
-    value: "99%"
-    dim: "64-199 : 1 across 5 waveform analyses"
-  - label: "GW250813 P(chi_eff<0), judged by its 20-45 Msun neighbours"
-    value: "28%"
-    dim: "3-65% (90%)"
-  - label: "12-20 Msun noise-only test"
-    value: "3 rebels vs 0.35 expected"
-    dim: "p = 0.008 (about 0.03 after 4-window look-elsewhere)"
+  - label: "GW241110, measured by us"
+    value: "98.9% backwards"
+    dim: "chi_eff -0.32 (-0.51 to -0.07) from raw strain; LVK with the same waveform: -0.31 and 98.8%"
+  - label: "ordinary mergers that look as backwards"
+    value: "3 in 1,000"
+    dim: "none of them backwards, hidden in the same recording"
+  - label: "the same by luck, in a catalogue of 297"
+    value: "54%"
+    dim: "4,000 made-up catalogues without a single backwards pair"
+  - label: "hidden fakes our method read back"
+    value: "18 of 20"
+    dim: "true spin inside our 90% range; a perfect method gets 18 on average"
+  - label: "GW250813, the one to watch"
+    value: "99% backwards alone, 29% at worst"
+    dim: "29% (3-65%) if ordinary pairs never spin backwards, 90-97% in LVK's crowd models"
+  - label: "our own search, written from scratch"
+    value: "hears all seven"
+    dim: "without a hint, each as the loudest thing in its 68 minutes. Four days drawn by lot were silent, for LVK too"
+  - label: "half-heard signals measured"
+    value: "82, none makes the list"
+    dim: "the one that nearly fooled us, GW240408, is heard by only one of the two LIGO detectors"
+  - label: "the bet"
+    value: "4 or 15 in the next 150"
+    dim: "clearly backwards pairs between 20 and 45 suns, as two LVK models predict (ranges 2-8 and 7-25)"
 
 viewer_data: {}
 
 reproduce:
-  command: "python3 findings/code/rebels-wrong-way-black-holes/census.py SAMPLES_DIR ChiEffMixture_VarCut1.h5 OUT pdet_chi.npz && python3 findings/code/rebels-wrong-way-black-holes/sel_fit.py OUT/chi_eff_likelihoods.npz INJECTIONS.hdf OUT"
+  command: "python3 findings/code/rebels-wrong-way-black-holes/check.py findings/code/rebels-wrong-way-black-holes"
   files:
-    - path: findings/code/rebels-wrong-way-black-holes/fetch_samples.py
-      label: Pull the 297 posterior tables from Zenodo (ranged reads)
-    - path: findings/code/rebels-wrong-way-black-holes/census.py
-      label: Per-event wrong-way odds, population-informed odds, noise-only null test
-    - path: findings/code/rebels-wrong-way-black-holes/sel_fit.py
-      label: Selection-aware, mass-dependent population fit (nested sampling)
-    - path: findings/code/rebels-wrong-way-black-holes/census.csv
-      label: Per-event results table
-    - path: findings/code/rebels-wrong-way-black-holes/sel_fit_results.json
-      label: Model evidences and fitted fractions
-  repo: "https://github.com/larapurrcat/poetic-astrophysics/tree/claude/project-thread-07meaw/rebels"
-  data_inputs: "LVK PE samples: zenodo 6513631, 22685054, 20275769, 20348005, 20348006, 24406113; GWTC-6.0 population release zenodo 25102420 (event list, ChiEffMixture); cumulative O1-O4c sensitivity injections zenodo 22286569; GWOSC strain for GW250813"
+    - path: findings/code/rebels-wrong-way-black-holes/README.md
+      label: How to rerun everything from the public data
+    - path: findings/code/rebels-wrong-way-black-holes/check.py
+      label: Recomputes every number in a second, no downloads
+    - path: findings/code/rebels-wrong-way-black-holes/what_you_should_see.txt
+      label: What check.py prints
+    - path: findings/code/rebels-wrong-way-black-holes/RULES.md
+      label: The rules, written before the tests, with every change dated
+    - path: findings/code/rebels-wrong-way-black-holes/measure.py
+      label: Measures a merger's spins from the raw recordings
+    - path: findings/code/rebels-wrong-way-black-holes/false_alarm_test.py
+      label: Hides 1,000 ordinary mergers in the recording
+    - path: findings/code/rebels-wrong-way-black-holes/scorecard.csv
+      label: Every test for all seven, side by side
+    - path: findings/code/rebels-wrong-way-black-holes/crowd_odds.py
+      label: Lets each merger's neighbours weigh in
+    - path: findings/code/rebels-wrong-way-black-holes/judge.py
+      label: Judges the half-heard signals, the fakes and the noise
+    - path: findings/code/rebels-wrong-way-black-holes/bet.json
+      label: The bet, frozen before the next observing run
+  repo: "https://github.com/larapurrcat/poetic-astrophysics/tree/main/rebels"
+  data_inputs: "Strain: gwosc.org. LVK posterior samples: Zenodo 6513631, 22685054, 20275769, 20348005, 20348006, 24406113. LVK GWTC-6.0 population release: Zenodo 25102420. LVK sensitivity injections: Zenodo 22286569"
 
 credit:
   observed_by: "LIGO, Virgo and KAGRA Collaborations"
-  measured_by: "LVK parameter estimation (public posterior samples)"
-  found_by: "Lara (@purrcateth), analysis run with Claude (Anthropic)"
+  measured_by: "LVK parameter estimation (public posterior samples), and our own from public strain with cogwheel (Roulet and others)"
+  found_by: "Lara (@purrcateth), with analysis run by Claude (Anthropic)"
 
 data:
   survey: "LIGO-Virgo-KAGRA O1-O4c"
   release: "GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0, GWTC-6.0"
-  usage_rules: "CC BY 4.0 (Zenodo / GWOSC); cite LVK catalog and data-release papers"
+  usage_rules: "CC BY 4.0 (GWOSC and the LVK releases on Zenodo)"
 
 known_check:
-  date: "2026-12-26"
+  date: "2026-12-28"
   sources:
-    - "LVK GWTC-6.0 catalog summary (flags GW250813 and GW250818, states no detailed study)"
-    - "LVK GWTC-6.0 population paper arXiv:2612.23189 and its data release (mass-dependent mixture fraction, regions A-D)"
-    - "LVK GW241011/GW241110 paper (GW241110 anti-aligned primary)"
-  result: "LVK finds a mass-dependent broad spin component and a 'dearth of anti-aligned spins'; no published per-window wrong-way fraction or dedicated GW250813 study found."
+    - "GWTC-6.0 catalogue, arXiv:2612.23563 (flags GW250813 and GW250818)"
+    - "LVK paper on GW241011 and GW241110, arXiv:2510.26931 (GW241110 already reported as anti-aligned)"
+    - "Tenorio and Gerosa, arXiv:2601.02467 (the most anti-aligned event of a catalogue is often a lucky one)"
+    - "He and others, arXiv:2607.04663, Plunkett and others, arXiv:2601.07908, Gibson and others, arXiv:2608.24822 (GW241110 and GW241127 as possible children of earlier mergers)"
+    - "LVK population papers, arXiv:2605.27226 and arXiv:2612.23189, and Flanagan and others, arXiv:2606.14472 and arXiv:2607.00565 (how spins change with mass)"
+    - "Xu and others, arXiv:2512.19513 (GW230723 already seen with a second, heavier story)"
+    - "Olsen and others, arXiv:2106.13821 (a heavy signal that can be told in two ways), Hoy and others, arXiv:2606.31304 (a glitch that passes for a heavy pair with spins against its orbit)"
+    - "Skydex: gaia-dr4-black-holes-disfavour-pulsar-velocity-natal-kicks by Varun Mathur (share of GWTC-6 pairs below -0.1), gwtc-6-weak-triggers-four-pipelines by Haden Wasserbaech (weak O4c triggers)"
+  result: "LVK had already reported GW241110 as anti-aligned and flagged GW250813 and GW250818. The link between spin and mass is published. New here: an independent measurement of all seven from raw strain, a control with 1,000 ordinary mergers in the same recording, spins for the faint signals that LVK left unmeasured, a small search of our own, and a bet that future mergers can settle."
 
 reported_to: "not yet"
 ---
 
+
 ## Plain-language summary
-Most pairs of merging black holes spin roughly the same way as they orbit each other, like dancers turning with the room. Using public LIGO-Virgo-KAGRA data, we find that the ones spinning *against* the orbit are real but live in two "districts": pairs with a 12-20 solar-mass heavier black hole and pairs above 45 solar masses. One event, GW250813, is a confident rebel in the obedient neighbourhood between them.
+Black holes that circle each other also spin, and most pairs spin roughly the way they circle, like a ballroom where everyone turns together. Seven pairs in the public catalogue seem to turn against the room, a hint that they met as strangers in a crowded star cluster, so we went back to the raw recordings and tried to talk each of them out of it.
 
 ## Introduction
-GWTC-6.0 flagged GW250813 and GW250818 for negative effective spin and said the catalog contains no detailed study of them. We asked how many such "wrong-way" mergers exist across the whole catalogue, how sure we can be, and where they come from.
+The most backwards of 297 noisy measurements is often just the luckiest one ([Tenorio and Gerosa 2026](https://arxiv.org/abs/2601.02467)). So we asked whether the strongest case, GW241110, survives a fresh measurement from the raw strain, whether the other six do, and whether more hide among signals too faint for LVK to publish spins.
 
 ## Methods
-We used the 297 binary black holes and exact analyses from LVK's GWTC-6.0 population event list, built each event's chi_eff likelihood from its public posterior samples, and corrected for detection bias with LVK's cumulative O1-O4c injections (wrong-way spinners are 30-60% harder to detect). We fit a two-group model, aligned pairs (chi_eff >= 0) plus a "messy-spin" group whose share and wrong-way fraction vary across four mass windows, and compared it by Bayesian evidence with versions that allow no wrong-way spins. As a null test, 2000 mock catalogues with no wrong-way spins, each carrying every event's real measurement noise, count how many fake rebels appear.
+We measured GW241110 with a program written outside LVK ([cogwheel](https://github.com/jroulet/cogwheel)), our own noise estimate and our own sampler, after it had read back 18 of 20 hidden fakes. The control: 1,000 ordinary mergers hidden in the same 68 minutes. The other six got the same measurement, plus glitch checks, muted notes, other waveforms and LVK's two crowd models. Then came 82 half-heard signals, next to 50 fakes and 40 pieces of noise, and a small search of our own that listens without LVK's lists.
 
 ## Results
-| Heavier BH mass | messy-spin share | wrong-way share of all binaries |
-|---|---|---|
-| < 12 Msun | 4% (0-16%) | ~1% |
-| 12-20 Msun | 77% (48-97%) | 14% (3-30%) |
-| 20-45 Msun | 8% (3-18%) | ~2% |
-| > 45 Msun | 74% (42-97%) | 26% (7-43%) |
+| Merger (suns) | LVK, % backwards | Ours | Ours, with LVK's noise curve | Grade |
+|---|---|---|---|---|
+| GW241110 (16 + 8) | 98.8 | 98.9 | 99.1 | strong |
+| GW241127 (58 + 26) | 98.3 | 99.4 | 98.0 | leaning |
+| GW250818 (19 + 9) | 93 | 96 | 94 | leaning |
+| GW230723 (17 + 11) | 93 | 75 | 81 | leaning |
+| GW250813 (34 + 29) | 98.5 | 99.0 | 99.0 | open |
+| GW240920 (23 + 13) | 80 | 90 | 82 | open |
+| GW241225 (59 + 36) | 91 | 77 | 88 | open |
 
-Wrong-way spins are favoured 16-41:1 over a messy group that never goes wrong-way. Above 45 Msun the messy group looks fully random, the fingerprint of black holes meeting in dense star clusters. At 12-20 Msun it leans forward (only ~18% of it goes wrong-way), which does not match a simple cluster picture. In the 12-20 window, 3 confident rebels appear where noise alone gives 0.35 (p = 0.008). **GW250813** (34 + 29 Msun) is anti-aligned in all five LVK waveform analyses (64-199:1; heavier black hole tilted past 90 degrees with 84-92% probability; remnant spin 0.63, below the ~0.69 a spin-free pair would give). Its own data put the chance it is wrong-way at 99%; judged through its 20-45 Msun neighbours, where only about 1 in 100 binaries do this, that drops to 28% (3-65%).
+GW241110 holds: chi_eff -0.32 (-0.51 to -0.07), and only 3 of the 1,000 ordinary mergers look as backwards. We agree with LVK on three of the other six. GW241225 and GW240920 differ because we judge the background noise differently. GW230723 has two stories: a pair that leans backwards, or a wobbling one, seen from the side, that mostly spins forwards ([Xu and others](https://arxiv.org/abs/2512.19513) saw it first). We give that second story 29%. None of the 82 joins the list. GW240408 nearly did, at 99% backwards, until we found two faults in our program and saw that only one LIGO detector really hears it.
+
+![Two detectors, two witnesses. A real merger rings in both. GW240408 is one hard swing in Hanford](findings/assets/rebels-wrong-way-black-holes/witness.webp)
 
 ## Discussion
-The selection correction assumes a fixed fiducial mass and redshift distribution; varying its slope moves the odds between 16:1 and 41:1 and leaves the fractions nearly unchanged. Spin magnitudes for random spins are taken uniform up to 0.99, and the 12-20 Msun window comes from LVK's analysis of the same data, so it is not a fully independent choice. GW250813 is either a genuine dissenter that makes the 20-45 Msun band less uniform than it looks, or the rare fluke expected about once among 149 events. More O4/O5 events in 20-45 Msun, or a dedicated reanalysis of GW250813 with alternative priors, would decide.
+GW241110 can still be luck. In a catalogue without a single backwards pair, the best of 297 would look this strong 54% of the time. Nearly all its evidence sits above 160 Hz, where a pair like this one shows its spin. The crowd matters: GW250813 is 99% backwards on its own and 29% in our harshest crowd. Calibration uncertainty is left out for six of the seven, and no specialist has reviewed this. The decisive test is coming: of the next 150 mergers between 20 and 45 suns, one LVK model expects about 4 clearly backwards, the other about 15. Count them, and you'll know which crowd GW250813 belongs to.

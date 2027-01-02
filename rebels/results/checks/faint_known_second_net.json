@@ -1,0 +1,150 @@
+{
+ "mergers": 10,
+ "our middle value in the inner half of LVK's range": 10,
+ "rule": "at least 9 of 10",
+ "ours minus LVK, average": 0.013,
+ "typical size": 0.061,
+ "width of our range over LVK's": 1.04,
+ "each": [
+  {
+   "name": "GW240426_031451",
+   "ours": [
+    -0.291,
+    -0.033,
+    0.172
+   ],
+   "LVK": [
+    -0.334,
+    -0.048,
+    0.185
+   ],
+   "in the inner half": true
+  },
+  {
+   "name": "GW240527_183429",
+   "ours": [
+    -0.04,
+    0.271,
+    0.544
+   ],
+   "LVK": [
+    -0.051,
+    0.286,
+    0.563
+   ],
+   "in the inner half": true
+  },
+  {
+   "name": "GW240601_061200",
+   "ours": [
+    -0.414,
+    -0.122,
+    0.138
+   ],
+   "LVK": [
+    -0.401,
+    -0.099,
+    0.155
+   ],
+   "in the inner half": true
+  },
+  {
+   "name": "GW240618_071627",
+   "ours": [
+    -0.412,
+    -0.064,
+    0.281
+   ],
+   "LVK": [
+    -0.331,
+    -0.01,
+    0.279
+   ],
+   "in the inner half": true
+  },
+  {
+   "name": "GW240621_214041",
+   "ours": [
+    -0.34,
+    -0.035,
+    0.222
+   ],
+   "LVK": [
+    -0.282,
+    -0.007,
+    0.238
+   ],
+   "in the inner half": true
+  },
+  {
+   "name": "GW240824_205609",
+   "ours": [
+    -0.345,
+    0.024,
+    0.385
+   ],
+   "LVK": [
+    -0.284,
+    0.068,
+    0.409
+   ],
+   "in the inner half": true
+  },
+  {
+   "name": "GW241125_010116",
+   "ours": [
+    -0.149,
+    0.125,
+    0.394
+   ],
+   "LVK": [
+    -0.182,
+    0.064,
+    0.319
+   ],
+   "in the inner half": true
+  },
+  {
+   "name": "GW241229_155844",
+   "ours": [
+    -0.254,
+    0.035,
+    0.342
+   ],
+   "LVK": [
+    -0.258,
+    0.047,
+    0.354
+   ],
+   "in the inner half": true
+  },
+  {
+   "name": "GW250319_062536",
+   "ours": [
+    -0.148,
+    0.33,
+    0.623
+   ],
+   "LVK": [
+    -0.191,
+    0.19,
+    0.567
+   ],
+   "in the inner half": true
+  },
+  {
+   "name": "GW250711_032725",
+   "ours": [
+    -0.237,
+    0.151,
+    0.524
+   ],
+   "LVK": [
+    -0.266,
+    0.065,
+    0.352
+   ],
+   "in the inner half": true
+  }
+ ]
+}

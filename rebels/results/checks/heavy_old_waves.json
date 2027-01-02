@@ -1,0 +1,387 @@
+{
+ "what": "Twelve known mergers and four hidden fakes above 140 suns, measured with one overtone (m = 1) slightly wrong. They were measured again (FAINT_RULES.md, 28 December, 05:08 UTC).",
+ "GW240426_031451": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.306,
+    -0.037,
+    0.19
+   ],
+   "backwards at all": 0.6055,
+   "clearly backwards": 0.3412,
+   "independent samples": 518,
+   "minutes": 4.9
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.338,
+    -0.046,
+    0.177
+   ],
+   "backwards at all": 0.6492,
+   "clearly backwards": 0.3421,
+   "independent samples": 528,
+   "minutes": 2.5
+  }
+ },
+ "GW240527_183429": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.06,
+    0.266,
+    0.535
+   ],
+   "backwards at all": 0.0823,
+   "clearly backwards": 0.0425,
+   "independent samples": 486,
+   "minutes": 3.8
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.006,
+    0.283,
+    0.548
+   ],
+   "backwards at all": 0.0554,
+   "clearly backwards": 0.0181,
+   "independent samples": 397,
+   "minutes": 4.6
+  }
+ },
+ "GW240601_061200": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.453,
+    -0.119,
+    0.151
+   ],
+   "backwards at all": 0.7809,
+   "clearly backwards": 0.5558,
+   "independent samples": 340,
+   "minutes": 4.6
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.455,
+    -0.108,
+    0.149
+   ],
+   "backwards at all": 0.7745,
+   "clearly backwards": 0.5189,
+   "independent samples": 423,
+   "minutes": 4.5
+  }
+ },
+ "GW240618_071627": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.402,
+    -0.064,
+    0.263
+   ],
+   "backwards at all": 0.635,
+   "clearly backwards": 0.4189,
+   "independent samples": 355,
+   "minutes": 3.9
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.413,
+    -0.053,
+    0.273
+   ],
+   "backwards at all": 0.6164,
+   "clearly backwards": 0.3822,
+   "independent samples": 504,
+   "minutes": 2.9
+  }
+ },
+ "GW240621_214041": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.352,
+    -0.033,
+    0.254
+   ],
+   "backwards at all": 0.5931,
+   "clearly backwards": 0.3586,
+   "independent samples": 564,
+   "minutes": 4.5
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.305,
+    -0.02,
+    0.222
+   ],
+   "backwards at all": 0.5568,
+   "clearly backwards": 0.3191,
+   "independent samples": 383,
+   "minutes": 3.5
+  }
+ },
+ "GW240824_205609": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.262,
+    0.048,
+    0.398
+   ],
+   "backwards at all": 0.3931,
+   "clearly backwards": 0.1977,
+   "independent samples": 599,
+   "minutes": 5.6
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.398,
+    0.002,
+    0.382
+   ],
+   "backwards at all": 0.498,
+   "clearly backwards": 0.3329,
+   "independent samples": 302,
+   "minutes": 4.1
+  }
+ },
+ "GW241116_151753": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.08,
+    0.373,
+    0.645
+   ],
+   "backwards at all": 0.0777,
+   "clearly backwards": 0.047,
+   "independent samples": 239,
+   "minutes": 11.9
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.055,
+    0.352,
+    0.631
+   ],
+   "backwards at all": 0.0798,
+   "clearly backwards": 0.0354,
+   "independent samples": 402,
+   "minutes": 6.8
+  }
+ },
+ "GW241125_010116": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.166,
+    0.141,
+    0.41
+   ],
+   "backwards at all": 0.2119,
+   "clearly backwards": 0.0871,
+   "independent samples": 479,
+   "minutes": 3.9
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.195,
+    0.102,
+    0.387
+   ],
+   "backwards at all": 0.2617,
+   "clearly backwards": 0.1163,
+   "independent samples": 438,
+   "minutes": 3.3
+  }
+ },
+ "GW241229_155844": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.281,
+    0.043,
+    0.36
+   ],
+   "backwards at all": 0.4127,
+   "clearly backwards": 0.2107,
+   "independent samples": 427,
+   "minutes": 4.9
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.264,
+    0.037,
+    0.343
+   ],
+   "backwards at all": 0.4042,
+   "clearly backwards": 0.196,
+   "independent samples": 603,
+   "minutes": 3.9
+  }
+ },
+ "GW250319_062536": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.087,
+    0.324,
+    0.623
+   ],
+   "backwards at all": 0.1324,
+   "clearly backwards": 0.0408,
+   "independent samples": 316,
+   "minutes": 3.5
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.12,
+    0.327,
+    0.625
+   ],
+   "backwards at all": 0.1376,
+   "clearly backwards": 0.0547,
+   "independent samples": 335,
+   "minutes": 3.7
+  }
+ },
+ "GW250702_133200": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.289,
+    0.018,
+    0.473
+   ],
+   "backwards at all": 0.4726,
+   "clearly backwards": 0.2142,
+   "independent samples": 120,
+   "minutes": 12.7
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.282,
+    0.05,
+    0.419
+   ],
+   "backwards at all": 0.3801,
+   "clearly backwards": 0.221,
+   "independent samples": 272,
+   "minutes": 9.3
+  }
+ },
+ "GW250711_032725": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.276,
+    0.147,
+    0.558
+   ],
+   "backwards at all": 0.2624,
+   "clearly backwards": 0.1697,
+   "independent samples": 434,
+   "minutes": 7.6
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.245,
+    0.135,
+    0.519
+   ],
+   "backwards at all": 0.2972,
+   "clearly backwards": 0.1643,
+   "independent samples": 293,
+   "minutes": 4.8
+  }
+ },
+ "fake 00": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.417,
+    -0.077,
+    0.538
+   ],
+   "backwards at all": 0.6965,
+   "clearly backwards": 0.4455,
+   "independent samples": 380,
+   "minutes": 4.1
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.354,
+    0.026,
+    0.448
+   ],
+   "backwards at all": 0.4459,
+   "clearly backwards": 0.2811,
+   "independent samples": 311,
+   "minutes": 3.2
+  }
+ },
+ "fake 06": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.511,
+    -0.217,
+    0.055
+   ],
+   "backwards at all": 0.9004,
+   "clearly backwards": 0.752,
+   "independent samples": 430,
+   "minutes": 5.5
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.51,
+    -0.236,
+    0.032
+   ],
+   "backwards at all": 0.9232,
+   "clearly backwards": 0.7921,
+   "independent samples": 348,
+   "minutes": 4.2
+  }
+ },
+ "fake 07": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.314,
+    -0.012,
+    0.253
+   ],
+   "backwards at all": 0.5279,
+   "clearly backwards": 0.2784,
+   "independent samples": 280,
+   "minutes": 5.7
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.32,
+    0.002,
+    0.257
+   ],
+   "backwards at all": 0.4881,
+   "clearly backwards": 0.2642,
+   "independent samples": 322,
+   "minutes": 4.6
+  }
+ },
+ "fake 08": {
+  "old waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.42,
+    -0.003,
+    0.37
+   ],
+   "backwards at all": 0.5054,
+   "clearly backwards": 0.356,
+   "independent samples": 432,
+   "minutes": 3.3
+  },
+  "right waves": {
+   "chi_eff 5, 50, 95%": [
+    -0.372,
+    -0.001,
+    0.368
+   ],
+   "backwards at all": 0.5026,
+   "clearly backwards": 0.3399,
+   "independent samples": 295,
+   "minutes": 3.3
+  }
+ }
+}

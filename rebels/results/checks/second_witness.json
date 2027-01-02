@@ -1,0 +1,181 @@
+{
+ "known_merger": {
+  "GW240527_183429": {
+   "ln evidence for a merger": {
+    "both": 23.14,
+    "only_H": 11.14,
+    "only_L": 1.96
+   },
+   "gain in ln evidence": 12.0,
+   "the case gets stronger by a factor of": 160000.0
+  },
+  "GW240618_071627": {
+   "ln evidence for a merger": {
+    "both": 14.21,
+    "only_H": 1.82,
+    "only_L": 4.51
+   },
+   "gain in ln evidence": 9.7,
+   "the case gets stronger by a factor of": 16000.0
+  },
+  "GW240824_205609": {
+   "ln evidence for a merger": {
+    "both": 14.05,
+    "only_H": 2.14,
+    "only_L": 3.6
+   },
+   "gain in ln evidence": 10.45,
+   "the case gets stronger by a factor of": 35000.0
+  },
+  "GW241125_010116": {
+   "ln evidence for a merger": {
+    "both": 29.82,
+    "only_H": 10.44,
+    "only_L": 9.04
+   },
+   "gain in ln evidence": 19.38,
+   "the case gets stronger by a factor of": 260000000.0
+  },
+  "GW241229_155844": {
+   "ln evidence for a merger": {
+    "both": 12.45,
+    "only_H": 1.34,
+    "only_L": 3.63
+   },
+   "gain in ln evidence": 8.82,
+   "the case gets stronger by a factor of": 6800.0
+  },
+  "GW250711_032725": {
+   "ln evidence for a merger": {
+    "both": 22.12,
+    "only_H": 12.34,
+    "only_L": 2.68
+   },
+   "gain in ln evidence": 9.78,
+   "the case gets stronger by a factor of": 18000.0
+  }
+ },
+ "lookalike": {
+  "GW240408_081753": {
+   "ln evidence for a merger": {
+    "both": 29.89,
+    "only_H": 30.23,
+    "only_L": -1.58
+   },
+   "gain in ln evidence": -0.34,
+   "the case gets stronger by a factor of": 0.71
+  }
+ },
+ "noise": {
+  "GW240627_111755": {
+   "ln evidence for a merger": {
+    "both": 22.25,
+    "only_H": 28.74,
+    "only_L": -1.57
+   },
+   "gain in ln evidence": -6.49,
+   "the case gets stronger by a factor of": 0.0015
+  },
+  "GW241229_165528": {
+   "ln evidence for a merger": {
+    "both": 4.84,
+    "only_H": 11.43,
+    "only_L": -2.66
+   },
+   "gain in ln evidence": -6.59,
+   "the case gets stronger by a factor of": 0.0014
+  },
+  "GW250108_073043": {
+   "ln evidence for a merger": {
+    "both": 35.59,
+    "only_H": -1.0,
+    "only_L": 38.57
+   },
+   "gain in ln evidence": -2.98,
+   "the case gets stronger by a factor of": 0.051
+  },
+  "GW250706_095529": {
+   "ln evidence for a merger": {
+    "both": 79.06,
+    "only_H": 0.88,
+    "only_L": 82.82
+   },
+   "gain in ln evidence": -3.76,
+   "the case gets stronger by a factor of": 0.023
+  },
+  "GW250811_233900": {
+   "ln evidence for a merger": {
+    "both": -2.3,
+    "only_H": -2.0,
+    "only_L": -2.14
+   },
+   "gain in ln evidence": -0.3,
+   "the case gets stronger by a factor of": 0.74
+  }
+ },
+ "rebel": {
+  "GW230723_101834": {
+   "ln evidence for a merger": {
+    "both": 20.6,
+    "only_H": 6.03,
+    "only_L": 0.56
+   },
+   "gain in ln evidence": 14.57,
+   "the case gets stronger by a factor of": 2100000.0
+  },
+  "GW240920_073424": {
+   "ln evidence for a merger": {
+    "both": 57.53,
+    "only_H": 28.95,
+    "only_L": 11.29
+   },
+   "gain in ln evidence": 28.58,
+   "the case gets stronger by a factor of": 2600000000000.0
+  },
+  "GW241110_124123": {
+   "ln evidence for a merger": {
+    "both": 12.09,
+    "only_H": -2.24,
+    "only_L": -2.18
+   },
+   "gain in ln evidence": 14.27,
+   "the case gets stronger by a factor of": 1600000.0
+  },
+  "GW241127_061008": {
+   "ln evidence for a merger": {
+    "both": 417.16,
+    "only_H": 283.24,
+    "only_L": 133.0
+   },
+   "gain in ln evidence": 133.92,
+   "the case gets stronger by a factor of": 1.4e+58
+  },
+  "GW241225_082815": {
+   "ln evidence for a merger": {
+    "both": 143.57,
+    "only_H": 42.23,
+    "only_L": 87.27
+   },
+   "gain in ln evidence": 56.3,
+   "the case gets stronger by a factor of": 2.8e+24
+  },
+  "GW250813_021200": {
+   "ln evidence for a merger": {
+    "both": 195.37,
+    "only_H": 126.37,
+    "only_L": 51.13
+   },
+   "gain in ln evidence": 69.0,
+   "the case gets stronger by a factor of": 9.3e+29
+  },
+  "GW250818_020858": {
+   "ln evidence for a merger": {
+    "both": 26.97,
+    "only_H": 18.24,
+    "only_L": -5.04
+   },
+   "gain in ln evidence": 8.73,
+   "the case gets stronger by a factor of": 6200.0
+  }
+ }
+}

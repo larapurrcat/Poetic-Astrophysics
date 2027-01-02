@@ -1,0 +1,1069 @@
+{
+ "fakes": 50,
+ "truth inside the 90% range": 43,
+ "rule": "at least 40 of 50",
+ "suspects among fakes with chi_eff of 0 or more": [
+  0,
+  20
+ ],
+ "suspects between -0.3 and 0": [
+  1,
+  15
+ ],
+ "suspects below -0.3": [
+  2,
+  15
+ ],
+ "each": [
+  {
+   "fake": "00",
+   "recording": "GW251016_125505",
+   "true chi_eff": -0.607,
+   "true m1": 120.2,
+   "loudness": 7.72,
+   "chi_eff": [
+    -0.354,
+    0.026,
+    0.448
+   ],
+   "backwards": 0.4459,
+   "clearly": 0.2811,
+   "suspect": false,
+   "fair": [
+    -0.568,
+    -0.152,
+    0.329
+   ],
+   "share below the truth": 0.0
+  },
+  {
+   "fake": "01",
+   "recording": "GW250727_220426",
+   "true chi_eff": -0.571,
+   "true m1": 34.3,
+   "loudness": 9.1,
+   "chi_eff": [
+    -0.587,
+    -0.244,
+    0.077
+   ],
+   "backwards": 0.8996,
+   "clearly": 0.7586,
+   "suspect": false,
+   "fair": [
+    -0.575,
+    -0.445,
+    -0.123
+   ],
+   "share below the truth": 0.082
+  },
+  {
+   "fake": "02",
+   "recording": "GW251110_054357",
+   "true chi_eff": -0.559,
+   "true m1": 27.1,
+   "loudness": 8.59,
+   "chi_eff": [
+    -0.26,
+    0.012,
+    0.266
+   ],
+   "backwards": 0.4506,
+   "clearly": 0.2467,
+   "suspect": false,
+   "fair": [
+    -0.488,
+    -0.114,
+    0.242
+   ],
+   "share below the truth": 0.002
+  },
+  {
+   "fake": "03",
+   "recording": "GW240930_123408",
+   "true chi_eff": -0.541,
+   "true m1": 16.1,
+   "loudness": 8.11,
+   "chi_eff": [
+    -0.449,
+    0.076,
+    0.497
+   ],
+   "backwards": 0.3835,
+   "clearly": 0.2462,
+   "suspect": false,
+   "fair": [
+    -0.601,
+    -0.153,
+    0.271
+   ],
+   "share below the truth": 0.202
+  },
+  {
+   "fake": "04",
+   "recording": "GW240408_081753",
+   "true chi_eff": -0.518,
+   "true m1": 34.1,
+   "loudness": 8.29,
+   "chi_eff": [
+    -0.503,
+    -0.138,
+    0.211
+   ],
+   "backwards": 0.7517,
+   "clearly": 0.566,
+   "suspect": false,
+   "fair": [
+    -0.602,
+    -0.443,
+    -0.058
+   ],
+   "share below the truth": 0.324
+  },
+  {
+   "fake": "05",
+   "recording": "GW250810_091103",
+   "true chi_eff": -0.5,
+   "true m1": 47.1,
+   "loudness": 23.11,
+   "chi_eff": [
+    -0.576,
+    -0.39,
+    -0.241
+   ],
+   "backwards": 1.0,
+   "clearly": 0.9999,
+   "suspect": true,
+   "fair": [
+    -0.598,
+    -0.483,
+    -0.296
+   ],
+   "share below the truth": 0.424
+  },
+  {
+   "fake": "06",
+   "recording": "GW251108_173726",
+   "true chi_eff": -0.476,
+   "true m1": 58.3,
+   "loudness": 10.14,
+   "chi_eff": [
+    -0.51,
+    -0.236,
+    0.032
+   ],
+   "backwards": 0.9232,
+   "clearly": 0.7921,
+   "suspect": true,
+   "fair": [
+    -0.579,
+    -0.407,
+    -0.08
+   ],
+   "share below the truth": 0.292
+  },
+  {
+   "fake": "07",
+   "recording": "GW240828_102340",
+   "true chi_eff": -0.465,
+   "true m1": 95.4,
+   "loudness": 8.03,
+   "chi_eff": [
+    -0.32,
+    0.002,
+    0.257
+   ],
+   "backwards": 0.4881,
+   "clearly": 0.2642,
+   "suspect": false,
+   "fair": [
+    -0.416,
+    0.004,
+    0.262
+   ],
+   "share below the truth": 0.032
+  },
+  {
+   "fake": "08",
+   "recording": "GW250129_035022",
+   "true chi_eff": -0.432,
+   "true m1": 136.4,
+   "loudness": 7.89,
+   "chi_eff": [
+    -0.372,
+    -0.001,
+    0.368
+   ],
+   "backwards": 0.5026,
+   "clearly": 0.3399,
+   "suspect": false,
+   "fair": [
+    -0.598,
+    -0.139,
+    0.408
+   ],
+   "share below the truth": 0.197
+  },
+  {
+   "fake": "09",
+   "recording": "GW240512_051606",
+   "true chi_eff": -0.409,
+   "true m1": 8.0,
+   "loudness": 9.44,
+   "chi_eff": [
+    -0.454,
+    -0.097,
+    0.197
+   ],
+   "backwards": 0.7252,
+   "clearly": 0.4925,
+   "suspect": false,
+   "fair": [
+    -0.491,
+    -0.409,
+    -0.173
+   ],
+   "share below the truth": 0.501
+  },
+  {
+   "fake": "10",
+   "recording": "GW240630_212937",
+   "true chi_eff": -0.388,
+   "true m1": 37.3,
+   "loudness": 7.31,
+   "chi_eff": [
+    -0.459,
+    0.001,
+    0.32
+   ],
+   "backwards": 0.4992,
+   "clearly": 0.281,
+   "suspect": false,
+   "fair": [
+    -0.609,
+    -0.549,
+    -0.089
+   ],
+   "share below the truth": 0.786
+  },
+  {
+   "fake": "11",
+   "recording": "GW240407_061416",
+   "true chi_eff": -0.379,
+   "true m1": 32.8,
+   "loudness": 8.81,
+   "chi_eff": [
+    -0.291,
+    0.01,
+    0.25
+   ],
+   "backwards": 0.4712,
+   "clearly": 0.2477,
+   "suspect": false,
+   "fair": [
+    -0.466,
+    -0.093,
+    0.235
+   ],
+   "share below the truth": 0.147
+  },
+  {
+   "fake": "12",
+   "recording": "GW240621_103457",
+   "true chi_eff": -0.356,
+   "true m1": 55.4,
+   "loudness": 7.68,
+   "chi_eff": [
+    -0.376,
+    0.019,
+    0.487
+   ],
+   "backwards": 0.4645,
+   "clearly": 0.2808,
+   "suspect": false,
+   "fair": [
+    -0.61,
+    -0.336,
+    0.22
+   ],
+   "share below the truth": 0.473
+  },
+  {
+   "fake": "13",
+   "recording": "GW250120_042414",
+   "true chi_eff": -0.33,
+   "true m1": 42.7,
+   "loudness": 8.15,
+   "chi_eff": [
+    -0.265,
+    0.04,
+    0.386
+   ],
+   "backwards": 0.4248,
+   "clearly": 0.2645,
+   "suspect": false,
+   "fair": [
+    -0.418,
+    -0.088,
+    0.323
+   ],
+   "share below the truth": 0.187
+  },
+  {
+   "fake": "14",
+   "recording": "GW251007_073016",
+   "true chi_eff": -0.305,
+   "true m1": 12.9,
+   "loudness": 9.12,
+   "chi_eff": [
+    -0.384,
+    -0.231,
+    0.066
+   ],
+   "backwards": 0.8655,
+   "clearly": 0.7383,
+   "suspect": false,
+   "fair": [
+    -0.41,
+    -0.34,
+    -0.129
+   ],
+   "share below the truth": 0.676
+  },
+  {
+   "fake": "15",
+   "recording": "GW250815_155141",
+   "true chi_eff": -0.294,
+   "true m1": 61.2,
+   "loudness": 8.14,
+   "chi_eff": [
+    -0.329,
+    0.054,
+    0.378
+   ],
+   "backwards": 0.387,
+   "clearly": 0.2251,
+   "suspect": false,
+   "fair": [
+    -0.506,
+    -0.032,
+    0.362
+   ],
+   "share below the truth": 0.283
+  },
+  {
+   "fake": "16",
+   "recording": "GW240701_013826",
+   "true chi_eff": -0.264,
+   "true m1": 77.5,
+   "loudness": 10.43,
+   "chi_eff": [
+    -0.417,
+    -0.064,
+    0.202
+   ],
+   "backwards": 0.6482,
+   "clearly": 0.4191,
+   "suspect": false,
+   "fair": [
+    -0.507,
+    -0.327,
+    0.15
+   ],
+   "share below the truth": 0.572
+  },
+  {
+   "fake": "17",
+   "recording": "GW240509_102351",
+   "true chi_eff": -0.26,
+   "true m1": 15.8,
+   "loudness": 8.18,
+   "chi_eff": [
+    -0.336,
+    -0.189,
+    0.048
+   ],
+   "backwards": 0.9188,
+   "clearly": 0.7956,
+   "suspect": true,
+   "fair": [
+    -0.372,
+    -0.248,
+    -0.094
+   ],
+   "share below the truth": 0.471
+  },
+  {
+   "fake": "18",
+   "recording": "GW241101_034726",
+   "true chi_eff": -0.227,
+   "true m1": 55.8,
+   "loudness": 7.87,
+   "chi_eff": [
+    -0.327,
+    -0.044,
+    0.208
+   ],
+   "backwards": 0.6104,
+   "clearly": 0.3694,
+   "suspect": false,
+   "fair": [
+    -0.488,
+    -0.219,
+    0.182
+   ],
+   "share below the truth": 0.473
+  },
+  {
+   "fake": "19",
+   "recording": "GW240901_195332",
+   "true chi_eff": -0.212,
+   "true m1": 52.8,
+   "loudness": 8.41,
+   "chi_eff": [
+    -0.367,
+    0.003,
+    0.382
+   ],
+   "backwards": 0.4959,
+   "clearly": 0.3166,
+   "suspect": false,
+   "fair": [
+    -0.537,
+    -0.15,
+    0.299
+   ],
+   "share below the truth": 0.386
+  },
+  {
+   "fake": "20",
+   "recording": "GW240908_174149",
+   "true chi_eff": -0.184,
+   "true m1": 11.7,
+   "loudness": 8.98,
+   "chi_eff": [
+    -0.278,
+    0.067,
+    0.34
+   ],
+   "backwards": 0.3845,
+   "clearly": 0.2202,
+   "suspect": false,
+   "fair": [
+    -0.374,
+    -0.235,
+    -0.069
+   ],
+   "share below the truth": 0.678
+  },
+  {
+   "fake": "21",
+   "recording": "GW241106_110932",
+   "true chi_eff": -0.167,
+   "true m1": 120.1,
+   "loudness": 9.03,
+   "chi_eff": [
+    -0.283,
+    0.031,
+    0.34
+   ],
+   "backwards": 0.4413,
+   "clearly": 0.2365,
+   "suspect": false,
+   "fair": [
+    -0.505,
+    -0.027,
+    0.336
+   ],
+   "share below the truth": 0.32
+  },
+  {
+   "fake": "22",
+   "recording": "GW241018_235402",
+   "true chi_eff": -0.153,
+   "true m1": 26.1,
+   "loudness": 9.55,
+   "chi_eff": [
+    -0.307,
+    -0.068,
+    0.133
+   ],
+   "backwards": 0.7317,
+   "clearly": 0.4011,
+   "suspect": false,
+   "fair": [
+    -0.451,
+    -0.189,
+    0.077
+   ],
+   "share below the truth": 0.559
+  },
+  {
+   "fake": "23",
+   "recording": "GW240813_034548",
+   "true chi_eff": -0.121,
+   "true m1": 10.7,
+   "loudness": 8.87,
+   "chi_eff": [
+    -0.195,
+    -0.041,
+    0.2
+   ],
+   "backwards": 0.6266,
+   "clearly": 0.2996,
+   "suspect": false,
+   "fair": [
+    -0.217,
+    -0.135,
+    0.065
+   ],
+   "share below the truth": 0.55
+  },
+  {
+   "fake": "24",
+   "recording": "GW240426_085802",
+   "true chi_eff": -0.113,
+   "true m1": 54.6,
+   "loudness": 8.23,
+   "chi_eff": [
+    -0.315,
+    0.051,
+    0.376
+   ],
+   "backwards": 0.3993,
+   "clearly": 0.2117,
+   "suspect": false,
+   "fair": [
+    -0.507,
+    -0.051,
+    0.358
+   ],
+   "share below the truth": 0.399
+  },
+  {
+   "fake": "25",
+   "recording": "GW250209_211438",
+   "true chi_eff": -0.082,
+   "true m1": 70.1,
+   "loudness": 7.45,
+   "chi_eff": [
+    -0.295,
+    0.031,
+    0.344
+   ],
+   "backwards": 0.4146,
+   "clearly": 0.2292,
+   "suspect": false,
+   "fair": [
+    -0.537,
+    -0.149,
+    0.258
+   ],
+   "share below the truth": 0.58
+  },
+  {
+   "fake": "26",
+   "recording": "GW240625_073331",
+   "true chi_eff": -0.061,
+   "true m1": 21.2,
+   "loudness": 10.05,
+   "chi_eff": [
+    -0.093,
+    0.124,
+    0.309
+   ],
+   "backwards": 0.1822,
+   "clearly": 0.0455,
+   "suspect": false,
+   "fair": [
+    -0.168,
+    0.137,
+    0.308
+   ],
+   "share below the truth": 0.114
+  },
+  {
+   "fake": "27",
+   "recording": "GW240619_212357",
+   "true chi_eff": -0.042,
+   "true m1": 39.7,
+   "loudness": 8.44,
+   "chi_eff": [
+    -0.442,
+    0.008,
+    0.492
+   ],
+   "backwards": 0.4511,
+   "clearly": 0.3104,
+   "suspect": false,
+   "fair": [
+    -0.597,
+    -0.172,
+    0.388
+   ],
+   "share below the truth": 0.587
+  },
+  {
+   "fake": "28",
+   "recording": "GW240915_045510",
+   "true chi_eff": -0.035,
+   "true m1": 42.5,
+   "loudness": 8.19,
+   "chi_eff": [
+    -0.301,
+    0.037,
+    0.284
+   ],
+   "backwards": 0.4016,
+   "clearly": 0.2018,
+   "suspect": false,
+   "fair": [
+    -0.441,
+    -0.01,
+    0.274
+   ],
+   "share below the truth": 0.462
+  },
+  {
+   "fake": "29",
+   "recording": "GW240923_000715",
+   "true chi_eff": -0.011,
+   "true m1": 47.7,
+   "loudness": 11.01,
+   "chi_eff": [
+    -0.132,
+    0.1,
+    0.346
+   ],
+   "backwards": 0.236,
+   "clearly": 0.0687,
+   "suspect": false,
+   "fair": [
+    -0.187,
+    0.112,
+    0.351
+   ],
+   "share below the truth": 0.22
+  },
+  {
+   "fake": "30",
+   "recording": "GW250204_052240",
+   "true chi_eff": 0.005,
+   "true m1": 52.7,
+   "loudness": 8.37,
+   "chi_eff": [
+    -0.153,
+    0.103,
+    0.385
+   ],
+   "backwards": 0.2497,
+   "clearly": 0.1006,
+   "suspect": false,
+   "fair": [
+    -0.217,
+    0.147,
+    0.374
+   ],
+   "share below the truth": 0.256
+  },
+  {
+   "fake": "31",
+   "recording": "GW250116_051426",
+   "true chi_eff": 0.027,
+   "true m1": 48.3,
+   "loudness": 7.88,
+   "chi_eff": [
+    -0.36,
+    -0.033,
+    0.211
+   ],
+   "backwards": 0.5732,
+   "clearly": 0.3307,
+   "suspect": false,
+   "fair": [
+    -0.489,
+    -0.165,
+    0.171
+   ],
+   "share below the truth": 0.771
+  },
+  {
+   "fake": "32",
+   "recording": "GW240807_214559",
+   "true chi_eff": 0.048,
+   "true m1": 11.7,
+   "loudness": 8.97,
+   "chi_eff": [
+    -0.228,
+    -0.038,
+    0.38
+   ],
+   "backwards": 0.582,
+   "clearly": 0.3525,
+   "suspect": false,
+   "fair": [
+    -0.305,
+    -0.108,
+    0.233
+   ],
+   "share below the truth": 0.757
+  },
+  {
+   "fake": "33",
+   "recording": "GW240814_145043",
+   "true chi_eff": 0.069,
+   "true m1": 20.3,
+   "loudness": 9.41,
+   "chi_eff": [
+    -0.212,
+    0.036,
+    0.227
+   ],
+   "backwards": 0.3475,
+   "clearly": 0.1625,
+   "suspect": false,
+   "fair": [
+    -0.455,
+    -0.037,
+    0.131
+   ],
+   "share below the truth": 0.797
+  },
+  {
+   "fake": "34",
+   "recording": "GW240907_092521",
+   "true chi_eff": 0.097,
+   "true m1": 41.6,
+   "loudness": 8.27,
+   "chi_eff": [
+    -0.218,
+    0.066,
+    0.324
+   ],
+   "backwards": 0.3129,
+   "clearly": 0.1336,
+   "suspect": false,
+   "fair": [
+    -0.288,
+    0.053,
+    0.334
+   ],
+   "share below the truth": 0.583
+  },
+  {
+   "fake": "35",
+   "recording": "GW250805_134908",
+   "true chi_eff": 0.107,
+   "true m1": 54.3,
+   "loudness": 9.69,
+   "chi_eff": [
+    -0.499,
+    -0.137,
+    0.139
+   ],
+   "backwards": 0.7979,
+   "clearly": 0.5625,
+   "suspect": false,
+   "fair": [
+    -0.561,
+    -0.319,
+    0.026
+   ],
+   "share below the truth": 0.975
+  },
+  {
+   "fake": "36",
+   "recording": "GW240421_052935",
+   "true chi_eff": 0.143,
+   "true m1": 56.1,
+   "loudness": 8.5,
+   "chi_eff": [
+    -0.229,
+    0.084,
+    0.389
+   ],
+   "backwards": 0.3359,
+   "clearly": 0.1647,
+   "suspect": false,
+   "fair": [
+    -0.369,
+    0.022,
+    0.354
+   ],
+   "share below the truth": 0.689
+  },
+  {
+   "fake": "37",
+   "recording": "GW250313_022623",
+   "true chi_eff": 0.158,
+   "true m1": 29.2,
+   "loudness": 9.05,
+   "chi_eff": [
+    -0.054,
+    0.119,
+    0.294
+   ],
+   "backwards": 0.1397,
+   "clearly": 0.0228,
+   "suspect": false,
+   "fair": [
+    -0.116,
+    0.118,
+    0.305
+   ],
+   "share below the truth": 0.632
+  },
+  {
+   "fake": "38",
+   "recording": "GW240430_093517",
+   "true chi_eff": 0.174,
+   "true m1": 84.5,
+   "loudness": 8.12,
+   "chi_eff": [
+    -0.353,
+    0.093,
+    0.548
+   ],
+   "backwards": 0.3759,
+   "clearly": 0.2299,
+   "suspect": false,
+   "fair": [
+    -0.478,
+    -0.071,
+    0.378
+   ],
+   "share below the truth": 0.748
+  },
+  {
+   "fake": "39",
+   "recording": "GW240925_000956",
+   "true chi_eff": 0.187,
+   "true m1": 34.4,
+   "loudness": 8.48,
+   "chi_eff": [
+    -0.027,
+    0.273,
+    0.538
+   ],
+   "backwards": 0.0686,
+   "clearly": 0.0279,
+   "suspect": false,
+   "fair": [
+    -0.04,
+    0.273,
+    0.399
+   ],
+   "share below the truth": 0.271
+  },
+  {
+   "fake": "40",
+   "recording": "GW250109_083206",
+   "true chi_eff": 0.214,
+   "true m1": 10.6,
+   "loudness": 10.45,
+   "chi_eff": [
+    0.147,
+    0.221,
+    0.411
+   ],
+   "backwards": 0.0,
+   "clearly": 0.0,
+   "suspect": false,
+   "fair": [
+    0.142,
+    0.214,
+    0.323
+   ],
+   "share below the truth": 0.5
+  },
+  {
+   "fake": "41",
+   "recording": "GW250129_170803",
+   "true chi_eff": 0.233,
+   "true m1": 134.4,
+   "loudness": 8.76,
+   "chi_eff": [
+    -0.372,
+    0.036,
+    0.387
+   ],
+   "backwards": 0.4218,
+   "clearly": 0.2753,
+   "suspect": false,
+   "fair": [
+    -0.608,
+    -0.088,
+    0.357
+   ],
+   "share below the truth": 0.825
+  },
+  {
+   "fake": "42",
+   "recording": "GW240913_111216",
+   "true chi_eff": 0.25,
+   "true m1": 76.3,
+   "loudness": 7.66,
+   "chi_eff": [
+    -0.346,
+    0.053,
+    0.371
+   ],
+   "backwards": 0.3934,
+   "clearly": 0.2398,
+   "suspect": false,
+   "fair": [
+    -0.488,
+    -0.15,
+    0.3
+   ],
+   "share below the truth": 0.906
+  },
+  {
+   "fake": "43",
+   "recording": "GW241219_222607",
+   "true chi_eff": 0.27,
+   "true m1": 109.6,
+   "loudness": 8.43,
+   "chi_eff": [
+    -0.319,
+    0.043,
+    0.461
+   ],
+   "backwards": 0.4283,
+   "clearly": 0.2313,
+   "suspect": false,
+   "fair": [
+    -0.334,
+    0.014,
+    0.326
+   ],
+   "share below the truth": 0.931
+  },
+  {
+   "fake": "44",
+   "recording": "GW250319_125814",
+   "true chi_eff": 0.295,
+   "true m1": 40.1,
+   "loudness": 7.78,
+   "chi_eff": [
+    -0.046,
+    0.286,
+    0.506
+   ],
+   "backwards": 0.0782,
+   "clearly": 0.0321,
+   "suspect": false,
+   "fair": [
+    -0.24,
+    0.295,
+    0.397
+   ],
+   "share below the truth": 0.504
+  },
+  {
+   "fake": "45",
+   "recording": "GW250802_202512",
+   "true chi_eff": 0.313,
+   "true m1": 34.2,
+   "loudness": 9.03,
+   "chi_eff": [
+    -0.081,
+    0.224,
+    0.511
+   ],
+   "backwards": 0.1208,
+   "clearly": 0.0343,
+   "suspect": false,
+   "fair": [
+    -0.121,
+    0.223,
+    0.392
+   ],
+   "share below the truth": 0.705
+  },
+  {
+   "fake": "46",
+   "recording": "GW250704_132820",
+   "true chi_eff": 0.337,
+   "true m1": 55.9,
+   "loudness": 7.89,
+   "chi_eff": [
+    -0.271,
+    0.032,
+    0.278
+   ],
+   "backwards": 0.4217,
+   "clearly": 0.2434,
+   "suspect": false,
+   "fair": [
+    -0.367,
+    -0.052,
+    0.285
+   ],
+   "share below the truth": 0.98
+  },
+  {
+   "fake": "47",
+   "recording": "GW240619_044535",
+   "true chi_eff": 0.362,
+   "true m1": 41.5,
+   "loudness": 7.91,
+   "chi_eff": [
+    -0.012,
+    0.248,
+    0.49
+   ],
+   "backwards": 0.0586,
+   "clearly": 0.013,
+   "suspect": false,
+   "fair": [
+    -0.055,
+    0.259,
+    0.406
+   ],
+   "share below the truth": 0.843
+  },
+  {
+   "fake": "48",
+   "recording": "GW240611_214835",
+   "true chi_eff": 0.378,
+   "true m1": 56.8,
+   "loudness": 8.93,
+   "chi_eff": [
+    -0.119,
+    0.153,
+    0.393
+   ],
+   "backwards": 0.1711,
+   "clearly": 0.066,
+   "suspect": false,
+   "fair": [
+    -0.181,
+    0.164,
+    0.371
+   ],
+   "share below the truth": 0.957
+  },
+  {
+   "fake": "49",
+   "recording": "GW240525_201644",
+   "true chi_eff": 0.4,
+   "true m1": 30.7,
+   "loudness": 9.03,
+   "chi_eff": [
+    0.015,
+    0.24,
+    0.506
+   ],
+   "backwards": 0.039,
+   "clearly": 0.0084,
+   "suspect": false,
+   "fair": [
+    0.012,
+    0.245,
+    0.381
+   ],
+   "share below the truth": 0.983
+  }
+ ]
+}

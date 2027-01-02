@@ -6,7 +6,7 @@ writes one compressed .npz per event.
 
 Usage: python fetch_samples.py EVENTS_CSV ZENODO_FILES_TSV OUTDIR [N_WORKERS]
 """
-import csv, sys, os, time, traceback
+import csv, sys, os, time, traceback, zlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import subprocess
 import numpy as np, h5py, fsspec
@@ -72,7 +72,7 @@ def fetch(row, files, outdir):
         ps = f[use]["posterior_samples"]
         data = ps[()] if local else read_table(ps, url)
         names = data.dtype.names
-        rng = np.random.default_rng(abs(hash(ev)) % 2**32)
+        rng = np.random.default_rng(zlib.crc32(ev.encode()))   # same thinning on every run
         idx = np.arange(len(data))
         if len(idx) > MAX_SAMPLES:
             idx = np.sort(rng.choice(idx, MAX_SAMPLES, replace=False))

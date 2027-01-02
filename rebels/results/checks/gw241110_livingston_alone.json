@@ -1,0 +1,79 @@
+{
+ "event": "GW241110_124123",
+ "detectors": "L",
+ "loudest sample nearby (1 = usual noise)": {
+  "L": 4.0
+ },
+ "lowest note (Hz)": [
+  30.0
+ ],
+ "muted": null,
+ "method": "net",
+ "chi_eff 5, 50, 95%": [
+  -0.484,
+  -0.115,
+  0.173
+ ],
+ "q 5, 50, 95%": [
+  0.127,
+  0.277,
+  0.648
+ ],
+ "backwards at all": 0.7514,
+ "clearly backwards": 0.537,
+ "clearly backwards if q > 0.3": 0.6077,
+ "q < 0.3": 0.5576,
+ "independent samples": 673,
+ "error of backwards at all, clearly backwards": [
+  0.0142,
+  0.0188
+ ],
+ "with the simpler recipe": {
+  "chi_eff 5, 50, 95%": [
+   -0.314,
+   0.334,
+   0.335
+  ],
+  "q 5, 50, 95%": [
+   0.149,
+   0.232,
+   0.645
+  ],
+  "backwards at all": 0.3195,
+  "clearly backwards": 0.2088,
+  "clearly backwards if q > 0.3": 0.5693,
+  "q < 0.3": 0.7699,
+  "independent samples": 3,
+  "error of backwards at all, clearly backwards": [
+   0.1696,
+   0.1119
+  ]
+ },
+ "ln evidence": 1.2,
+ "best fit (ln likelihood)": 34.6,
+ "spins described at (Hz)": 116.0,
+ "waves tried": 30700,
+ "waves the recipe could not follow": 0,
+ "minutes": 33.1,
+ "in a universe that stands still": {
+  "chi_eff 5, 50, 95%": [
+   -0.471,
+   -0.101,
+   0.198
+  ],
+  "q 5, 50, 95%": [
+   0.128,
+   0.294,
+   0.737
+  ],
+  "backwards at all": 0.7202,
+  "clearly backwards": 0.5011,
+  "clearly backwards if q > 0.3": 0.5698,
+  "q < 0.3": 0.5164,
+  "independent samples": 904,
+  "error of backwards at all, clearly backwards": [
+   0.0132,
+   0.0166
+  ]
+ }
+}

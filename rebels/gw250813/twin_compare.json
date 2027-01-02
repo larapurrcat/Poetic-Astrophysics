@@ -1,12 +1,44 @@
 {
  "wrong-way (chi = -0.2)": {
-  "duration_from_20Hz_s": 1.548583984375,
-  "cycles_from_20Hz": 34.59130084527019,
-  "peak_strain": 4.271010104559828e-22
+  "IMRPhenomXAS": {
+   "seconds_from_20Hz": 0.565,
+   "cycles_from_20Hz": 16.9,
+   "pitch_at_peak_Hz": 154,
+   "ringing_Hz": 225
+  },
+  "SEOBNRv4": {
+   "seconds_from_20Hz": 0.564,
+   "cycles_from_20Hz": 16.9,
+   "pitch_at_peak_Hz": 156,
+   "ringing_Hz": 226
+  }
+ },
+ "no spin (chi = 0)": {
+  "IMRPhenomXAS": {
+   "seconds_from_20Hz": 0.615,
+   "cycles_from_20Hz": 18.6,
+   "pitch_at_peak_Hz": 162,
+   "ringing_Hz": 237
+  },
+  "SEOBNRv4": {
+   "seconds_from_20Hz": 0.612,
+   "cycles_from_20Hz": 18.6,
+   "pitch_at_peak_Hz": 163,
+   "ringing_Hz": 237
+  }
  },
  "obedient twin (chi = +0.2)": {
-  "duration_from_20Hz_s": 1.54833984375,
-  "cycles_from_20Hz": 36.63448476649388,
-  "peak_strain": 4.260633840061003e-22
+  "IMRPhenomXAS": {
+   "seconds_from_20Hz": 0.664,
+   "cycles_from_20Hz": 20.4,
+   "pitch_at_peak_Hz": 169,
+   "ringing_Hz": 249
+  },
+  "SEOBNRv4": {
+   "seconds_from_20Hz": 0.663,
+   "cycles_from_20Hz": 20.4,
+   "pitch_at_peak_Hz": 169,
+   "ringing_Hz": 249
+  }
  }
 }

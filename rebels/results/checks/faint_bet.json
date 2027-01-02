@@ -1,0 +1,186 @@
+{
+ "signals between 20 and 45 suns": 30,
+ "odds for lvk_a over lvk_b": 1.88,
+ "each": [
+  {
+   "name": "GW240406_062847",
+   "p_astro": 1.0,
+   "m1": 31.1,
+   "ln odds for lvk_a": 0.181
+  },
+  {
+   "name": "GW240407_061416",
+   "p_astro": 0.783,
+   "m1": 27.5,
+   "ln odds for lvk_a": 0.044
+  },
+  {
+   "name": "GW240525_201644",
+   "p_astro": 0.806,
+   "m1": 36.3,
+   "ln odds for lvk_a": -0.033
+  },
+  {
+   "name": "GW240613_011503",
+   "p_astro": 0.738,
+   "m1": 38.9,
+   "ln odds for lvk_a": 0.047
+  },
+  {
+   "name": "GW240619_044535",
+   "p_astro": 0.75,
+   "m1": 43.5,
+   "ln odds for lvk_a": 0.008
+  },
+  {
+   "name": "GW240619_212357",
+   "p_astro": 0.508,
+   "m1": 31.1,
+   "ln odds for lvk_a": 0.025
+  },
+  {
+   "name": "GW240630_115348",
+   "p_astro": 0.669,
+   "m1": 39.8,
+   "ln odds for lvk_a": 0.059
+  },
+  {
+   "name": "GW240630_212937",
+   "p_astro": 0.75,
+   "m1": 27.5,
+   "ln odds for lvk_a": -0.023
+  },
+  {
+   "name": "GW240701_011640",
+   "p_astro": 0.514,
+   "m1": 26.1,
+   "ln odds for lvk_a": -0.006
+  },
+  {
+   "name": "GW240814_145043",
+   "p_astro": 0.743,
+   "m1": 27.8,
+   "ln odds for lvk_a": 0.022
+  },
+  {
+   "name": "GW240901_195332",
+   "p_astro": 0.568,
+   "m1": 40.5,
+   "ln odds for lvk_a": -0.006
+  },
+  {
+   "name": "GW240907_092521",
+   "p_astro": 0.721,
+   "m1": 26.8,
+   "ln odds for lvk_a": 0.061
+  },
+  {
+   "name": "GW240908_174149",
+   "p_astro": 0.668,
+   "m1": 27.5,
+   "ln odds for lvk_a": 0.024
+  },
+  {
+   "name": "GW240923_110846",
+   "p_astro": 0.605,
+   "m1": 23.5,
+   "ln odds for lvk_a": -0.029
+  },
+  {
+   "name": "GW240925_000956",
+   "p_astro": 0.605,
+   "m1": 30.8,
+   "ln odds for lvk_a": 0.014
+  },
+  {
+   "name": "GW241018_235402",
+   "p_astro": 0.983,
+   "m1": 43.5,
+   "ln odds for lvk_a": 0.109
+  },
+  {
+   "name": "GW241101_034726",
+   "p_astro": 0.872,
+   "m1": 38.1,
+   "ln odds for lvk_a": -0.064
+  },
+  {
+   "name": "GW241201_142737",
+   "p_astro": 0.661,
+   "m1": 39.7,
+   "ln odds for lvk_a": 0.038
+  },
+  {
+   "name": "GW250120_042414",
+   "p_astro": 0.893,
+   "m1": 34.7,
+   "ln odds for lvk_a": 0.068
+  },
+  {
+   "name": "GW250131_031041",
+   "p_astro": 0.562,
+   "m1": 21.2,
+   "ln odds for lvk_a": 0.036
+  },
+  {
+   "name": "GW250207_160944",
+   "p_astro": 0.623,
+   "m1": 41.7,
+   "ln odds for lvk_a": 0.041
+  },
+  {
+   "name": "GW250209_211438",
+   "p_astro": 0.562,
+   "m1": 40.4,
+   "ln odds for lvk_a": 0.011
+  },
+  {
+   "name": "GW250228_013839",
+   "p_astro": 0.523,
+   "m1": 34.5,
+   "ln odds for lvk_a": -0.047
+  },
+  {
+   "name": "GW250313_022623",
+   "p_astro": 0.628,
+   "m1": 22.7,
+   "ln odds for lvk_a": 0.051
+  },
+  {
+   "name": "GW250319_125814",
+   "p_astro": 0.549,
+   "m1": 31.4,
+   "ln odds for lvk_a": -0.0
+  },
+  {
+   "name": "GW250810_024336",
+   "p_astro": 0.573,
+   "m1": 41.4,
+   "ln odds for lvk_a": -0.03
+  },
+  {
+   "name": "GW250810_091103",
+   "p_astro": 0.852,
+   "m1": 40.7,
+   "ln odds for lvk_a": 0.011
+  },
+  {
+   "name": "GW250903_191818",
+   "p_astro": 0.836,
+   "m1": 22.7,
+   "ln odds for lvk_a": 0.057
+  },
+  {
+   "name": "GW250926_021111",
+   "p_astro": 0.78,
+   "m1": 40.8,
+   "ln odds for lvk_a": -0.053
+  },
+  {
+   "name": "GW251110_054357",
+   "p_astro": 0.826,
+   "m1": 26.5,
+   "ln odds for lvk_a": 0.014
+  }
+ ]
+}

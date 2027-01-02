@@ -1,0 +1,55 @@
+{
+ "GW240408_081753": {
+  "tests": {
+   "both": {
+    "chi_eff": [
+     -0.572,
+     -0.193,
+     0.118
+    ],
+    "backwards": 0.7806,
+    "clearly": 0.6117,
+    "independent samples": 217
+   },
+   "only_H": {
+    "chi_eff": [
+     -0.56,
+     -0.27,
+     0.134
+    ],
+    "backwards": 0.789,
+    "clearly": 0.6662,
+    "independent samples": 224
+   },
+   "only_L": {
+    "chi_eff": [
+     -0.468,
+     -0.008,
+     0.474
+    ],
+    "backwards": 0.5148,
+    "clearly": 0.3322,
+    "independent samples": 707
+   }
+  },
+  "loudness of the best fit": {
+   "H1": 9.7,
+   "L1": 3.6
+  },
+  "loudest leftover, and how often quiet stretches have one": {
+   "H1": [
+    5.2,
+    0.008
+   ],
+   "L1": [
+    3.7,
+    0.73
+   ]
+  },
+  "how badly the bands of notes agree with the fit (1 = fine)": {
+   "H1": 0.86,
+   "L1": 2.59
+  },
+  "share of real mergers this lopsided": 0.0123
+ }
+}

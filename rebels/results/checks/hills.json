@@ -1,0 +1,216 @@
+{
+ "GW230723_101834_IMRPhenomXPHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    11.03,
+    13.91
+   ],
+   "share of the samples": 0.0321,
+   "chi_eff": -0.33
+  },
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    13.91,
+    16.81
+   ],
+   "share of the samples": 0.9679,
+   "chi_eff": -0.16
+  }
+ ],
+ "GW230723_101834_IMRPhenomXPHM_first_release": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    11.45,
+    12.51
+   ],
+   "share of the samples": 0.0077,
+   "chi_eff": -0.42
+  },
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    12.51,
+    12.84
+   ],
+   "share of the samples": 0.006,
+   "chi_eff": -0.41
+  },
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    12.84,
+    13.95
+   ],
+   "share of the samples": 0.0248,
+   "chi_eff": -0.35
+  },
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    13.95,
+    15.96
+   ],
+   "share of the samples": 0.9311,
+   "chi_eff": -0.17
+  },
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    15.96,
+    16.78
+   ],
+   "share of the samples": 0.0304,
+   "chi_eff": 0.34
+  }
+ ],
+ "GW230723_101834_SEOBNRv5PHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    11.63,
+    12.72
+   ],
+   "share of the samples": 0.01,
+   "chi_eff": -0.42
+  },
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    12.72,
+    13.85
+   ],
+   "share of the samples": 0.0263,
+   "chi_eff": -0.36
+  },
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    13.85,
+    15.93
+   ],
+   "share of the samples": 0.957,
+   "chi_eff": -0.18
+  },
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    15.93,
+    16.74
+   ],
+   "share of the samples": 0.0068,
+   "chi_eff": 0.27
+  }
+ ],
+ "GW240920_073424_IMRPhenomXPHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    16.49,
+    22.3
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.09
+  }
+ ],
+ "GW240920_073424_SEOBNRv5PHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    18.48,
+    22.18
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.14
+  }
+ ],
+ "GW241110_124123_IMRPhenomXPHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    10.74,
+    11.83
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.31
+  }
+ ],
+ "GW241110_124123_SEOBNRv5PHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    10.82,
+    11.83
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.34
+  }
+ ],
+ "GW241127_061008_IMRPhenomXPHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    29.13,
+    50.87
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.16
+  }
+ ],
+ "GW241127_061008_NRSur7dq4": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    30.91,
+    53.67
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.13
+  }
+ ],
+ "GW241225_082815_IMRPhenomXPHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    33.62,
+    69.09
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.17
+  }
+ ],
+ "GW241225_082815_NRSur7dq4": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    37.08,
+    65.11
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.23
+  }
+ ],
+ "GW250813_021200_IMRPhenomXPHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    26.36,
+    35.2
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.17
+  }
+ ],
+ "GW250813_021200_NRSur7dq4": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    26.26,
+    35.29
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.18
+  }
+ ],
+ "GW250818_020858_IMRPhenomXPHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    12.88,
+    15.43
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.17
+  }
+ ],
+ "GW250818_020858_SEOBNRv5PHM": [
+  {
+   "chirp mass (suns, as heard on Earth)": [
+    12.69,
+    15.41
+   ],
+   "share of the samples": 1.0,
+   "chi_eff": -0.18
+  }
+ ]
+}

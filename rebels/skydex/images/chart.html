@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- The chart of the Skydex entry (figure.webp). Needs figure.json from make_images.py beside it, and a local web server:
+     python3 -m http.server, then save the 1600 x 1600 drawing as an image.
+     Lara's two typefaces are not stored here. Put taybang.woff2 and garamond.woff2 beside this file to get the real look. -->
+<html lang="en"><head><meta charset="utf-8"><title>One rebel, six suspects</title><style>
+@font-face{font-family:Tay;src:url(taybang.woff2) format("woff2")}
+@font-face{font-family:Gara;src:url(garamond.woff2) format("woff2")}
+html,body{margin:0;background:#000}
+svg{display:block}
+text{font-family:Gara,Garamond,serif;fill:#fff}
+.group{font-family:Tay,cursive;letter-spacing:.05em}
+.soft{fill:#c4c4c4}
+</style></head><body><svg id="chart" width="1600" height="1600" viewBox="0 0 1600 1600"></svg>
+<script>
+const LEFT = 400, RIGHT = 1140, SPAN = 0.62, CLEARLY = -0.1, FIRST = 1212, OURS = 1338, SECOND = 1484, MIDDLE = 1362;
+const svg = document.getElementById("chart");
+const add = (tag, attrs, words) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (words != null) e.textContent = words;
+  svg.appendChild(e);
+};
+const text = (x, y, words, size, more) => add("text", {x, y, "font-size": size, ...more}, words);
+const line = (x1, y1, x2, y2, more) => add("line", {x1, y1, x2, y2, stroke: "#fff", "stroke-width": 3, ...more});
+const rule = y => line(40, y, 1560, y, {stroke: "#5a5a5a", "stroke-width": 2});
+const floor = y => line(LEFT, y, RIGHT, y, {stroke: "#5a5a5a", "stroke-width": 2});
+const px = v => LEFT + (v + SPAN) / (2 * SPAN) * (RIGHT - LEFT), ZERO = px(0);
+const END = {"text-anchor": "end"}, MID = {"text-anchor": "middle"}, SOFT = {class: "soft"};
+const FILLED = {fill: "#8f8f8f"}, OUTLINE = {fill: "none", stroke: "#fff", "stroke-width": 4, "stroke-linejoin": "round"};
+
+async function draw() {
+  const d = await (await fetch("figure.json")).json();
+  await Promise.allSettled([document.fonts.load("40px Gara"), document.fonts.load("40px Tay")]);
+  const hill = (h, base, scale, look) => {
+    const pts = d.x.map((v, i) => [v, h[i] * scale]).filter(p => Math.abs(p[0]) <= SPAN && p[1] > 0.7)
+      .map(p => px(p[0]).toFixed(1) + " " + (base - p[1]).toFixed(1));
+    add("path", {d: "M" + pts.join("L") + (look.fill === "none" ? "" : `V${base}H${pts[0].split(" ")[0]}Z`), ...look});
+  };
+  const shade = (y, height) => add("rect", {x: LEFT, y, width: px(CLEARLY) - LEFT, height, fill: "#1d1d1d"});
+  const big = (y, number, ...below) => {
+    text(MIDDLE, y, number, 104, MID);
+    below.forEach((w, i) => text(MIDDLE, y + 52 + 44 * i, w, 40, {...MID, ...SOFT}));
+  };
+
+  // 1. the rebel, measured again
+  const A = 548, rebel = d.events[0];
+  shade(110, A - 110);
+  text(px(CLEARLY) - 14, 152, "clearly backwards", 38, {...END, ...SOFT});
+  text(LEFT, 60, "against the orbit", 42); text(RIGHT, 60, "with the orbit", 42, END);
+  line(LEFT, 84, ZERO - 16, 84); line(ZERO + 16, 84, RIGHT, 84);
+  for (const [x, s] of [[LEFT, 18], [RIGHT, -18]])
+    add("path", {d: `M${x + s} 72L${x} 84L${x + s} 96`, fill: "none", stroke: "#fff", "stroke-width": 3});
+  text(40, 96, "The rebel", 68, {class: "group"});
+  text(40, 196, rebel.name, 60); text(40, 240, rebel.suns, 40, SOFT);
+  line(40, 330, 92, 330, {"stroke-width": 4}); text(108, 343, "our measurement,", 40); text(108, 385, "from the raw", 40); text(108, 427, "recording", 40);
+  add("rect", {x: 40, y: 468, width: 52, height: 30, ...FILLED}); text(108, 497, "LVK\u2019s", 40); text(108, 539, "measurement", 40);
+  const tall = 380 / Math.max(...rebel.alone, ...rebel.own);
+  hill(rebel.alone, A, tall, FILLED); hill(rebel.own, A, tall, OUTLINE); floor(A);
+  big(270, d.ours.backwards, "backwards, judged alone,", d.ours.clearly + " clearly backwards");
+
+  // 2. a thousand false alarms that did not happen
+  const B = 962, BIN = 30, DOT = 5, TOP = 5.6, at = e => ZERO - e / TOP * (ZERO - LEFT - 20);
+  rule(588); text(40, 664, "False alarms", 68, {class: "group"});
+  ["Each dot is an ordinary", "merger that we hid in the", "same recording. The further", "left, the more it looks like", "one that spins backwards."].forEach((w, i) => text(40, 724 + 44 * i, w, 40, SOFT));
+  const stack = {}, each = BIN / DOT;
+  for (const e of d.fakes) {
+    if (e >= d.edge) { add("circle", {cx: at(Math.min(e, TOP)), cy: B - 10, r: 8, fill: "#fff"}); continue; }
+    const col = Math.floor((at(e) - at(d.edge)) / BIN), n = stack[col] = (stack[col] ?? -1) + 1;
+    add("circle", {cx: at(d.edge) + col * BIN + DOT * (n % each + 0.5), cy: B - 5 - DOT * Math.floor(n / each), r: 2.1, fill: "#a8a8a8"});
+  }
+  floor(B); line(at(d.edge), 640, at(d.edge), B, {"stroke-width": 4});
+  text(at(d.edge) + 14, 668, rebel.name, 42);
+  big(760, d.beyond + " in 1,000", "ordinary mergers look", "as backwards as this one");
+
+  // 3. the six
+  rule(1000); text(40, 1076, "Six suspects", 68, {class: "group"});
+  text(MIDDLE, 1040, "clearly backwards?", 40, MID);
+  [[FIRST, "LVK"], [OURS, "ours"], [SECOND, "neighbours"]].forEach(([x, w]) => text(x, 1084, w, 36, {...MID, ...SOFT}));
+  add("rect", {x: LEFT + 40, y: 1040, width: 40, height: 24, ...FILLED}); text(LEFT + 92, 1064, "LVK", 36);
+  line(LEFT + 210, 1053, LEFT + 250, 1053, {"stroke-width": 4}); text(LEFT + 262, 1064, "once their neighbours weigh in", 36);
+  shade(1088, 1580 - 1088);
+  const small = 74 / Math.max(...d.events.slice(1).flatMap(e => [...e.alone, ...e.crowd]));
+  d.events.slice(1).forEach((e, i) => {
+    const base = 1170 + 82 * i;
+    hill(e.alone, base, small, FILLED); hill(e.crowd, base, small, {...OUTLINE, "stroke-width": 3.4}); floor(base);
+    text(40, base - 6, e.name, 46); text(248, base - 6, e.suns.replace(" suns", ""), 34, SOFT);
+    [[FIRST, e.clearly_alone], [OURS, e.clearly_ours], [SECOND, e.clearly_crowd]].forEach(([x, w]) => text(x, base - 8, w, 46, MID));
+  });
+  line(ZERO, 84, ZERO, A); line(ZERO, 1088, ZERO, 1580);
+}
+draw().then(() => document.title = "drawn");
+</script></body></html>
